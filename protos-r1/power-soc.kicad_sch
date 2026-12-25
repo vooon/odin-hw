@@ -1,0 +1,24 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "a01f7d2f-a071-5b57-8570-d9240edc61e8")
+	(paper "A3")
+	(title_block
+		(title "Odin Protos flight controller\nElectrical schematic")
+		(rev "r1")
+	)
+	(lib_symbols)
+	(text "SoC power"
+		(exclude_from_sim no)
+		(at 34.29 26.67 0)
+		(effects
+			(font
+				(size 5 5)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "c4c88a55-a81d-585e-8fc8-1a9dd9269554")
+	)
+)

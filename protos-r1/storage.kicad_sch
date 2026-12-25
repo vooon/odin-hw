@@ -1,0 +1,24 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "e4bfe9f3-568c-53e6-b212-2851061c8fb2")
+	(paper "A3")
+	(title_block
+		(title "Odin Protos flight controller\nElectrical schematic")
+		(rev "r1")
+	)
+	(lib_symbols)
+	(text "Storage"
+		(exclude_from_sim no)
+		(at 34.29 26.67 0)
+		(effects
+			(font
+				(size 5 5)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "6c3435bc-1a9f-5b25-9b9f-aeda4a9622d1")
+	)
+)

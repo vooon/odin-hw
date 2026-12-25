@@ -1,0 +1,1350 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "5a085c3e-37f3-55ab-98e5-66ec4152f2ef")
+	(paper "A3")
+	(title_block
+		(title "Odin Protos flight controller\nElectrical schematic")
+		(rev "r1")
+	)
+	(lib_symbols)
+	(polyline
+		(pts
+			(xy 306.07 102.87) (xy 303.53 101.97) (xy 303.53 103.77) (xy 306.07 102.87)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "044961f1-f8c6-5bfa-966e-d1e12977304f")
+	)
+	(polyline
+		(pts
+			(xy 306.07 218.44) (xy 303.53 217.54) (xy 303.53 219.34) (xy 306.07 218.44)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "0f490e0d-dcb4-54b8-ba9c-cf94a6acedf1")
+	)
+	(polyline
+		(pts
+			(xy 306.07 162.56) (xy 303.53 161.66) (xy 303.53 163.46) (xy 306.07 162.56)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "1e66800b-6219-5315-b9fe-cd7e62bb6f19")
+	)
+	(polyline
+		(pts
+			(xy 306.07 69.85) (xy 303.53 68.95) (xy 303.53 70.75) (xy 306.07 69.85)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "28a924ae-284a-5448-951c-5b9ebd27ea16")
+	)
+	(polyline
+		(pts
+			(xy 242.57 162.56) (xy 245.11 163.46) (xy 245.11 161.66) (xy 242.57 162.56)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "3ec89ee1-0e39-5c59-b67e-761fda6c6b06")
+	)
+	(polyline
+		(pts
+			(xy 306.07 201.93) (xy 303.53 201.03) (xy 303.53 202.83) (xy 306.07 201.93)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "3f4511d5-024c-594c-a2ef-dc754b3e3640")
+	)
+	(polyline
+		(pts
+			(xy 242.57 102.87) (xy 245.11 103.77) (xy 245.11 101.97) (xy 242.57 102.87)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "4882282f-89a6-55f0-bc96-f17ae2715b31")
+	)
+	(polyline
+		(pts
+			(xy 242.57 60.96) (xy 245.11 61.86) (xy 245.11 60.06) (xy 242.57 60.96)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "514eb7a9-83d8-576d-8175-b93ce6cfd7d3")
+	)
+	(polyline
+		(pts
+			(xy 306.07 115.57) (xy 303.53 114.67) (xy 303.53 116.47) (xy 306.07 115.57)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "56cae66b-c731-5e86-9260-ded209b4f27f")
+	)
+	(polyline
+		(pts
+			(xy 242.57 52.07) (xy 245.11 52.97) (xy 245.11 51.17) (xy 242.57 52.07)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "59b89108-93fa-53ca-b6ae-dd9bb11af826")
+	)
+	(polyline
+		(pts
+			(xy 69.85 91.44) (xy 68.95 88.9) (xy 70.75 88.9) (xy 69.85 91.44)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "64707be0-5bda-55b9-842f-ee5a97878244")
+	)
+	(polyline
+		(pts
+			(xy 242.57 201.93) (xy 245.11 202.83) (xy 245.11 201.03) (xy 242.57 201.93)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "77e575af-80c9-58f8-8a11-4a1345d4234e")
+	)
+	(polyline
+		(pts
+			(xy 166.37 101.6) (xy 163.83 100.7) (xy 163.83 102.5) (xy 166.37 101.6)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "7f47f02d-92c0-5683-9dd1-d4e945903cff")
+	)
+	(polyline
+		(pts
+			(xy 166.37 151.13) (xy 163.83 150.23) (xy 163.83 152.03) (xy 166.37 151.13)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "825c816a-c24b-55b6-afbb-0db02c45bf7d")
+	)
+	(polyline
+		(pts
+			(xy 242.57 115.57) (xy 245.11 116.47) (xy 245.11 114.67) (xy 242.57 115.57)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "83831b44-f339-5a5e-89da-8f8c2f8ea4ca")
+	)
+	(polyline
+		(pts
+			(xy 106.68 162.56) (xy 109.22 163.46) (xy 109.22 161.66) (xy 106.68 162.56)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "8a0698a8-8dd9-5c1a-9ea7-80dbba34cd8c")
+	)
+	(polyline
+		(pts
+			(xy 306.07 151.13) (xy 303.53 150.23) (xy 303.53 152.03) (xy 306.07 151.13)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "8bc1aae0-4428-5e2a-a16b-3986f29cac09")
+	)
+	(polyline
+		(pts
+			(xy 242.57 69.85) (xy 245.11 70.75) (xy 245.11 68.95) (xy 242.57 69.85)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "94ffaf1c-6f83-542f-99bc-7688092c7ce9")
+	)
+	(polyline
+		(pts
+			(xy 106.68 210.82) (xy 109.22 211.72) (xy 109.22 209.92) (xy 106.68 210.82)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "9e4a1abb-2721-509c-bebd-ce5404f0e1c3")
+	)
+	(polyline
+		(pts
+			(xy 166.37 199.39) (xy 163.83 198.49) (xy 163.83 200.29) (xy 166.37 199.39)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "a7db687a-8db2-5119-8d23-ba5babeefe9f")
+	)
+	(polyline
+		(pts
+			(xy 106.68 151.13) (xy 109.22 152.03) (xy 109.22 150.23) (xy 106.68 151.13)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "ba824b90-00fe-58b0-92b3-5b766a5e7a8c")
+	)
+	(polyline
+		(pts
+			(xy 106.68 110.49) (xy 109.22 111.39) (xy 109.22 109.59) (xy 106.68 110.49)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "bf168a11-1b13-5c8c-9575-00f0ce5c8b56")
+	)
+	(polyline
+		(pts
+			(xy 242.57 194.31) (xy 245.11 195.21) (xy 245.11 193.41) (xy 242.57 194.31)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "ccafbbab-599f-5500-8350-f240b4f0da2e")
+	)
+	(polyline
+		(pts
+			(xy 306.07 194.31) (xy 303.53 193.41) (xy 303.53 195.21) (xy 306.07 194.31)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "cd0104d4-13fb-520f-8c23-9716c34e507c")
+	)
+	(polyline
+		(pts
+			(xy 242.57 218.44) (xy 245.11 219.34) (xy 245.11 217.54) (xy 242.57 218.44)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "e689e91e-3f33-5325-8ce9-1cd807577029")
+	)
+	(polyline
+		(pts
+			(xy 166.37 59.69) (xy 163.83 58.79) (xy 163.83 60.59) (xy 166.37 59.69)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "e779b4f5-138a-564d-b61e-e80d2c986172")
+	)
+	(polyline
+		(pts
+			(xy 106.68 119.38) (xy 109.22 120.28) (xy 109.22 118.48) (xy 106.68 119.38)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "f03f323b-361d-530b-9492-7d588ee4cbb4")
+	)
+	(polyline
+		(pts
+			(xy 242.57 151.13) (xy 245.11 152.03) (xy 245.11 150.23) (xy 242.57 151.13)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "f39187f0-78de-5b83-ab97-93f16aef8285")
+	)
+	(polyline
+		(pts
+			(xy 242.57 209.55) (xy 245.11 210.45) (xy 245.11 208.65) (xy 242.57 209.55)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "f68269f3-e201-5c3c-a004-7db54146102a")
+	)
+	(text "USB 2.0 data"
+		(exclude_from_sim no)
+		(at 274.32 100.33 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+		)
+		(uuid "00717a08-8313-572e-970f-84ec8d2b44f6")
+	)
+	(text "MIPI, 1 lane"
+		(exclude_from_sim no)
+		(at 274.32 58.42 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+		)
+		(uuid "14c20091-a98a-5e30-b9f3-7ae88d302b27")
+	)
+	(text "Cortex-A53: Linux\nsmall C906: real-time core\n8051: DShot generator\n256 MB DRAM in package"
+		(exclude_from_sim no)
+		(at 204.47 77.47 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+		)
+		(uuid "1f05d924-d590-50b7-8e3b-db4e386c4136")
+	)
+	(text "MIPI, 2 lanes"
+		(exclude_from_sim no)
+		(at 274.32 49.53 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+		)
+		(uuid "239c9264-af8c-50f1-8723-a1e6440b990f")
+	)
+	(text "I2C"
+		(exclude_from_sim no)
+		(at 274.32 160.02 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+		)
+		(uuid "2fd4d242-5b50-5b46-8e0a-15a89689e9e9")
+	)
+	(text "Current, battery voltage"
+		(exclude_from_sim no)
+		(at 274.32 207.01 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+		)
+		(uuid "42474485-8011-5236-bcb6-2201c8aaa1e0")
+	)
+	(text "Card power, pad voltage"
+		(exclude_from_sim no)
+		(at 137.16 160.02 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+		)
+		(uuid "47efb8b9-9421-5aad-b7ad-868c882a7491")
+	)
+	(text "ESC (8-pin), receiver, GPS\nServo / hexacopter outputs, debug"
+		(exclude_from_sim no)
+		(at 308.61 198.12 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+			(justify left)
+		)
+		(uuid "494ec84d-2f41-579f-97de-e013fe360224")
+	)
+	(text "DShot x4, spare x2"
+		(exclude_from_sim no)
+		(at 274.32 191.77 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+		)
+		(uuid "49723e0e-5871-5f09-ac80-320a74b25ebb")
+	)
+	(text "SPI, interrupt"
+		(exclude_from_sim no)
+		(at 274.32 148.59 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+		)
+		(uuid "69697874-ee8f-5318-95e0-d2aa06e18e54")
+	)
+	(text "PWM0 (core voltage)"
+		(exclude_from_sim no)
+		(at 137.16 116.84 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+		)
+		(uuid "6b80b951-3aae-507b-9491-262e88827a79")
+	)
+	(text "USB-C (device)\n2:1 USB switch\nWi-Fi module (host)"
+		(exclude_from_sim no)
+		(at 308.61 102.87 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+			(justify left)
+		)
+		(uuid "74638dce-a0ca-5c4d-a46a-289f80aa8221")
+	)
+	(text "IMU, barometer\ndToF range sensor"
+		(exclude_from_sim no)
+		(at 308.61 149.86 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+			(justify left)
+		)
+		(uuid "75348112-a16e-5e3a-8db3-f34400e13af5")
+	)
+	(text "PWR_SEQ1, PWR_SEQ2"
+		(exclude_from_sim no)
+		(at 137.16 107.95 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+		)
+		(uuid "8a05a892-204e-5804-a6bf-dc5b3d643a0a")
+	)
+	(text "microSD, own switched supply\nPads 3.3 V / 1.8 V for UHS-I"
+		(exclude_from_sim no)
+		(at 36.83 149.86 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+			(justify left)
+		)
+		(uuid "8d0ef4a6-59e7-5103-b42f-ffe7319a52e8")
+	)
+	(text "CRSF, ESC telemetry, GPS"
+		(exclude_from_sim no)
+		(at 274.32 199.39 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+		)
+		(uuid "90a54cab-a547-5b18-a859-65cc229c5072")
+	)
+	(text "SG2002"
+		(exclude_from_sim no)
+		(at 204.47 58.42 0)
+		(effects
+			(font
+				(size 5 5)
+				(bold yes)
+			)
+		)
+		(uuid "95fb147c-86d2-580a-bc76-bfc653326ac6")
+	)
+	(text "4V5"
+		(exclude_from_sim no)
+		(at 72.39 86.36 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+			(justify left)
+		)
+		(uuid "9903f13b-f948-5c24-8063-30ffca4824f3")
+	)
+	(text "Audio out, enable"
+		(exclude_from_sim no)
+		(at 137.16 208.28 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+		)
+		(uuid "9a204bdd-b2e7-5511-bcab-c7b8b77834e5")
+	)
+	(text "Core, DRAM, 1.8 V, 3.3 V"
+		(exclude_from_sim no)
+		(at 137.16 99.06 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+		)
+		(uuid "a00e8135-f102-5e78-becd-010cdf14d6ac")
+	)
+	(text "Microphone\nSpeaker or beeper"
+		(exclude_from_sim no)
+		(at 36.83 198.12 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+			(justify left)
+		)
+		(uuid "a56aad59-bd62-564d-8601-07a0710f4262")
+	)
+	(text "SDIO0, 4 bit"
+		(exclude_from_sim no)
+		(at 137.16 148.59 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+		)
+		(uuid "bcfdfb22-dc41-5589-bc74-d40adf7b5e7c")
+	)
+	(text "Console, JTAG"
+		(exclude_from_sim no)
+		(at 274.32 215.9 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+		)
+		(uuid "c871114b-82c1-57b3-9893-6b0218ced834")
+	)
+	(text "Microphone in"
+		(exclude_from_sim no)
+		(at 137.16 196.85 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+		)
+		(uuid "ca0703e0-ceaf-5d0d-8ef0-306bac3a3d4e")
+	)
+	(text "Switch select, VBUS detect"
+		(exclude_from_sim no)
+		(at 274.32 113.03 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+		)
+		(uuid "d21f6f56-dfa0-5deb-a500-3471198b024f")
+	)
+	(text "Block diagram"
+		(exclude_from_sim no)
+		(at 34.29 26.67 0)
+		(effects
+			(font
+				(size 5 5)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "d6ccd7d7-23c5-5d3d-b683-8ea95f492618")
+	)
+	(text "0.9-1.05 V core, set by PWM0\n1.35 V DRAM, 1.8 V, 3.3 V\nSequencing, 2.8 V sensor LDOs"
+		(exclude_from_sim no)
+		(at 36.83 102.87 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+			(justify left)
+		)
+		(uuid "e6571597-0512-5f35-9a93-71aebfabcaa0")
+	)
+	(text "Input voltage sense"
+		(exclude_from_sim no)
+		(at 137.16 57.15 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+		)
+		(uuid "e7a83573-fd72-5d02-b04c-4f24019437ce")
+	)
+	(text "Battery 2S-6S from the ESC connector\nBuck to 5 V, OR with USB VBUS\nRails: 5V (battery only), 4V5"
+		(exclude_from_sim no)
+		(at 36.83 54.61 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+			(justify left)
+		)
+		(uuid "e860dd60-4058-5809-8a62-cb9cb50c91a8")
+	)
+	(text "I2C, clocks, resets"
+		(exclude_from_sim no)
+		(at 274.32 67.31 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+		)
+		(uuid "e99f59aa-73b8-59cb-8796-1b99462f09a2")
+	)
+	(text "Down: global shutter, optical flow\nFront: FPV video"
+		(exclude_from_sim no)
+		(at 308.61 54.61 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+			(justify left)
+		)
+		(uuid "f894d624-0ee2-54ae-a960-aae5ddc1f1f4")
+	)
+	(polyline
+		(pts
+			(xy 106.68 110.49) (xy 166.37 110.49)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "0176e7d7-da83-52ab-be5c-dfd49feea152")
+	)
+	(polyline
+		(pts
+			(xy 106.68 59.69) (xy 166.37 59.69)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "0e7f8004-e711-535f-be84-09031d21698e")
+	)
+	(polyline
+		(pts
+			(xy 242.57 162.56) (xy 306.07 162.56)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "1ca0f8eb-1465-509c-82dd-77591cc65c31")
+	)
+	(polyline
+		(pts
+			(xy 242.57 52.07) (xy 306.07 52.07)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "23d2ebe2-bdc3-5008-91ef-06b14ee96112")
+	)
+	(polyline
+		(pts
+			(xy 242.57 102.87) (xy 306.07 102.87)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "404d6292-2985-5261-96c7-ae7b8fa211da")
+	)
+	(polyline
+		(pts
+			(xy 242.57 218.44) (xy 306.07 218.44)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "593999f5-ede3-5dad-80d4-95799e2bfcc7")
+	)
+	(polyline
+		(pts
+			(xy 106.68 162.56) (xy 166.37 162.56)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "64d78051-5ad7-5dfc-a231-a3c2e9dbca25")
+	)
+	(polyline
+		(pts
+			(xy 242.57 209.55) (xy 306.07 209.55)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "6b573be3-c844-5179-9430-f714e748eefb")
+	)
+	(polyline
+		(pts
+			(xy 242.57 69.85) (xy 306.07 69.85)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "6e16375d-df5d-5cc2-aa6d-e1a534992a91")
+	)
+	(polyline
+		(pts
+			(xy 106.68 210.82) (xy 166.37 210.82)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "7cd1828d-6cb9-5915-b14f-bb5ef8e8fd2e")
+	)
+	(polyline
+		(pts
+			(xy 106.68 119.38) (xy 166.37 119.38)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "85cace44-7678-569a-9eea-8b6b0c7d1318")
+	)
+	(polyline
+		(pts
+			(xy 106.68 151.13) (xy 166.37 151.13)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "97633374-abf4-5c78-917f-3cb734a3e27a")
+	)
+	(polyline
+		(pts
+			(xy 242.57 151.13) (xy 306.07 151.13)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "a726aed3-2c3a-5741-9826-2c1279e351d0")
+	)
+	(polyline
+		(pts
+			(xy 242.57 115.57) (xy 306.07 115.57)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "a92bdae9-e86f-57fb-80b1-21034df85c0e")
+	)
+	(polyline
+		(pts
+			(xy 106.68 101.6) (xy 166.37 101.6)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "b977ccf3-8353-514e-9647-4369f487b96a")
+	)
+	(polyline
+		(pts
+			(xy 106.68 199.39) (xy 166.37 199.39)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "bb55c78d-0c53-586c-b40f-ad7732c5a0a9")
+	)
+	(polyline
+		(pts
+			(xy 242.57 201.93) (xy 306.07 201.93)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "c5d73c4b-a3f7-5473-9f98-56fc40012776")
+	)
+	(polyline
+		(pts
+			(xy 242.57 194.31) (xy 306.07 194.31)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "e910876a-9694-58da-85ab-9dc24f978cae")
+	)
+	(polyline
+		(pts
+			(xy 69.85 77.47) (xy 69.85 91.44)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "efed33d5-5a49-5155-a541-82b51d58bb94")
+	)
+	(polyline
+		(pts
+			(xy 242.57 60.96) (xy 306.07 60.96)
+		)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(uuid "fb2480e2-8b3c-5e3a-baf5-8ff6d43b14e3")
+	)
+	(sheet
+		(at 166.37 43.18)
+		(size 76.2 177.8)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "1a113906-d9e1-5953-a65a-ba812a96a150")
+		(property "Sheetname" "SoC"
+			(at 166.37 42.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 2.5 2.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "soc.kicad_sch"
+			(at 166.37 221.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "protos-r1"
+				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 306.07 91.44)
+		(size 72.39 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "1b0b3e75-aa5c-5a95-8894-abc4b5eba4e4")
+		(property "Sheetname" "USB and Wi-Fi"
+			(at 306.07 90.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 2.5 2.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "usb-wifi.kicad_sch"
+			(at 306.07 126.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "protos-r1"
+				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 34.29 138.43)
+		(size 72.39 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "267706ae-baf5-51c0-ac1e-9b01d72bb51f")
+		(property "Sheetname" "Storage"
+			(at 34.29 137.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 2.5 2.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "storage.kicad_sch"
+			(at 34.29 173.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "protos-r1"
+				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 306.07 138.43)
+		(size 72.39 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3fec5b85-d2b8-5158-b05b-62ad6dc680d9")
+		(property "Sheetname" "Sensors"
+			(at 306.07 137.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 2.5 2.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "sensors.kicad_sch"
+			(at 306.07 173.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "protos-r1"
+				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 34.29 186.69)
+		(size 72.39 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "8a80ad76-d4ec-56e7-9dad-827ed673cbef")
+		(property "Sheetname" "Audio"
+			(at 34.29 185.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 2.5 2.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "audio.kicad_sch"
+			(at 34.29 221.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "protos-r1"
+				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef"
+					(page "10")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 34.29 91.44)
+		(size 72.39 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "a8cf7ab3-ae9d-559a-a9e9-ee161c306fe1")
+		(property "Sheetname" "SoC power"
+			(at 34.29 90.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 2.5 2.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power-soc.kicad_sch"
+			(at 34.29 126.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "protos-r1"
+				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 306.07 43.18)
+		(size 72.39 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "b9c4d806-c7d1-5a8c-8c22-f5a212ca9ea2")
+		(property "Sheetname" "Cameras"
+			(at 306.07 42.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 2.5 2.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "cameras.kicad_sch"
+			(at 306.07 78.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "protos-r1"
+				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 306.07 186.69)
+		(size 72.39 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "c91c562e-3c67-5c09-8085-5d7dbd7b8ce0")
+		(property "Sheetname" "Connectors"
+			(at 306.07 185.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 2.5 2.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "connectors.kicad_sch"
+			(at 306.07 221.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "protos-r1"
+				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 34.29 43.18)
+		(size 72.39 34.29)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "f797939d-3451-5d05-8fdc-d1b30f6c80ae")
+		(property "Sheetname" "Power input"
+			(at 34.29 42.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 2.5 2.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power-input.kicad_sch"
+			(at 34.29 78.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "protos-r1"
+				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

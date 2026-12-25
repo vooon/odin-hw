@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "filename": "protos-r1.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "meta": {
+      "version": 1
+    },
+    "page_layout_descr_file": "${KIPRJMOD}/../lib/gost_landscape.kicad_wks",
+    "subpart_first_id": 49,
+    "subpart_id_separator": 46
+  },
+  "sheets": [],
+  "text_variables": {}
+}
