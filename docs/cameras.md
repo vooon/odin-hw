@@ -185,8 +185,8 @@ a separate reset line per camera, which the pin tables above have.
   the listing shows the 24-contact order below, and the lens angle. Two lanes in the title
   is no problem: the sensor also runs on one, and lane 1 stays open.
 - Same order in every listing the owner found with a drawing, among them
-  `datasheets/Se05a7815d3c344498dbbc32f652db54el.webp` (72 degrees diagonal, 65
-  horizontal) and `datasheets/S6db28caddf7e462ca6bebd41faabca499.avif` (93 degrees), and
+  `datasheets/sc2336/aliexpress-SC2336-24pin-dfov72-drawing.webp` (72 degrees diagonal, 65
+  horizontal) and `datasheets/sc2336/aliexpress-SC2336-24pin-fov93-drawing.avif` (93 degrees), and
   from OSPTEK (`github.com/osptek/camera-mipi-csi-sc2336`; copies in
   `datasheets/sc2336/`). `datasheets/` is in the workspace, not in git; the sensor
   datasheet is marked confidential, do not publish it.

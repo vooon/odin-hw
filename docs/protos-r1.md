@@ -89,7 +89,7 @@ signalling. External connectors go through small buffers.
 - Chip, proposed: NXP NVT4858HKZ, C3035811. Read: host side 1.08 to 1.98 V, card side 1.62
   to 3.6 V, SDR104, up to 208 MHz, 8 kV ESD protection on the card side. The TXS0206 takes
   3.3 V on the host side but stops at 60 Mbit/s per line, so it would gain nothing.
-- Card-side supply of the chip: 3.3 V or 1.8 V, chosen by pin 67, low = 3.3 V. A TPS2116
+- Card-side supply of the chip: 3.3 V or 1.8 V, chosen by pin 30, low = 3.3 V. A TPS2116
   power multiplexer may do it (data sheet not read). It must go off together with the card.
 - The card's 3.3 V is switched by pin 15. An SoC reset must cut it, so that the card starts
   again at 3.3 V signalling.
@@ -132,9 +132,9 @@ Milk-V Duo 256M v1.01 and Sophgo `SG2002-QFN88-38-4L`:
 | `GPIO_RTX` (67) | 4.7k to 1.8 V, header pin to ground selects the A53 | Low or floating | Pull down: A53 |
 | `UART0_TX` (18) | 4.7k up | 4.7k up; low is the ROM's failure mode | Keep; the receiver must not pull it low |
 | `EMMC_DAT0` (22), `EMMC_DAT3` (23) | Header pins | Boot device straps: 1/1 eMMC, 1/0 NOR, 0/0 NAND | Loads must not fight the straps |
-| `AUX0` (30) | 4.7k down | 4.7k up, update key | Follow the Duo |
+| `AUX0` (30) | 4.7k down | 4.7k up, update key | 4.7k down; SD signalling voltage |
 | `PTEST` (42) | Ground | Ground | Ground |
-| `GPIO_ZQ` (35) | Ground | Open | Ground |
+| `GPIO_ZQ` (35) | Ground | Open | VBUS divider, input |
 | `VDDC_RTC` (37) | 100 nF only | 100 nF only | 100 nF only: internal LDO output |
 | Crystal | 25 MHz, 18 pF, 1 MOhm | 25 MHz, 12 pF, 1 MOhm | Capacitors by the crystal's load |
 | Camera | Lanes on pads 0 to 2, clock on pad 1 | 4-lane, pads 0 to 4 | 2-lane camera as on the Duo |
@@ -150,7 +150,8 @@ Milk-V Duo 256M v1.01 and Sophgo `SG2002-QFN88-38-4L`:
 
 ## SoC rails: regulator options
 
-**Proposed, 2026-12-26: four single bucks, sequenced as on Sophgo's reference board.**
+**Four single bucks, sequenced as on Sophgo's reference board.** Power tree sheet reviewed by
+the owner, 2026-12-26: looks correct.
 
 - The Duo's scheme does not fit as it is: its core is fixed at 0.93 V; its other rails come
   out of its 3.3 V buck, so a dip there takes everything down; its `PWR_VBAT_DET` watches
@@ -202,19 +203,21 @@ JTAG is attachable.
 | 2-lane camera | 76-81 | `MIPIRX0..2`, clock on pair 1 | |
 | 1-lane camera | 72-75 | `MIPIRX3..4` | |
 | Current, battery voltage | 59, 60 | `ADC1`, `ADC2` | 1.8 V, dividers |
-| SD card signalling voltage | 67 | `XGPIOB_23` | 1.8 V |
+| SD card signalling voltage | 30 | `XGPIOA_30` | 1.8 V |
+| Small core status LED | 67 | `XGPIOB_23` | 1.8 V |
 | SD card | 6-8, 10-12, 14; power 15 | `SDIO0` | 1.8 V |
 | Core voltage | 58 | `PWM_0` | 1.8 V |
 | Audio | 2, 4; enable 17 | | |
-| LEDs, USB switch, VBUS detect, camera resets | 20-25, 30 | `XGPIOA` | 1.8 V |
+| Wi-Fi and camera supplies, camera resets, USB switch, Linux LED (see "Control signals") | 20-25 | `XGPIOA` | 1.8 V |
+| VBUS detect | 35 | `PWR_GPIO_24`, input | 1.8 V, divider |
 | Board revision | 49 | ADC VIN1, divider | 1.8 V |
 
 - **Differs from the Duo's camera wiring in one signal:** the reset leaves pin
   84 for a GPIO, because 84 is needed for the sensor I2C. Data, clock pair, I2C
   and `CAM_MCLK0` are the same. Resets are 1.8 V, as the
   cameras need.
-- Pin 67 is also the core-select strap: pulled down for the A53. Low must mean
-  3.3 V card signalling, so the reset state suits both.
+- Pin 67 is also the core-select strap: pulled down for the A53. Its LED goes through a
+  transistor. Pin 30 is pulled down at reset, and low means 3.3 V card signalling.
 - ESC telemetry uses the always-on domain's own UART (Read: interrupt 49 on the
   small core). Unproven, but nothing depends on this signal.
 - **I2C is split by the core that uses it (decided, owner, 2026-12-26):** all sensors are read
@@ -240,6 +243,40 @@ JTAG is attachable.
 - The real-time core's text log has no pin in this plan.
 - Every signal to an external connector is 1.8 V at the SoC, except the motors: see
   "Buffers on external signals".
+
+### Control signals
+
+**Decided (owner, 2026-12-26).** Eight signals and seven free pins on port A (20 to 25, 30), so one
+input goes to pin 35. Nothing is left over on port A after this.
+
+| Signal | Pin | At reset (Read) | Effect at reset |
+| --- | --- | --- | --- |
+| SD card signalling voltage | 30 | Pulled down | 3.3 V, as needed. Also 4.7 k to ground, as on the Duo |
+| Camera supplies on | 21 | Driven low | Off |
+| Down camera reset | 20 | Pulled down, then driven high | Cameras are off; 10 k in series limits the current into the unpowered sensor |
+| Front camera reset | 24 | Pulled up | Held low by an external 4.7 k to ground |
+| Wi-Fi supply on | 22, boot strap | Pulled up | On |
+| USB switch | 23, boot strap | Pulled up, then driven high | High = USB connector, for loading over USB |
+| Linux status LED | 25 | Driven high | Lit: a sign of power |
+| VBUS detect, input | 35 | Pulled down | Divider from VBUS; read by polling |
+| Small core status LED | 67 | Pulled down | Off; through a transistor, so it does not disturb the core-select strap |
+
+- **Pins 22 and 23 are the boot device straps** (see the reference designs table) and must both
+  read high at reset. So they drive only high-impedance inputs (regulator enable, switch
+  select), with no pull-down and nothing that can hold them low. Corrected after the
+  owner's approval: down camera reset and Wi-Fi supply changed places.
+- **One GPIO port, one core.** A port has a single output register for all its pins and no
+  separate set and clear registers (Read, manual 21.5.4), so two cores writing one port can
+  undo each other's change. The IMU select (65) is on port B, so the SD voltage moved from
+  pin 67, also port B, to pin 30. Outputs now: port A Linux; port B and `PWR_GPIO` small
+  core.
+- Pin 35 (`GPIO_ZQ`) is an input here. The Duo grounds it and Sophgo's board leaves it open; both
+  run, so a divider to ground should do. Not tested.
+- The reset levels of 20 to 25 come from the eMMC and flash functions of these pads. To check
+  on the Duo with a meter or analyser, during boot from SD and in USB loading mode.
+- No pin for the M8812EU2's reset: a test point.
+- If one more output is needed: motor outputs 5 and 6 (small core), or both camera resets on
+  one pin.
 
 ### Board revision
 
@@ -607,7 +644,6 @@ Two separate limits, so two measures (Proposed):
 ## Open decisions
 
 1. SD: supply switch for the card side of the translator; boot through it unproven.
-2. Regulator for the SoC rails. It must allow the PWM0 feedback network.
-3. USB switch, control pin for the camera supplies.
-   Control pin for the Wi-Fi regulator; which DC-DC backpack for the M8812EU2.
+2. Power-off order of the SoC rails.
+3. Which DC-DC backpack for the M8812EU2.
 4. Document number for the title block.

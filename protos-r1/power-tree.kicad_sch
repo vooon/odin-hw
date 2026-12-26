@@ -108,7 +108,7 @@
 (polyline (pts (xy 366 190.5) (xy 363.46 189.6) (xy 363.46 191.4) (xy 366 190.5)) (stroke (width 0.1) (type solid)) (fill (type outline)) (uuid "1353a68f-39d1-5f15-9c70-95bc5d5415f1"))
 (rectangle (start 366 202) (end 412 215) (stroke (width 0.2) (type solid)) (fill (type none)) (uuid "558e1475-8e6a-5332-8753-cacd4f37c7f3"))
 (text "microSD card" (exclude_from_sim no) (at 367.8 205 0) (effects (font (size 1.9 1.9) (bold yes)) (justify left)) (uuid "ed65fd3c-23e7-5ca3-aebb-4ea8e967f402"))
-(text "Via NVT4858, card side\n3.3 or 1.8 V (pin 67)" (exclude_from_sim no) (at 367.8 210.7 0) (effects (font (size 1.6 1.6)) (justify left)) (uuid "0276d2ef-e718-50f6-99f9-5c37f9868ade"))
+(text "Via NVT4858, card side\n3.3 or 1.8 V (pin 30)" (exclude_from_sim no) (at 367.8 210.7 0) (effects (font (size 1.6 1.6)) (justify left)) (uuid "0276d2ef-e718-50f6-99f9-5c37f9868ade"))
 (polyline (pts (xy 294 208.5) (xy 366 208.5)) (stroke (width 0.4) (type solid)) (fill (type none)) (uuid "386a087c-e980-5b69-9af3-ed20fb23185d"))
 (polyline (pts (xy 366 208.5) (xy 363.46 207.6) (xy 363.46 209.4) (xy 366 208.5)) (stroke (width 0.1) (type solid)) (fill (type outline)) (uuid "ef2783b1-bcea-5523-bc97-d01b55db51a4"))
 (circle (center 302 82.5) (radius 0.7) (stroke (width 0.1) (type solid)) (fill (type outline)) (uuid "cd66d906-8365-5b4b-874c-6e7083965c01"))
