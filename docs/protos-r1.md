@@ -912,6 +912,22 @@ Proposed:
 - No beeper output: every pin is used, and motor outputs 5 and 6 keep their function (owner). A
   beeper with its own battery, sounding when the pack is lost, needs only 5 V and ground.
 
+## Review of the whole schematic
+
+**2026-12-26, all pages, from the exported netlist (assistant).** ERC: no violations. All 89 SoC pins agree with the pin plan.
+No wiring error found. The layout and the footprints are not covered.
+
+- **Motor lines at reset (Read, pin list):** pins 51 to 53 (motors 1 to 3) are driven high. Read, AM32's bootloader: an ESC
+  that starts with its line high stays in the bootloader, until the line is low for 20 ms. So our firmware holds all
+  motor lines low for at least 50 ms before the first frame (Proposed). No part needed.
+- **Power-off when the battery is pulled:** the data sheet wants 3.3 V below 2 V before 1.8 V has dropped by 10 %. Estimated:
+  below 4.0 V the source switch leaves the converter, and about 0.3 ms later the regulators stop (2.3 V); 3.3 V needs 0.4 to 2 ms to
+  fall. So the order is **not guaranteed**. More capacitance would cost space. Proposed: no change on r1,
+  measure 3.3 V, 1.8 V and the core with an oscilloscope while the battery is pulled.
+- Corrected: the power tree sheet. It had the cameras' 1.8 V, the IMU regulator and the SD card on other rails than the
+  circuit pages.
+- To do: footprints for all parts; LCSC numbers for the crystal's capacitors, resistors, other capacitors and LEDs.
+
 ## Open decisions
 
 1. SD: supply switch for the card side of the translator; boot through it unproven.

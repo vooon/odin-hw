@@ -68,7 +68,7 @@ right way by itself and the two are hard to mix up. Consequences:
   side of the board that carries the connector, with the end of the flex pointing down, so the cable comes
   from above. With the cable coming from below it is 24 to 1. KiCad shows the bottom side through the board, mirrored.
   Before ordering, compare with the connector's own numbering: print the footprint 1:1 and lay the flex on it.
-- **The SC2336's order is the other way round (read in the 72 degree drawing, 2026-12-26):** contacts towards you, flex end
+- **The SC2336's order is the other way round (both SC2336 drawings, 72 and 93 degrees; seen by the owner too, 2026-12-26):** contacts towards you, flex end
   down, 1 is on the left and 24 on the right; the OV9281 has 24 on the left. So with contacts down to the board and
   the cable from above, the SC2336 is 24 to 1 from left to right. Check with the module in hand.
 - The price of contacts on both sides: a flex put in upside down also connects, with the order
@@ -79,6 +79,17 @@ right way by itself and the two are hard to mix up. Consequences:
 - Parts on both sides of the board, so assembly on both sides, unless the bottom connector is
   soldered by hand.
 
+### Connector checklist
+
+1. Draw or take the footprint as seen from the component side, never as a front view of the connector or
+   of the flex. KiCad mirrors the bottom side by itself; do not mirror by hand (owner, 2026-12-26).
+2. Silkscreen at each connector: camera name, contacts 1 and 24.
+3. Before ordering, print both sides 1:1, the bottom one as seen from below. Lay the OV9281 flex on it; for the
+   SC2336 a paper strip marked as in the drawing, folded as the cable will run.
+4. Bare board, before a camera is plugged in, find the ground contacts with a meter: 2 and 15 for the OV9281; 5, 8,
+   13, 15, 19 and 22 for the SC2336. Neither pattern reads the same from the other end.
+5. First SC2336 power-up: links `R71` and `R73` stay off until the grounds of the module match too.
+
 **Ports (owner, 2026-12-26): as in the tables above, down on 2 lanes, front on 1.** Perhaps
 switched later, if the OV9281 runs on one lane: then it takes the 1-lane port and the FPV
 camera the 2-lane port. What speaks for the switch and what is open:
@@ -88,6 +99,11 @@ camera the 2-lane port. What speaks for the switch and what is open:
 - Test, once the [test kit](camera-kit.md) is here: the OV9281 in one-lane mode on the Duo 256M's camera port.
   It comes with the first `protos-r1` order, so `protos-r1` is made without this test. A rough budget at 10 bit, without blanking: 1280 x 800 at 60 frames is 614
   Mbit/s, 640 x 400 at 60 is 154, of the 800 the sensor allows per lane.
+- The same test runs on `protos-r1` on the DOWN connector as it is: one lane set in the sensor (0x3039) and in the receiver,
+  `lane_id` `{1, 0, -1, -1, -1}` in place of `{1, 0, 2, -1, -1}` (Read, Sophgo's drivers). If it works, the ports can most likely be
+  switched on the next revision (owner, 2026-12-26). The 1-lane port itself is proven separately, by the SC2336.
+- Two OV9281, the second one as the front camera: not wanted, it is mono (owner, 2026-12-26). Both would also answer at I2C
+  0x60 on one bus.
 - **Not testable on the Duo: the SoC's 1-lane port itself.** Its pads (72 to 75) are not
   connected there. That risk is the same either way; a switch would move it from the
   FPV camera to the flow camera.
@@ -128,6 +144,12 @@ to any contact. The flex is printed `24` and `01` at the ends, as in the drawing
   the chip, contact 1 included (so STROBE, not unused; left open on our board). Supplies and
   signals read alike, so this test does not tell them apart. 5, 8, 10 and 11 not measured.
 - Capacitance of the supply contacts: tried, no reading, inconclusive.
+- **The same contact order is on other OmniVision modules (Read, 2026-12-26):** two drawings of OV3660 modules for the ESP32-CAM
+  and one of an OV5640 have grounds on 2 and 15, AVDD on 4, DVDD on 10, DOVDD on 11, and I2C, reset, clock and data in
+  the same places. A photo of an OV3660 flex shows `24` on the left and `1` on the right of its contact side
+  (found by the owner). So it is a common format, which makes the supplies below likely, not measured.
+- **Do not plug other modules of this format into the DOWN connector:** the OV3660 wants 1.5 V on contact 10, ours is
+  1.2 V, and those drawings show parallel data only, no MIPI. The silkscreen says `OV9281`, not `OV`.
 - **Working assumption: the flex follows the seller's drawing.** The supplies and the signal
   order stay unproven until the first boards arrive (see the [test kit](camera-kit.md)).
 
@@ -198,6 +220,9 @@ a separate reset line per camera, which the pin tables above have.
   from OSPTEK (`github.com/osptek/camera-mipi-csi-sc2336`; copies in
   `datasheets/sc2336/`). `datasheets/` is in the private workspace, not here; the sensor
   datasheet is marked confidential, do not publish it.
+- **A second source with a 50 mm flex (Read, saved by the owner, 2026-12-26; not ordered):** AliExpress listing "2MP HD 1080P SC2336 Camera
+  MIPI Interface Support RK3576 ESP32p4", flex marked `LT-2336MIPI-50MM-V1.0`, three lenses in the photo. It uses the same 72 degree
+  drawing as above, so all 24 contacts match the FPV connector, but it does not confirm that drawing independently.
 - **Pin 23.** OSPTEK: the SC2336 flex joins 23 and 24; the OV2710 module of the same
   order takes 1.5 V on 23. The 93 degree drawing gives the OV2710's voltages (1.5 V and
   3.3 V) under an SC2336 title, so the wrong sensor may arrive. Hence 2.8 V on 24 only.
@@ -228,6 +253,24 @@ Proposed: resets driven at 1.8 V; both cameras on one I2C
 bus, powered together. Their addresses differ: 0x60 (or 0x10) and 0x30. No links in SDA and
 SCL: unplug the flex instead.
 
+## A two-lane Sony camera for FPV (idea, owner, 2026-12-26)
+
+- Read in Sophgo's sensor tree, not tried: two-lane drivers for the IMX307 and IMX327, 1080p30, sensor clock 37.125 MHz; the
+  IMX335 has a two-lane mode too. No one-lane driver for any Sony sensor. Sophgo publishes a picture tuning for the IMX307.
+- So such a camera needs the 2-lane port, and the OV9281 has to move to the 1-lane port: only if its one-lane
+  mode works (see "Ports").
+- IMX307 module on a 24-contact flex, AliExpress (Read, drawings and photo saved by the owner, 2026-12-26; flex marked
+  `AT-01F00L0A-V2`): 1 and 2 data 3 - and +, 4 and 5 data 2 - and +, 7 and 8 clock - and +, **10 and 11 data 0 + and -
+  (the only pair with + first)**, 13 and 14 data 1 - and +, 3, 6, 9, 12, 15 GND, 16 NC, 17 AVDD, 18 DOVDD 1.8 V, 19 DVDD, 20 "5V/"
+  (meaning not known), 21 SDA, 22 SCL, 23 RESETB, 24 MCLK. All four lanes are brought out, so two-lane use is possible.
+  - **Contacts on the lens side**, 1 on the left; on the modules above they are on the back.
+  - Head 23 x 20 mm, flex 12.5 mm wide, 120 mm long in all: bench only, too big for the small frame.
+  - AVDD voltage is not in the drawing; other IMX307 listings say 2.9 V (web), our rail is 2.8 V. To check in Sony's data sheet.
+  - Its own contact order again: adapter board only.
+- Modules in the Raspberry Pi format have a common pinout, but the one with a stated size, Arducam's IMX462, is about 24 x 25 mm,
+  against 10 x 10 mm for the SC2336. For the bench: through host piece 1 of the [test kit](camera-kit.md).
+- Proposed: no change on r1.
+
 ## Other sensors with a one-lane driver
 
 Read from Sophgo's sensor tree, none tried. No small, cheap SC1336 or SC1346 module was
@@ -240,6 +283,22 @@ found (owner).
 | SC2336P, SC2331, GC2053, MIS2008 | 1080p30 | 27 MHz |
 | CV2003 | 1080p30 | 24 MHz |
 | GC1084, GC1054 | 720p30 | 27 MHz |
+
+**GC2053 modules of Kai Lap (KLT-MFA33, KLT-MFA16; Read in the maker's spec sheets, 2026-12-26, link from the owner:
+[list](https://www.kailaptech.com/Product.aspx?id=2425&l1=825)): the same 24-contact 0.5 mm flex, a third
+contact order.** 1 AVDD 2.8 V, 2 DOVDD 1.8 V, 3 DVDD 1.2 V, 4 PWDN, 5 FSYNC, 12 AGND, 13 SDA, 14 SCL, 15 MCLK, 16 and 17
+data 1 + and -, 18 and 19 clock + and -, 20 and 21 data 0 + and -, 22 RESET, 24 DGND, the others open. Contact side: 24 on the
+left, 1 on the right, as on the OV9281. Plugged in directly it would short 2.8 V (FPV, contact 24) or 1.8 V (DOWN,
+contact 2 is ground) to ground: only through an adapter board.
+
+**GC2053 module sold by UICPAL on AliExpress (Read, drawing and photo saved by the owner, 2026-12-26): a fourth order, not that
+of Kai Lap.** 1 AF-VCC, 2 NC, 3 PWDN, 4 RST, 5 SDA, 6 SCL, 7, 8, 17 and 20 GND, 9 and 10 data 0 - and +, 11 and 12 data 1 - and +, 13
+to 16 lanes 2 and 3, 18 and 19 clock - and +, 21 MCLK, 22 DOVDD 1.8 V, 23 DVDD 1.2 V, 24 AVDD 2.8 V. Contact side: 1 on the
+left, 24 on the right, as on the SC2336; 2.8 V and data 0 also sit on the same contacts as there, the rest does not. In the FPV connector its
+ground on 20 would hold the cameras' SDA low, so the down camera would stop working too: adapter board only.
+
+**So a sensor's name does not tell its pinout.** Before buying any 24-contact module, compare the seller's pin
+table contact by contact.
 
 `sms_sc223a_1L` and `sms_sc200ai_1L` have one lane in the name but two data lanes in
 their tables.
