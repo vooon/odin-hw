@@ -434,6 +434,20 @@ JTAG is attachable.
   sensor on a breakout. The same bus as on the GPS pads, which have no 3.3 V.
 - Debug: six pads `1V8 G TMS TCK TDI TDO`, no connector (Proposed).
 
+### Audio page
+
+**Drawn, 2026-12-26 (sheet `audio`, for the owner's review).**
+
+- Amplifier: PAM8302AASCR, C113367, MSOP-8 (11,081 in stock, 0.32 USD). Its shutdown input needs 1.2 V (Read), so pin 17
+  drives it.
+- Read: the SoC's output swings 1.55 Vpp at full scale. 22 k in front of the amplifier's own 10 k give 13.4 dB; computed
+  0.8 W into 8 ohm, 1.7 W into 4 ohm, no clipping at 5 V. With 10 k in place of 22 k full scale would clip.
+- The amplifier's second input goes through the same parts to the SoC's ground, so noise between the two grounds cancels.
+- No ferrite filter on the speaker wires: keep them short and twisted.
+- Microphone supply: 1.8 V through 100 ohm and 10 u, with 100 n at the microphone.
+- Microphone coupling: 100 n. Read: the SoC's input resistance falls from 20 k at 0 dB to 2.5 k at 18 dB, so the
+  corner moves from 80 to 640 Hz.
+
 ### Control signals
 
 **Decided (owner, 2026-12-26).** Eight signals and seven free pins on port A (20 to 25, 30), so one
@@ -675,7 +689,7 @@ confidential, so do not commit or publish it). Drawn on the sheet `sensors`.
   port). The part also starts in I2C mode until its CSB goes low, which on a shared
   bus may disturb the IMU at power-on, as suspected with the prototype's GY-91.
 - Proposed, layout: away from the SoC's heat, the board edges, prop wash and the
-  motor lines; leave room for foam over it.
+  motor lines; leave room for foam over it, shared with the microphone (see "Microphone").
 - Proposed, firmware: reject readings outside 300 to 1200 hPa and sudden jumps, not
   only bus errors. Measured 2026-12-26 on the owner's Flywoo F405 (Betaflight
   2026.6.2, at rest on USB): altitude from -753 m to +7716 m within 20 s with 0
@@ -852,14 +866,18 @@ Two separate limits, so two measures (Proposed):
 | MAX9814, amplifier with automatic gain, not a microphone | C41714 | 4645 | 2.5 | | | not needed |
 
 - ZTS6216, read from data sheet DS-1.4 (`datasheets/ZTS6216.pdf` in the workspace, marked
-  confidential: do not publish). Pins: 1 OUT, 2 and 3 GND, 4 VDD; symbol in the library,
-  not yet placed. 2.75 x 1.85 x 1.0 mm, **sound hole on top**, so no hole in the board.
+  confidential: do not publish). Pins: 1 OUT, 2 and 3 GND, 4 VDD; drawn on the
+  sheet `audio`. 2.75 x 1.85 x 1.0 mm, **sound hole on top**, so no hole in the board.
   Supply 1.5 to 3.6 V, 0.12 mA, supply rejection 65 dB at 1.8 V. Withstands reflow at 260 C.
 - Supply: filtered 1.8 V, as the codec's own, 100 nF. Coupling capacitor small, about
   100 nF into the 20 kOhm input (80 Hz), to cut wind and rumble before the amplifier.
-- **No X5R or X7R capacitors near the microphone** (data sheet: no Class 2 dielectrics):
-  they turn vibration into voltage, and a drone vibrates. Use C0G there.
-- Placement: away from the propellers' downwash, foam over the hole.
+- **Ordinary X7R capacitors, no C0G (owner, 2026-12-26):** this is not hi-fi. The data sheet advises against Class 2
+  dielectrics near the microphone, because they turn vibration into voltage; the motors' own sound is expected
+  to be far louder than that (assistant's reading, not measured).
+- **Placement, decided (owner, 2026-12-26): next to the barometer, one piece of foam over both.** Both have their
+  hole on top.
+  - Proposed: open-cell foam, so that pressure and sound pass; away from the propellers' downwash and from heat.
+  - Proposed: `INT_SCL`/`INT_SDA` not beside the microphone's output trace.
 
 ### Speaker
 
