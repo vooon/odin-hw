@@ -33,6 +33,7 @@ Out of scope:
 
 | Prefix | Use |
 |---|---|
+| A | Ready-made modules (Wi-Fi) |
 | DD | Digital ICs: SoC, flash/storage, and sensors whose interface is entirely digital (IMU on SPI/I2C, dToF) |
 | DA | Analog ICs: PMIC, LDOs, DC-DC converters, ideal-diode controller, shunt/current-sense amplifier, ADC, DAC |
 | VD | Diodes |

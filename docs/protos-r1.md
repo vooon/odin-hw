@@ -383,6 +383,17 @@ JTAG is attachable.
   turns out to drive pin 15 high, leave out the 10 k and the reset cuts the card. To measure on the Duo:
   pin function and output of `XGPIOA_14` as the boot ROM leaves them. Until then: no 1.8 V signalling.
 
+### USB and Wi-Fi page
+
+**Drawn, 2026-12-26 (sheet `usb-wifi`, for the owner's review).**
+
+- USB switch: TS3USB221A, C128396. Select needs 0.46 x VCC, 1.52 V at 3.3 V (Read), so 1.8 V drives it
+  directly. High = connector. With more margin: FSUSB42UMX, C11145, 1.3 V.
+- USB-C connector: HRO TYPE-C-31-M-12, C165948; KiCad has the footprint.
+- Wi-Fi supply: TLV62569PDDC, as for the SoC rails. Its enable needs 1.2 V at most (Read), so pin 22 drives it.
+- VBUS detect: 22 k / 10 k, 1.56 V at 5 V (computed); the pin's own pull-down lowers it a little.
+- The Wi-Fi module is `A1`: `A` is the prefix for modules.
+
 ### Control signals
 
 **Decided (owner, 2026-12-26).** Eight signals and seven free pins on port A (20 to 25, 30), so one
@@ -693,6 +704,11 @@ among them):
 | Mounting | Pad pitch and size to be measured on a module | **Not reflow** (its thermal pad suffers): solder by hand; needs a heat sink |
 
 - The BL-M8731BU2 and BL-M8733BU1 have 22 pads: their footprint does not fit the BU3.
+- **BU3 pin numbers confirmed (owner, 2026-12-26):** the module on the bench is soldered by
+  [OpenIPC's pinout](https://docs.openipc.org/use-cases/fpv/net-cards/rtl8731bu/) and works.
+- **BU3 pin 2 is probably the antenna** for the version without the IPEX connector (owner). OpenIPC calls it
+  NC; on the sister BL-M8731BU2 pin 1 is GND and pin 2 is ANT (Read). So: a pad with no trace, and no copper
+  under or close to it. Not measured.
 - The BU3 has no reset or enable pin: only its supply can restart it. So its regulator's
   enable goes to a GPIO (Proposed), which also saves power with a USB cable connected.
 - 10 uF and 100 nF at its supply pin (Measured: without the 100 nF the board froze).
@@ -711,10 +727,11 @@ Consequences, all Proposed:
   BL-M8731BU3 at 0.35 A: **1.4 A**. One converter for 2 A.
 - The brief's idea to set the battery rail above USB so that the battery wins is not
   needed: a priority switch chooses the source, and the rail is set to 5.0 to 5.1 V.
-- Pads for the M8812EU2: battery, ground, D+, D-, and RESET (3.3 V level).
+- Pads for the M8812EU2: battery, ground, D+, D-. Its RESET has a pull-up on the module and stays open.
 - The BL-M8731BU3 gets its own 3.3 V regulator for 1 A, apart from the SoC's 3.3 V.
-- One USB pair, two modules: resistor links next to the pads select one, so that the
-  other leaves no stub. Never both.
+- **One USB pair, two modules (owner, 2026-12-26):** the traces run through the M8812EU2's pads, then through two
+  solder jumpers, closed by a trace, to the small module. For the M8812EU2 cut both; the small module can
+  stay in place. The jumpers sit right behind the pads, so what is left of the trace is short.
 - The M8812EU2 is as large as an AIO board, so it sits above or beside ours on short
   wires or its flex, not on a footprint inside our outline.
 
@@ -756,6 +773,8 @@ Proposed:
 
 - The pads lie on the D+/D- traces between the USB-C connector and the USB switch, not on
   a branch. Order as named, D+ and D- side by side, ground next to the pair.
+- **Place (owner, 2026-12-26): on the other side of the board, behind the connector.** The doubled D+ and D-
+  contacts of the USB-C connector have to be joined there anyway.
 - `5V` is VBUS, on the connector side of the battery/USB source selection, so the pads can
   never receive battery power.
 - The remote USB-C socket needs its own two 5.1 k pull-downs on CC1 and CC2 (no CC wire in
