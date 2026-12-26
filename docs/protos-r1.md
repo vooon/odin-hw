@@ -377,13 +377,30 @@ JTAG is attachable.
 - Card supply: TPS22919, C2149796, with its output discharge connected.
 - **Order for the driver:** set pin 30 low (3.3 V) first, then switch the card off with pin 15. With 1.8 V
   still selected the translator stays powered from `1V8` and feeds the unpowered card through its lines.
-- **The card is on by default:** 10 k from the switch's enable to 1.8 V, pin 15 through 1 k. No board
-  we have drawings of shows what the boot ROM does with pin 15: the Duos feed the card directly, Sophgo's
-  board only takes the signal to a connector. If the ROM drives it low, leave out the 1 k.
-- **Open: an SoC reset then does not cut the card by itself,** because the pin floats and the 10 k keeps it
-  on. After a watchdog reset during 1.8 V signalling the card may not answer the boot ROM. If the ROM
-  turns out to drive pin 15 high, leave out the 10 k and the reset cuts the card. To measure on the Duo:
-  pin function and output of `XGPIOA_14` as the boot ROM leaves them. Until then: no 1.8 V signalling.
+- **R38 is not fitted (2026-12-26, see the measurement below).** Pin 15 drives ON through 1 k (R37); R38, 10 k from ON to 1.8 V, keeps its place only.
+- No 1.8 V signalling until a reset is shown to cut the card.
+- **Pin 15 is a strap for the polarity of the card's power signal.** Read, SG2002 manual: `conf_info` (0x03000004) bit 27 is
+  the pin's level at reset, `sd_ctrl_opt` (0x03000294) bit 16 the polarity: 0 high = card on, 1 low = card on. Sophgo's
+  drawing gives the pin as pulled down, then driven high or low.
+  - **Measured, 2026-12-26, Duo 256M, two power-ons:** pin open: 0x5700010B and 0x00000000; pin pulled up by the GY-91's
+    `SDA` resistor (jumper GP7 to GP14): 0x5F00010B and 0x00010000. The polarity follows the pull-up. Our loader and kernel
+    sources do not write that register, so the chip or its boot ROM does it.
+  - **Measured, 2026-12-26, logic analyser on GP14, with the strap at 1:** the pin is high for 14.8 ms (1.015 to 1.030 s after a warm
+    restart, 1.125 to 1.140 s after power-on), then **driven low until U-Boot makes it an input** at about 1.45 s. The first-stage
+    loader starts at 1.21 s and reads U-Boot until 1.37 s (its own time records). That fits polarity 1, low = card on: a
+    power cycle of 15 ms, then on.
+  - **The analyser changes the strap.** With it connected and the jumper off, the strap read 1 after the power-on and the chip read the pin as
+    high while the analyser showed low: it seems to pull the line up weakly (inference). So the recordings with "pin open"
+    count as strap 1, and strap 0 was only seen with a multimeter (below).
+  - **Consequence: R38 must not be fitted.** Fitted, it sets the strap to 1, the ROM drives low while the card is read, and through R37 (1 k) that leaves about
+    0.16 V at the TPS22919's active-high ON (off below 0.35 V): no boot from SD.
+  - **Without a pull-up (measured with the owner, 2026-12-26, multimeter only on GP14):** after power-on the pin goes to 3 V for a moment, then
+    back to 2 mV; the same start reads 0x5700010B and 0x00000000: strap 0, high = card on. The length was not measured; far longer
+    than 15 ms, since the meter caught it, so most likely from about 1.03 s until U-Boot takes the pin at 1.45 s.
+  - Then the TPS22919 needs no other change, and a reset cuts the card.
+  - **For our U-Boot on r1:** its pin table makes pin 15 a GPIO input on the Duo; on r1 that would switch the card off. Leave the pin
+    with the SD controller, or drive it high in the same step.
+  - An inverting transistor (PDTC143ZT) is no way out: its input resistors pull the strap to 0.
 
 ### USB and Wi-Fi page
 

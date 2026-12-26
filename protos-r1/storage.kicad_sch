@@ -1843,7 +1843,7 @@
 		)
 		(uuid "0a85c8c2-dcb9-58b7-b2f4-05e9e21ed559")
 	)
-	(text "1. The card is on by default (10 k to 1V8). SD_PWR_EN low cuts it.\n2. Open: what the boot ROM does with SD_PWR_EN. If it drives it low, do not fit the 1 k resistor.\n3. SD_1V8_EN: low = 3.3 V, high = 1.8 V. The 1 k at SD_VIO discharges it on the way to 1.8 V.\n4. Second sources: NXS0506GU for the translator, HYCW104 for the socket.\n5. SD_CD low = card present. The 10 k holds it low, whatever the detect switch in the socket does."
+	(text "1. SD_PWR_EN high = card on. The boot ROM drives it high while it reads the card; a reset cuts the card.\n2. Do not fit R38: SD_PWR_EN is a strap at reset. Pulled up, it makes the ROM drive low for \"card on\": no boot.\n3. SD_1V8_EN: low = 3.3 V, high = 1.8 V. The 1 k at SD_VIO discharges it on the way to 1.8 V.\n4. Second sources: NXS0506GU for the translator, HYCW104 for the socket.\n5. SD_CD low = card present. The 10 k holds it low, whatever the detect switch in the socket does."
 		(exclude_from_sim no)
 		(at 83.82 218.44 0)
 		(effects
@@ -5073,7 +5073,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "69247455-e926-52a3-9b7f-947aacfadd50")
 		(property "Reference" "R38"
 			(at 132.08 196.85 0)
