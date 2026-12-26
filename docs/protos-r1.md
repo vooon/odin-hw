@@ -200,8 +200,8 @@ JTAG is attachable.
   by the small core, the cameras are set up by Linux, and two cores must not drive one I2C
   controller. So I2C1 and I2C4 are the small core's and I2C2 is Linux's.
 - **Three buses, no mux (owner, 2026-12-26):**
-  - Cameras share I2C2, all at 1.8 V. Needs different addresses (OV9281: check on the
-    module) and both cameras powered together, so that an unpowered one cannot hold the bus.
+  - Cameras share I2C2, all at 1.8 V. Their addresses differ (see the table). Both cameras
+    must be powered together, so that an unpowered one cannot hold the bus.
     0 ohm links in each camera's SDA and SCL let one be cut off.
   - Internal sensors on I2C1, powered from 1.8 V: the barometer, VDD and VDDIO.
     Test points on SDA and SCL, to try another part by hand. No EEPROM (owner, 2026-12-26):
@@ -264,7 +264,7 @@ reference one step is 0.44 mV.
 
 ### I2C addresses
 
-7-bit addresses. No two parts on one bus collide, if the OV9281 is confirmed.
+7-bit addresses. No two parts on one bus collide.
 
 | Bus | Part | Address | Source |
 | --- | --- | --- | --- |
@@ -275,7 +275,7 @@ reference one step is 0.44 mV.
 | I2C4 | Compass IST8310 | 0x0E; 0x0C seen by one GPS reviewer | PX4 driver; web |
 | I2C4 | Compass QMC5883P | 0x2C | Web (Adafruit) |
 | I2C2 | SC2336 | 0x30, set by its SID pin, pulled down inside | Data sheet, Sophgo driver |
-| I2C2 | OV9281 | 0x60 in the example of the Linux binding; depends on the SID pin | **Check on the module** |
+| I2C2 | OV9281 | 0x60 with SID low, 0x10 with SID high; also 0x70 by default | OmniVision specification |
 
 The IMU is on SPI and has no address here.
 

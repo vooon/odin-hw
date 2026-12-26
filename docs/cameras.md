@@ -53,19 +53,133 @@ connector gets 2.8 V on `D0` and 1.8 V on `D7`; an SC2336 module in the OV9281
 connector gets 2.8 V and 1.2 V on its MIPI outputs. Mark both on the silkscreen with
 the sensor name and pin 1.
 
+**Placement (decided, owner, 2026-12-26; for the layout stage):** the down camera's connector
+is on the bottom of the board, the front camera's on the top. Each camera then points the
+right way by itself and the two are hard to mix up. Consequences:
+
+- Contact side, worked out from "contacts away from the lens", to be checked with a module in
+  hand. Down camera, flex flat under the board, lens down: contacts face the board, so a
+  bottom-contact connector. Front camera, lens forward: bottom-contact if the flex leaves the
+  head upwards and bends back over the board, top-contact if it leaves downwards.
+  Proposed for both: Hirose FH34SRJ-24S-0.5SH(50), C324726, contacts on both sides, 1 mm high,
+  gold, for 0.3 mm flex (catalogue line, data sheet not read). It fits every case.
+- The price of contacts on both sides: a flex put in upside down also connects, with the order
+  reversed. On the OV9281 the 1.2 V supply then meets a ground contact (10 to 15), and on the
+  SC2336 1.8 V meets `MDN0` (16 to 9). A single-sided connector would simply not connect.
+  So: the current limit on the camera supplies, pin 1 marked on both sides, and a change to
+  single-sided connectors once both modules have been tried.
+- Parts on both sides of the board, so assembly on both sides, unless the bottom connector is
+  soldered by hand.
+
+**Port swap, conditional (owner, 2026-12-26):** if the OV9281 runs on one lane, it takes the
+1-lane port and the FPV camera gets the 2-lane port. The tables above still show the present
+assignment.
+
+- Why: the flow camera has the smaller picture, the FPV camera gains from two lanes, and
+  Sophgo's sensor tree has far more 2-lane drivers to choose from.
+- Test, once the adapter is here: the OV9281 in one-lane mode on the Duo 256M's camera port.
+  It comes with the first `protos-r1` order, so the ports must be chosen without this test. A rough budget at 10 bit, without blanking: 1280 x 800 at 60 frames is 614
+  Mbit/s, 640 x 400 at 60 is 154, of the 800 the sensor allows per lane.
+- **Not testable on the Duo: the SoC's 1-lane port itself.** Its pads (72 to 75) are not
+  connected there. That risk is the same either way; the swap moves it from the FPV
+  camera to the flow camera.
+- No jumpers on the MIPI pairs: each camera has one fixed port.
+
 ## OV9281 notes
 
 - Drawings: `docs/ov9281-module.avif` (160 degree lens, names the MIPI lanes) and
   `docs/ov9281-module-dvp-listing.avif` (66 degrees, parallel names) in the workspace.
   Same order; pin 1 differs in name.
-- DOVDD: the first drawing says 2.8 V in the pin table and 1.8 V in its specification;
-  the second says 1.8 V twice. Taken as 1.8 V.
-- MIPI over the shared parallel contacts is what the first drawing shows; that the
-  sensor switches to it by I2C is not confirmed.
+- **Read in OmniVision's preliminary specification v1.1 (2016; found by web search, copy in
+  `datasheets/ov9281/`, proprietary: do not publish).** It describes the chip, not the flex:
+  - The six shared outputs are exactly those of the first drawing: D7/MDN1, D6/MDP1, D2/MDP0,
+    D3/MDN0, D5/MCN, D4/MCP. So the drawing's MIPI names are right if its data order is.
+  - Supplies: AVDD 2.6 to 3.0 V, DOVDD 1.7 to 3.0 V with 1.8 V recommended, DVDD 1.14 to 1.26 V.
+    1.8 V on DOVDD is therefore right, whichever drawing one believes. DVDD rises after DOVDD
+    and before the reset line is released.
+  - MIPI is the default interface after reset (register 0x3039 = 0x32: MIPI, two lanes).
+  - **One lane is supported** ("one/two-lane MIPI", 0x3039 bits 7:5), up to 800 Mbit/s per
+    lane. All listed modes are for two lanes; no driver with one lane is known.
+  - I2C address 0x60 with SID low, 0x10 with SID high; it also answers at 0x70 by default.
+    None of them is the SC2336's 0x30.
+  - The chip has no power-down pin, only XSHUTDOWN, active low: taken as contact 6, `RESET`.
 - **Risk: the pairs are not on neighbouring contacts,** and lane 0 and the clock are
   interleaved. Linux drivers run 800 Mbit/s per lane. A lower rate improves the odds.
-- To check now, on the modules on hand, unpowered: that 2 and 15 are ground, that 4, 10
-  and 11 are not shorted to ground, and how the MIPI traces run on the flex.
+- Analog and digital ground: the specification wants them joined outside the module. This
+  module joins them itself (measured, see below); our board grounds both contacts.
+
+### Checking the flex, unpowered
+
+**Measured by the owner on one module, 2026-12-26 (continuity only):** contacts 2 and 15 are
+joined on the module; nothing else beeps; the metal plate behind the sensor is not connected
+to any contact. The flex is printed `24` and `01` at the ends, as in the drawings.
+
+- Agrees with the drawing: 2 and 15 are the only grounds, and 4, 10 and 11 are not shorted.
+- Not confirmed by this: which contact is which supply, and the order of the signals.
+- Diode test from contact 2: 1 = 0.49 V, 3 = 0.49 V, 4 = 0.51 V, 6 = 0.52 V. All four reach
+  the chip, contact 1 included (so STROBE, not unused; left open on our board). Supplies and
+  signals read alike, so this test does not tell them apart. 5, 8, 10 and 11 not measured.
+- Capacitance of the supply contacts: tried, no reading, inconclusive.
+- **Working assumption: the flex follows the seller's drawing.** The supplies and the signal
+  order stay unproven until the first boards arrive (see the adapter below).
+
+Contacts towards you, flex end down: 24 is on the left, 1 on the right (both drawings).
+
+1. Resistance to 15: 4, 10 and 11 must not be a short. Done, see above.
+2. Diode test, red probe on 15 or 2, black on each contact: a diode drop on every connected
+   contact, open on unused ones. It does not separate supplies from signals.
+
+This confirms grounds and unused contacts, not the supplies or the order of D0 to D9. For that:
+look at the traces to the chip, or run the sensor.
+
+### Checking it powered
+
+First power-up with a current limit, one supply at a time: 1.8 V on 11, then 2.8 V on 4, then
+1.2 V on 10, reset held low. Stop if any of them draws more than a few milliamps.
+
+On a flex breakout with 2.8, 1.8 and 1.2 V, 1.8 V I2C and a clock on 13: the chip answers at
+0x60; then the MIPI contacts show activity when streaming, and D-numbers can be told apart
+in parallel mode.
+
+## Camera adapter board
+
+**Decided (owner, 2026-12-26):** a separate small board for several camera formats, ordered
+together with the first `protos-r1`. Nothing waits for it.
+
+Proposed connectors, one host and one camera in use at a time:
+
+- Host: the Duo's 16 contacts; 24 contacts with the SC2336 pinout, for the FPV port of
+  `protos-r1`. The second also lets the flow camera run on the FPV port if its own port fails.
+- Camera: 24 contacts OV9281; 24 contacts SC2336; 15 contacts 1 mm Raspberry Pi; perhaps
+  22 contacts 0.5 mm Raspberry Pi. The Pi pinouts are to be checked; their I2C is 3.3 V and
+  needs a level shifter.
+- Clear labels: the two 24-contact pinouts fit each other mechanically and not electrically.
+
+Wiring for the pinout check and the one-lane test. Duo side read from its schematic v1.01 (`J9`);
+module sides as in the pinout table above. Nothing built.
+
+| Duo `J9` | Signal | OV9281 contact | SC2336 contact |
+| --- | --- | --- | --- |
+| 1, 4, 7, 10 | GND | 2, 15 | 5, 8, 13, 15, 19, 22 |
+| 2 | Data 0 - | 21 | 9 |
+| 3 | Data 0 + | 19 | 10 |
+| 5 | Data 1 - | 16 | 3 |
+| 6 | Data 1 + | 18 | 4 |
+| 8 | Clock - | 20 | 6 |
+| 9 | Clock + | 22 | 7 |
+| 11 | Reset, 1.8 V | 6 | 17 |
+| 12 | Clock to the sensor, 1.8 V | 13 | 14 |
+| 13 | SCL, 1.8 V, pulled up on the Duo | 5 | 21 |
+| 14 | SDA, 1.8 V, pulled up on the Duo | 3 | 20 |
+| 15 | Not connected | - | - |
+| 16 | 3.3 V | - | - |
+
+- The Duo gives only 3.3 V, so the adapter makes the camera supplies with three small LDOs:
+  2.8 V (OV9281 4; SC2336 24), 1.8 V (11; 16), 1.2 V (10; none), the 1.2 V one enabled by the
+  1.8 V rail, as the OV9281 wants DVDD after DOVDD.
+- Test points on every contact. The unused connectors are stubs on the pairs: place them close
+  together in one line.
+- To measure: pitch, contact side and orientation of the Duo's 16-contact connector.
 
 ## SC2336 notes
 
@@ -107,7 +221,7 @@ Agreed (owner, 2026-12-26), because the boards are ordered before the SC2336 is 
   `pn_swap` in Sophgo's receiver driver).
 
 Proposed: resets driven at 1.8 V; both cameras on one I2C
-bus, powered together. Their addresses must differ: check the OV9281 against 0x30. 0 ohm
+bus, powered together. Their addresses differ: 0x60 (or 0x10) and 0x30. 0 ohm
 links in each camera's SDA and SCL.
 
 ## Other sensors with a one-lane driver
