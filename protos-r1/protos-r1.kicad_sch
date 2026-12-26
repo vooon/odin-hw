@@ -478,7 +478,7 @@
 		)
 		(uuid "42474485-8011-5236-bcb6-2201c8aaa1e0")
 	)
-	(text "Card power, pad voltage"
+	(text "Card power, signal level"
 		(exclude_from_sim no)
 		(at 137.16 160.02 0)
 		(effects
@@ -551,7 +551,7 @@
 		)
 		(uuid "75348112-a16e-5e3a-8db3-f34400e13af5")
 	)
-	(text "PWR_SEQ1, PWR_SEQ2"
+	(text "PWR_SEQ2"
 		(exclude_from_sim no)
 		(at 137.16 107.95 0)
 		(effects
@@ -561,7 +561,7 @@
 		)
 		(uuid "8a05a892-204e-5804-a6bf-dc5b3d643a0a")
 	)
-	(text "microSD, own switched supply\nPads 3.3 V / 1.8 V for UHS-I"
+	(text "microSD, own switched supply\nLevel translator for UHS-I"
 		(exclude_from_sim no)
 		(at 36.83 149.86 0)
 		(effects

@@ -56,23 +56,46 @@ The owner named both limits on 2026-12-25. Each is a circuit the Duo omits.
 - Caution: the datasheet's maximum for `VDDC` is 0.99 V. Overdrive at 1.00 V
   is Sophgo's own setting, but outside that table.
 
-### Fast SD: switchable pad voltage
+### Fast SD: level-translator chip
 
-- Measured: at 3.3 V the card runs in High Speed mode, 22.5 MB/s read. The
-  modes above it (UHS-I) need 1.8 V signalling. Read: the Duo ties
-  `VDDIO_SD0_EMMC` (13) to 3.3 V and never removes card power.
-- Needed: that supply switchable between 3.3 V and 1.8 V, a switched 3.3 V
-  supply for the card, both returning to 3.3 V signalling with a card power
-  cycle on any SoC reset, and driver work.
-- **Side effect (Read):** the same supply feeds every pad of its domain: pins
-  6 to 30 except the core pins. That includes UART0 (CRSF), the pads for UART1
-  and UART2 (26 to 29) and the `EMMC_*` GPIOs. All of them drop to 1.8 V
-  together with the card.
-- Proposed: put dual-supply level translators on those signals, SoC side fed
-  from the switched supply. The change happens once, when Linux starts the
-  card, not in flight. Alternative: hold the domain at 1.8 V and use an SD
-  level-translator chip; no part checked.
-- The voltage select must come from a pad outside this domain.
+**Decided (owner, 2026-12-26):** no bank of SoC pins changes its voltage. `VDDIO_SD0_EMMC`
+(13) stays at 1.8 V and a translator chip in the SD lines gives the card 3.3 V or 1.8 V
+signalling. External connectors go through small buffers.
+
+- Why: at 3.3 V the card only reaches High Speed mode, 22.5 MB/s read (Measured). The
+  SoC's modes above it, SDR50 and SDR104, are specified at 1.8 V only (Read, manual).
+- The bank is specified at 1.8 V as well as at 3 V (Read, data sheet 2.5.7 and 2.5.8).
+- Chip, proposed: NXP NVT4858HKZ, C3035811. Read: host side 1.08 to 1.98 V, card side 1.62
+  to 3.6 V, SDR104, up to 208 MHz, 8 kV ESD protection on the card side. The TXS0206 takes
+  3.3 V on the host side but stops at 60 Mbit/s per line, so it would gain nothing.
+- Card-side supply of the chip: 3.3 V or 1.8 V, chosen by pin 67, low = 3.3 V. A TPS2116
+  power multiplexer may do it (data sheet not read). It must go off together with the card.
+- The card's 3.3 V is switched by pin 15. An SoC reset must cut it, so that the card starts
+  again at 3.3 V signalling.
+- `VDDIO_SD0_EMMC` now belongs to the 1.8 V group. `PWR_SEQ2` still holds back the 3.3 V
+  of the USB block and of the motor pads.
+- **Not proven:** the boot ROM reading a card through the chip. Also check the read timing
+  in High Speed mode, where the chip's delay counts twice (about 2 ns typical, 5 ns at most, each way) and
+  nothing tunes it out.
+- Needs driver work in Linux: the vendor code switches an on-chip supply this package does
+  not use. Until then the card runs at 3.3 V signalling.
+
+- **Card socket (decided, owner, 2026-12-26):** the kind used on the Duo 256M; hot glue holds
+  the card if vibration proves a problem. The Duo's schematic names no part, only
+  "CONN_TF 2x2 9P": identify it from the board. No separate ESD parts on the card lines:
+  the translator has them built in.
+
+### Buffers on external signals
+
+Proposed parts, data sheets not read; one direction per buffer.
+
+| Signal | Buffer |
+| --- | --- |
+| Receiver, GPS: into the SoC; ESC telemetry | 74LVC2G17 (C50714) fed from 1.8 V; Schmitt trigger, inputs take 5 V |
+| Receiver, GPS: out of the SoC | SN74LV1T34 (C78541) fed from 3.3 V |
+| External I2C | I2C level translator, 1.8 V to 3.3 V, type open |
+| Motors 1-4 | **None:** bidirectional DShot answers on the same wire. `VDDIO_SD1` stays at a fixed 3.3 V; series resistors and ESD protection |
+| Debug connector | None: 1.8 V signals with a 1.8 V reference pin |
 
 ## Read from the reference designs
 
@@ -104,6 +127,30 @@ Milk-V Duo 256M v1.01 and Sophgo `SG2002-QFN88-38-4L`:
   3 and 4 are unconnected there, so the 1-lane port and two cameras at once
   stay untested.
 
+## SoC rails: regulator options
+
+**Proposed, 2026-12-26: four single bucks, sequenced as on Sophgo's reference board.**
+
+- The Duo's scheme does not fit as it is: its core is fixed at 0.93 V; its other rails come
+  out of its 3.3 V buck, so a dip there takes everything down; its `PWR_VBAT_DET` watches
+  that 3.3 V, so there is no early warning of a falling battery.
+- Triple bucks proposed earlier (EA3036C, read: 1 A per channel) cannot feed the 1.2 A core.
+- An I2C PMIC does not know the SG2002's start voltages, and the loader sets the core
+  through PWM0, not I2C.
+- Part: TLV62569 family (TI): 2 A, 2.5 to 5.5 V in, **0.6 V reference, as Sophgo's PWM0
+  network expects**, enable threshold 1.2 V at most, so a 1.8 V signal drives it. The `P`
+  version has a power-good output (TLV62569PDDCR, C398365).
+- Order: core first, straight from 4V5; its power-good enables 1.8 V; `PWR_SEQ2` enables
+  3.3 V. DRAM 1.35 V: with 1.8 V (the data sheet gives no order for it).
+- **`PWR_SEQ1` cannot start the board by itself** (Read): it belongs to the always-on 1.8 V
+  domain, so 1.8 V must exist before it works. Using it needs a separate always-on 1.8 V
+  LDO. The data sheet allows core and 1.8 V to come up without it, but 3.3 V must be
+  switched by `PWR_SEQ2`.
+- So `PWR_SEQ1` stays unused (owner sees no case for it, 2026-12-26), as on both reference
+  boards: a test point only. It serves products that sleep with only the 1.8 V always-on
+  domain powered. It cannot become a spare output, being in the motor lines' GPIO port.
+- Open: the order at power-off (3.3 V first, core last) when the battery is pulled.
+
 ## Pin plan
 
 **The prototype's pins cannot be copied.** The six motor lines now sit on
@@ -120,38 +167,45 @@ JTAG is attachable.
 | Function | Pins | Pad function | Level |
 | --- | --- | --- | --- |
 | Motors 1-4, spare 5-6 | 51-56 | `PWR_GPIO_18..23` | 3.3 V (`VDDIO_SD1`) |
-| CRSF | 18, 19 | `UART0_TX`, `UART0_RX` | SD domain |
-| Debug connector: TMS, TCK | 26, 27 | JTAG | SD domain |
-| Debug connector: TDI / console TX, TDO / console RX | 28, 29 | JTAG or `UART2_TX`, `UART2_RX` | SD domain |
-| GPS | 43, 44 | `UART1_TX`, `UART1_RX` | 1.8 V |
+| CRSF | 18, 19 | `UART0_TX`, `UART0_RX` | 1.8 V |
+| GPS (proposed); debug connector: TMS, TCK | 26, 27 | `UART1_TX`, `UART1_RX`; JTAG | 1.8 V |
+| Debug connector: TDI / console TX, TDO / console RX | 28, 29 | JTAG or `UART2_TX`, `UART2_RX` | 1.8 V |
+| External I2C: compass, dToF (proposed) | 43, 44 | `IIC4_SCL`, `IIC4_SDA` | 1.8 V |
 | ESC telemetry in | 47 | `PWR_UART0_RX` | 1.8 V |
 | IMU data out, in, clock | 62, 63, 64 | `SPI1_SDO`, `SPI1_SDI`, `SPI1_SCK` | 1.8 V |
 | IMU select | 65 | `XGPIOB_26` | 1.8 V |
 | IMU interrupt | 48 | `PWR_GPIO_1`, input | 1.8 V |
-| Sensor I2C (barometer; dToF and compass through a buffer) | 83, 84 | `IIC1_SDA`, `IIC1_SCL` | 1.8 V |
+| Sensor I2C, barometer only | 83, 84 | `IIC1_SDA`, `IIC1_SCL` | 1.8 V |
 | Camera I2C, both cameras | 85, 86 | `IIC2_SDA`, `IIC2_SCL` | 1.8 V |
 | Camera clocks | 88, 87 | `CAM_MCLK0`, `CAM_MCLK1` | 1.8 V |
 | 2-lane camera | 76-81 | `MIPIRX0..2`, clock on pair 1 | |
 | 1-lane camera | 72-75 | `MIPIRX3..4` | |
 | Current, battery voltage | 59, 60 | `ADC1`, `ADC2` | 1.8 V, dividers |
-| SD pad voltage select | 67 | `XGPIOB_23` | 1.8 V |
-| SD card | 6-8, 10-12, 14; power 15 | `SDIO0` | SD domain |
+| SD card signalling voltage | 67 | `XGPIOB_23` | 1.8 V |
+| SD card | 6-8, 10-12, 14; power 15 | `SDIO0` | 1.8 V |
 | Core voltage | 58 | `PWM_0` | 1.8 V |
 | Audio | 2, 4; enable 17 | | |
-| LEDs, USB switch, VBUS detect, camera resets | 20-25, 30 | `XGPIOA` | SD domain |
+| LEDs, USB switch, VBUS detect, camera resets | 20-25, 30 | `XGPIOA` | 1.8 V |
 | Spare | 49 | ADC VIN1 or input | 1.8 V |
 
 - **Differs from the Duo's camera wiring in one signal:** the reset leaves pin
   84 for a GPIO, because 84 is needed for the sensor I2C. Data, clock pair, I2C
-  and `CAM_MCLK0` are the same. Resets from the SD domain need open drain with
-  a pull-up to 1.8 V.
+  and `CAM_MCLK0` are the same. Resets are 1.8 V, as the
+  cameras need.
 - Both cameras share one I2C bus, so their addresses must differ.
 - Pin 67 is also the core-select strap: pulled down for the A53. Low must mean
   3.3 V card signalling, so the reset state suits both.
 - ESC telemetry uses the always-on domain's own UART (Read: interrupt 49 on the
   small core). Unproven, but nothing depends on this signal.
+- **External I2C on its own bus (proposed, 2026-12-26, owner's idea):** I2C4 on 43 and 44, so
+  a fault on a cable cannot stop the barometer. To free those pins the GPS takes UART1 on 26
+  and 27, shared with JTAG: no debugger while a GPS is connected. The console on 28 and 29
+  is not affected. Of the other controllers, I2C2 serves the cameras, I2C3 has only the spare
+  motor pads 55 and 56, and I2C0 is not available to Linux on this package. Pin 44 is also
+  the power button; its 7-second reset is off by default (Read).
 - The real-time core's text log has no pin in this plan.
-- 1.8 V inputs from 3.3 V or 5 V parts (GPS, ESC telemetry) need level shifting.
+- Every signal to an external connector is 1.8 V at the SoC, except the motors: see
+  "Buffers on external signals".
 
 ### Debug connector
 
@@ -160,10 +214,9 @@ JTAG is attachable.
   default of pins 26 to 29, so a probe can attach before any software runs.
 - The A53's 2-wire port leaves pins 28 and 29 for the console, so both work
   together. A 4-wire session takes the console's pins; SSH remains.
-- Bring out: 3.3 V reference (`VDDIO_SD0_EMMC`), ground, the four signals. No
+- Bring out: 1.8 V reference (`VDDIO_SD0_EMMC`), ground, the four signals. No
   chip reset pin is planned: both reference boards tie `PWR_RSTN` to 1.8 V.
-- The signals drop to 1.8 V with the SD domain, so the probe must follow the
-  reference voltage.
+- The signals are 1.8 V: the probe and the USB serial adapter must be 1.8 V types.
 - **Not known:** whether the small C906 can be reached while the A53 is the
   main core, whether "2W" is ARM's SWD, and whether the chip's debug firewall
   is open. The first two decide whether this connector helps with the
@@ -295,20 +348,30 @@ placed on a sheet.
 **Direction (owner's view, 2026-12-26):** none on the board; motor and ESC currents
 would disturb it, and most current flight controllers of this class have none. Bring
 I2C out on the GPS connector for a GPS module with a compass, which can sit
-away from the currents. Those lines need translation to 1.8 V. Proposed: a
-buffer that can also disconnect the connector, so that a cable fault does not stop
-the barometer and the dToF on the same bus.
+away from the currents. It uses the external I2C bus, translated to 3.3 V.
+
+### GPS
+
+**On hand (owner, 2026-12-26):** Flywoo GOKU GM10 Nano V3.1, no compass. Flywoo also sells
+GM10 versions with one.
+
+- Read, web search (sellers' pages, not the maker's; nothing measured): u-blox M10 chip, 12 x 16 x 4.5 mm, 2.5 g,
+  3.3 to 5 V supply, four pads: RX, TX, supply, ground. One seller gives 115200 baud.
+- Compass versions, same kind of source: Nano V3 with compass (2.6 g), Mini V3 and Pro V3;
+  Flywoo names the QMC5883L, one review of the Pro V3 found an IST8310. So software
+  should detect the chip.
+- **Decided (owner, 2026-12-26):** a row of six solder pads: `G`, `4V5`, `RX`, `TX`, `SDA`,
+  `SCL`. The module on hand uses the first four. SDA and SCL are the external I2C, 3.3 V.
+- To check before layout: the signal levels, and on a compass version where its I2C pull-ups go.
 
 ### dToF
 
 **Direction (owner, 2026-12-26):** optional, off the board: an ST VL53L5CX, L7CX or
 L8CX on an existing breakout. So `protos-r1` has a connector, not the chip.
 
-- Proposed: the same buffered external I2C segment as the GPS connector's compass,
+- Proposed: the same external I2C bus as the compass on the GPS pads,
   at 3.3 V on the outside (common breakouts take 3.3 V; check the one used).
   Signals: supply, ground, SDA, SCL; INT and LPn if pins allow, else polled.
-- The barometer is then the only part on the 1.8 V side, so nothing on a cable can
-  stop it.
 - The sensor needs its firmware loaded over I2C at every power-on (Read, SparkFun).
 
 ### Cameras
@@ -390,8 +453,7 @@ Proposed:
   G, V, T, R, so four straight jumpers fit and none cross.
 - The place: no components and no exposed vias or pads under the module, solder mask only.
   Dealers give 11.2 x 12.5 mm for the HGLRC RX-T version: measure the module before layout.
-- UART0, pins 18 and 19, is in the SD card's domain: if that domain drops to 1.8 V, these
-  two lines need a translator. `UART0_TX` (18) must be high at reset; the receiver on hand
+- UART0, pins 18 and 19, is at 1.8 V, so both lines go through buffers. `UART0_TX` (18) must be high at reset; the receiver on hand
   does not pull it low (Measured).
 - ELRS and the BL-M8731BU3 can both use 2.4 GHz. Run the Wi-Fi on 5 GHz in flight.
 
@@ -450,8 +512,8 @@ Two separate limits, so two measures (Proposed):
 
 ## Open decisions
 
-1. SD: switchable pad supply with translators, or a level-translator chip.
+1. SD: supply switch for the card side of the translator; boot through it unproven.
 2. Regulator for the SoC rails. It must allow the PWM0 feedback network.
-3. USB switch, I2C buffer for the external segment, control pin for the camera supplies.
+3. USB switch, level translator for the external I2C, control pin for the camera supplies.
    Control pin for the Wi-Fi regulator; which DC-DC backpack for the M8812EU2.
 4. Document number for the title block.
