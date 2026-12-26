@@ -188,7 +188,7 @@ a separate reset line per camera, which the pin tables above have.
   `datasheets/sc2336/aliexpress-SC2336-24pin-dfov72-drawing.webp` (72 degrees diagonal, 65
   horizontal) and `datasheets/sc2336/aliexpress-SC2336-24pin-fov93-drawing.avif` (93 degrees), and
   from OSPTEK (`github.com/osptek/camera-mipi-csi-sc2336`; copies in
-  `datasheets/sc2336/`). `datasheets/` is in the workspace, not in git; the sensor
+  `datasheets/sc2336/`). `datasheets/` is in the private workspace, not here; the sensor
   datasheet is marked confidential, do not publish it.
 - **Pin 23.** OSPTEK: the SC2336 flex joins 23 and 24; the OV2710 module of the same
   order takes 1.5 V on 23. The 93 degree drawing gives the OV2710's voltages (1.5 V and

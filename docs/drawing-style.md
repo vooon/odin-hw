@@ -69,6 +69,16 @@ Rules:
 - When generating a new symbol (for example from a datasheet pin table), set
   the prefix from the table above and add it to the project library.
 
+## Sheet layout
+
+The maintainer's preferences (2026-12-26). `power-soc` is the example.
+
+- Do not crowd the left edge of the sheet; the main circuit belongs towards the centre.
+- Leave room between symbols: no label or value touches a neighbour.
+- Ground symbols of neighbouring parts on one level; lengthen the wire if a part ends higher.
+- Once the maintainer has edited a sheet, change it in place. Never regenerate it from a
+  script.
+
 ## Text
 
 - All text on sheets, in fields and in documentation is in English.

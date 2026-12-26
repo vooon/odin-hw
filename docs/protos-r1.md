@@ -11,6 +11,12 @@ source of truth for them.
 M2 holes, 33 x 33 mm, 3S-6S), is the model for a later AIO. Ours may
 be a few cm bigger. `protos-r1` uses an external ESC, so it has no power stage.
 
+**Decided (owner, 2026-12-26):**
+
+- `protos-r1`: 25.5 x 25.5 mm holes for M2, board up to about 40 x 50 mm.
+- Battery 2S to 6S ("perhaps yes"). 1S would need a buck-boost converter and is an unlikely pair for an
+  external ESC; it is a separate question for the AIO.
+
 ## Test points
 
 **Decided (owner, 2026-12-26), for all our boards:** test points must be comfortable to probe
@@ -46,7 +52,7 @@ Proposed values, for the layout stage:
 | 8 | `cameras` | Two MIPI cameras |
 | 9 | `sensors` | IMU, barometer, dToF |
 | 10 | `connectors` | ESC, receiver, GPS, servo outputs, debug |
-| 11 | `audio` | Microphone, speaker or beeper |
+| 11 | `audio` | Microphone, speaker amplifier |
 
 Split Proposed.
 
@@ -171,6 +177,14 @@ the owner, 2026-12-26: looks correct.
 - So `PWR_SEQ1` stays unused (owner sees no case for it, 2026-12-26), as on both reference
   boards: a test point only. It serves products that sleep with only the 1.8 V always-on
   domain powered. It cannot become a spare output, being in the motor lines' GPIO port.
+- **Drawn, 2026-12-26 (sheet `power-soc`, layout adjusted by the owner).** Values by TI's data sheet:
+  2.2 uH; 2 x 22 uF on the core, 22 uF on the others. Calculated with 1 % resistors and the 2 %
+  reference: core 0.90 V (0.88 to 0.92), 1.8 V (1.74 to 1.86), DRAM 1.344 V (1.30 to 1.39),
+  3.32 V (3.20 to 3.44). `CORE_PG` is pulled up to 4V5, since its own rail is below the
+  enable threshold.
+- Proposed: supply monitor divider 27 k / 10 k on `PWR_VBAT_DET`, so the SoC shuts down when 4V5
+  falls to about 3.7 V; the pin sees 1.38 V at 5.1 V.
+- The 2.8 V regulators and the camera supplies are not on the sheet yet.
 - Open: the order at power-off (3.3 V first, core last) when the battery is pulled.
 
 ## Pin plan
@@ -188,7 +202,7 @@ JTAG is attachable.
 
 | Function | Pins | Pad function | Level |
 | --- | --- | --- | --- |
-| Motors 1-4, spare 5-6 | 51-56 | `PWR_GPIO_18..23` | 3.3 V (`VDDIO_SD1`) |
+| Motors 1-4; outputs 5-6 (motor or servo) | 51-56 | `PWR_GPIO_18..23`; servo: `PWM_8`, `PWM_9` | 3.3 V (`VDDIO_SD1`) |
 | CRSF | 18, 19 | `UART0_TX`, `UART0_RX` | 1.8 V |
 | GPS (proposed); debug connector: TMS, TCK | 26, 27 | `UART1_TX`, `UART1_RX`; JTAG | 1.8 V |
 | Debug connector: TDI / console TX, TDO / console RX | 28, 29 | JTAG or `UART2_TX`, `UART2_RX` | 1.8 V |
@@ -212,6 +226,15 @@ JTAG is attachable.
 | VBUS detect | 35 | `PWR_GPIO_24`, input | 1.8 V, divider |
 | Board revision | 49 | ADC VIN1, divider | 1.8 V |
 
+- **DShot is made by the 8051 core** (`dshot-core` in the workspace); the small core only gives it
+  the throttle values and reads the replies. At every frame the 8051 writes whole 32-bit words
+  to the port's data and direction registers, so it must be the only one with outputs on
+  `PWR_GPIO`. Inputs and pins switched to another function are not affected.
+- **Outputs 5 and 6 (decided, owner, 2026-12-26):** DShot or servo PWM, on solder pads; not to be
+  used for anything else. Pins 55 and 56 also have hardware PWM (`PWM_8`, `PWM_9`; read, not
+  tested): a pin used for a servo is switched to that function and taken out of the 8051's
+  set of lines, which is chosen at run time. Proposed: a ground pad
+  beside them; servos get their power from outside, not from 4V5.
 - **Differs from the Duo's camera wiring in one signal:** the reset leaves pin
   84 for a GPIO, because 84 is needed for the sensor I2C. Data, clock pair, I2C
   and `CAM_MCLK0` are the same. Resets are 1.8 V, as the
@@ -237,7 +260,6 @@ JTAG is attachable.
   - Price of I2C4: the GPS moves to UART1 on 26 and 27, shared with JTAG. Proposed: about
     1 k in series between the GPS input buffer and pin 27, so that a debug probe can override
     it. The GPS does not work during a debug session; the console does.
-  - Alternative: I2C3 on 55 and 56, already 3.3 V, at the price of motor outputs 5 and 6.
   - Pin 44 is also the power button; its 7-second reset is off by default (Read).
   - The SoC's I2C is specified for 100 and 400 kbit/s only (Read, manual).
 - The real-time core's text log has no pin in this plan.
@@ -265,18 +287,27 @@ input goes to pin 35. Nothing is left over on port A after this.
   read high at reset. So they drive only high-impedance inputs (regulator enable, switch
   select), with no pull-down and nothing that can hold them low. Corrected after the
   owner's approval: down camera reset and Wi-Fi supply changed places.
-- **One GPIO port, one core.** A port has a single output register for all its pins and no
+- **One GPIO port, one core with outputs (rule, owner, 2026-12-26).** A port has a single output register for all its pins and no
   separate set and clear registers (Read, manual 21.5.4), so two cores writing one port can
   undo each other's change. The IMU select (65) is on port B, so the SD voltage moved from
-  pin 67, also port B, to pin 30. Outputs now: port A Linux; port B and `PWR_GPIO` small
-  core.
+  pin 67, also port B, to pin 30. Outputs now: port A
+  Linux, port B the small core, `PWR_GPIO` the 8051.
 - Pin 35 (`GPIO_ZQ`) is an input here. The Duo grounds it and Sophgo's board leaves it open; both
   run, so a divider to ground should do. Not tested.
 - The reset levels of 20 to 25 come from the eMMC and flash functions of these pads. To check
   on the Duo with a meter or analyser, during boot from SD and in USB loading mode.
 - No pin for the M8812EU2's reset: a test point.
-- If one more output is needed: motor outputs 5 and 6 (small core), or both camera resets on
-  one pin.
+- If one more output is needed: both camera resets on one pin. Not motor outputs 5 and 6.
+
+### Buttons
+
+**Decided (owner, 2026-12-26):** a reset button only. No boot button on `protos-r1`: the SD card
+can always be taken out and written elsewhere. A boot button is reserved for later boards.
+
+- Proposed: the button pulls `PWR_RSTN` (39) low; the pin is 1.8 V with a pull-up inside (Read).
+  The Duo resets by pulling pin 38 low instead.
+- For the later boot button (Read): `UART0_TX` (18) low at power-up is the ROM's failure mode; it
+  is the receiver's line here, so a test point on it now is enough.
 
 ### Board revision
 
@@ -520,7 +551,7 @@ switched and current-limited.
 hand that already runs on the bench; "8733" is only its driver's name). It must be
 possible to solder a BL-M8812EU2 instead, which draws up to 1.8 A at 5 V.
 
-Read (`datasheets/wifi/` in the workspace, not in git; the BU3's own data sheet is not
+Read (`datasheets/wifi/` in the private workspace, not here; the BU3's own data sheet is not
 among them):
 
 | | BL-M8731BU3 | BL-M8812EU2 |
@@ -640,6 +671,21 @@ Two separate limits, so two measures (Proposed):
 - **No X5R or X7R capacitors near the microphone** (data sheet: no Class 2 dielectrics):
   they turn vibration into voltage, and a drone vibrates. Use C0G there.
 - Placement: away from the propellers' downwash, foam over the hole.
+
+### Speaker
+
+**Decided (owner, 2026-12-26):** a small speaker rather than a beeper, not on the board: two solder
+pads for its wires. It is likely not as loud as a beeper.
+
+Proposed:
+
+- A mono class D amplifier fed from 4V5, input from pin 4 (`PAD_AUD_AOUTR`), switched by pin 17,
+  which is pulled down at reset, so it is off until software wants it.
+- Neither speaker wire is ground: mark the pads `SPK+` and `SPK-`.
+- For finding a lost drone: the ESC runs AM32, which can beep with the motors, but not as loudly
+  as a dedicated beeper (owner).
+- No beeper output: every pin is used, and motor outputs 5 and 6 keep their function (owner). A
+  beeper with its own battery, sounding when the pack is lost, needs only 5 V and ground.
 
 ## Open decisions
 
