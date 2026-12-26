@@ -11,6 +11,27 @@ source of truth for them.
 M2 holes, 33 x 33 mm, 3S-6S), is the model for a later AIO. Ours may
 be a few cm bigger. `protos-r1` uses an external ESC, so it has no power stage.
 
+## Test points
+
+**Decided (owner, 2026-12-26), for all our boards:** test points must be comfortable to probe
+by hand: at least 1.27 mm apart, with readable silkscreen.
+
+Proposed values, for the layout stage:
+
+- 1.27 mm between centres is the minimum, with 0.8 mm pads; 2.54 mm with 1.5 mm pads or
+  plated holes wherever there is room, always on the camera test kit.
+- Signal name beside each point, text at least 1.0 mm high with 0.15 mm lines; where that
+  does not fit, a number and a table on the board's other side or in the notes.
+- A ground point beside every group, and one ground hole large enough for a clip.
+- All on one side where possible, reachable with cameras and cables plugged in.
+- On fine-pitch connectors: silkscreen marks at contact 1, at every fifth and at the last one.
+- **On the MIPI pairs (owner, 2026-12-26):** round pads of about 1 mm, one in each trace,
+  both at the same distance along the pair. **The trace runs through the pad: in on one side,
+  out on the other, never a pad hanging on a branch.** The pads are shifted outwards from the
+  pair, so their centres are about 1.3 mm apart. Rough estimate: 0.2 pF per pad over a ground plane
+  0.2 mm below, about 5 ps, small against edges of 100 ps and more. One set per pair. On
+  the camera test kit always; on `protos-r1` where there is room.
+
 ## Pages
 
 | Page | File | Content |

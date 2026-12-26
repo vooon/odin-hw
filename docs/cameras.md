@@ -71,18 +71,18 @@ right way by itself and the two are hard to mix up. Consequences:
 - Parts on both sides of the board, so assembly on both sides, unless the bottom connector is
   soldered by hand.
 
-**Port swap, conditional (owner, 2026-12-26):** if the OV9281 runs on one lane, it takes the
-1-lane port and the FPV camera gets the 2-lane port. The tables above still show the present
-assignment.
+**Ports (owner, 2026-12-26): as in the tables above, down on 2 lanes, front on 1.** Perhaps
+switched later, if the OV9281 runs on one lane: then it takes the 1-lane port and the FPV
+camera the 2-lane port. What speaks for the switch and what is open:
 
 - Why: the flow camera has the smaller picture, the FPV camera gains from two lanes, and
   Sophgo's sensor tree has far more 2-lane drivers to choose from.
-- Test, once the adapter is here: the OV9281 in one-lane mode on the Duo 256M's camera port.
-  It comes with the first `protos-r1` order, so the ports must be chosen without this test. A rough budget at 10 bit, without blanking: 1280 x 800 at 60 frames is 614
+- Test, once the [test kit](camera-kit.md) is here: the OV9281 in one-lane mode on the Duo 256M's camera port.
+  It comes with the first `protos-r1` order, so `protos-r1` is made without this test. A rough budget at 10 bit, without blanking: 1280 x 800 at 60 frames is 614
   Mbit/s, 640 x 400 at 60 is 154, of the 800 the sensor allows per lane.
 - **Not testable on the Duo: the SoC's 1-lane port itself.** Its pads (72 to 75) are not
-  connected there. That risk is the same either way; the swap moves it from the FPV
-  camera to the flow camera.
+  connected there. That risk is the same either way; a switch would move it from the
+  FPV camera to the flow camera.
 - No jumpers on the MIPI pairs: each camera has one fixed port.
 
 ## OV9281 notes
@@ -121,7 +121,7 @@ to any contact. The flex is printed `24` and `01` at the ends, as in the drawing
   signals read alike, so this test does not tell them apart. 5, 8, 10 and 11 not measured.
 - Capacitance of the supply contacts: tried, no reading, inconclusive.
 - **Working assumption: the flex follows the seller's drawing.** The supplies and the signal
-  order stay unproven until the first boards arrive (see the adapter below).
+  order stay unproven until the first boards arrive (see the [test kit](camera-kit.md)).
 
 Contacts towards you, flex end down: 24 is on the left, 1 on the right (both drawings).
 
@@ -141,45 +141,42 @@ On a flex breakout with 2.8, 1.8 and 1.2 V, 1.8 V I2C and a clock on 13: the chi
 0x60; then the MIPI contacts show activity when streaming, and D-numbers can be told apart
 in parallel mode.
 
-## Camera adapter board
+## Camera test kit
 
-**Decided (owner, 2026-12-26):** a separate small board for several camera formats, ordered
-together with the first `protos-r1`. Nothing waits for it.
+Small boards that connect these and other cameras to `protos-r1` and to the Milk-V Duo:
+[camera-kit.md](camera-kit.md).
 
-Proposed connectors, one host and one camera in use at a time:
+## ISG1321 notes
 
-- Host: the Duo's 16 contacts; 24 contacts with the SC2336 pinout, for the FPV port of
-  `protos-r1`. The second also lets the flow camera run on the FPV port if its own port fails.
-- Camera: 24 contacts OV9281; 24 contacts SC2336; 15 contacts 1 mm Raspberry Pi; perhaps
-  22 contacts 0.5 mm Raspberry Pi. The Pi pinouts are to be checked; their I2C is 3.3 V and
-  needs a level shifter.
-- Clear labels: the two 24-contact pinouts fit each other mechanically and not electrically.
+Luckfox/Waveshare module, on hand: mono, global shutter, 1280 x 1080, 2 lanes.
+Its 22 contacts, read from the Luckfox wiki 2026-12-26, are those of the 22-contact
+Raspberry Pi connector (Arducam's table) counted from the other end: contact n here is
+23 - n there. Nothing connected.
 
-Wiring for the pinout check and the one-lane test. Duo side read from its schematic v1.01 (`J9`);
-module sides as in the pinout table above. Nothing built.
-
-| Duo `J9` | Signal | OV9281 contact | SC2336 contact |
+| ISG1321 | Signal | Raspberry Pi 22 | Duo `J9` |
 | --- | --- | --- | --- |
-| 1, 4, 7, 10 | GND | 2, 15 | 5, 8, 13, 15, 19, 22 |
-| 2 | Data 0 - | 21 | 9 |
-| 3 | Data 0 + | 19 | 10 |
-| 5 | Data 1 - | 16 | 3 |
-| 6 | Data 1 + | 18 | 4 |
-| 8 | Clock - | 20 | 6 |
-| 9 | Clock + | 22 | 7 |
-| 11 | Reset, 1.8 V | 6 | 17 |
-| 12 | Clock to the sensor, 1.8 V | 13 | 14 |
-| 13 | SCL, 1.8 V, pulled up on the Duo | 5 | 21 |
-| 14 | SDA, 1.8 V, pulled up on the Duo | 3 | 20 |
-| 15 | Not connected | - | - |
-| 16 | 3.3 V | - | - |
+| 1 | 3.3 V | 22 | 16 |
+| 2 | SDA | 21 | 14, through the shifter |
+| 3 | SCL | 20 | 13, through the shifter |
+| 5 | Not connected | 18 | - |
+| 6 | Reset (Pi: enable) | 17 | 11, through the shifter |
+| 14, 15 | Clock +, - | 9, 8 | 9, 8 |
+| 17, 18 | Data 1 +, - | 6, 5 | 6, 5 |
+| 20, 21 | Data 0 +, - | 3, 2 | 3, 2 |
+| 4, 7, 10, 13, 16, 19, 22 | GND | 19, 16, 13, 10, 7, 4, 1 | 1, 4, 7, 10 |
 
-- The Duo gives only 3.3 V, so the adapter makes the camera supplies with three small LDOs:
-  2.8 V (OV9281 4; SC2336 24), 1.8 V (11; 16), 1.2 V (10; none), the 1.2 V one enabled by the
-  1.8 V rail, as the OV9281 wants DVDD after DOVDD.
-- Test points on every contact. The unused connectors are stubs on the pairs: place them close
-  together in one line.
-- To measure: pitch, contact side and orientation of the Duo's 16-contact connector.
+The vendor names only the Pico Zero (RV1106) as supported. The connector itself has nothing
+specific to that chip; what ties it is the sensor driver. **That driver is open** (GPL,
+`drivers/media/i2c/mia1321.c` in Luckfox's `luckfox-pico` repository, under the name
+MIA1321) with full register tables: 1280 x 1080, 10 bit, 60 and 117 frames/s, two lanes,
+link 576 MHz = 1152 Mbit/s per lane. Its device tree gives the
+module a fixed 26 MHz oscillator of its own. It would have to be ported to our SoC. No one-lane
+mode, so on our board it fits the 2-lane port only.
+
+**I2C address 0x60 (Luckfox device tree), the same as the OV9281 with SID low.** Both on
+`protos-r1` at once needs a workaround: hold the ISG1321 in reset, move the OV9281 to another
+address through its register `SC_SCCB_ID1`, then release the ISG1321. Not tried; it needs
+a separate reset line per camera, which the pin tables above have.
 
 ## SC2336 notes
 

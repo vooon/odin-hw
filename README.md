@@ -9,6 +9,8 @@ KiCad 10 to ЕСКД (GOST) schematic conventions.
 | `lib/odin.kicad_sym` | Project symbol library |
 | `lib/gost_landscape.kicad_wks` | Drawing sheet, a copy of the one KiCad ships |
 | `docs/protos-r1.md` | Design notes: requirements, reference designs, pin plan, open decisions |
+| `docs/cameras.md` | Camera modules: pinouts, checks, port choice |
+| `docs/camera-kit.md` | Camera test kit: small boards to connect other cameras |
 | `docs/sg2002-pins.md` | SG2002 QFN-88 pin table |
 | `docs/drawing-style.md` | Drawing rules: designators, symbols, text |
 
