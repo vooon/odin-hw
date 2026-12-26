@@ -112,9 +112,9 @@ must also be the only outputs of the `PWR_GPIO` port, so pins 35, 40, 41, 43,
 44 and 47 to 49 cannot be GPIO outputs (LEDs, resets). Other functions and
 inputs are fine there.
 
-**Direction (owner, 2026-12-26):** IMU on SPI1, so the 2-lane camera keeps the
-Duo's proven wiring; the 1-lane camera is unproven either way; JTAG must be
-attachable. The assignment below is Proposed on that basis.
+**Decided (owner, 2026-12-26):** the assignment below. IMU on SPI1, so the 2-lane
+camera keeps the Duo's proven wiring; the 1-lane camera is unproven either way;
+JTAG is attachable.
 
 | Function | Pins | Pad function | Level |
 | --- | --- | --- | --- |
@@ -277,6 +277,11 @@ placed on a sheet.
 - For firmware: identity register 0x0D reads 0x11, the value Betaflight also
   expects from the SPL07-003; the SPL06-001's driver lacks the coefficients c31 and
   c40 this part needs.
+- **On I2C, not SPI (owner, 2026-12-26):** the data is slow, the IMU keeps SPI1 to
+  itself, and the bus is needed for the dToF anyway. SPI would need another chip
+  select, and spare pin 49 cannot be an output (it is in the motor lines' GPIO
+  port). The part also starts in I2C mode until its CSB goes low, which on a shared
+  bus may disturb the IMU at power-on, as suspected with the prototype's GY-91.
 - Proposed, layout: away from the SoC's heat, the board edges, prop wash and the
   motor lines; leave room for foam over it.
 - Proposed, firmware: reject readings outside 300 to 1200 hPa and sudden jumps, not
@@ -286,15 +291,16 @@ placed on a sheet.
 
 ### Magnetometer
 
-**Proposed:** none on the board; motor and ESC currents would disturb it. Bring
+**Direction (owner's view, 2026-12-26):** none on the board; motor and ESC currents
+would disturb it, and most current flight controllers of this class have none. Bring
 I2C out on the GPS connector for a GPS module with a compass, which can sit
-away from the currents. Those lines need translation to 1.8 V, and a fault on
-the cable would also stop the barometer if it shares the bus.
+away from the currents. Those lines need translation to 1.8 V. Proposed: a
+buffer that can also disconnect the connector, so that a cable fault does not stop
+the barometer and the dToF on the same bus.
 
 ## Open decisions
 
-1. Pin plan: approve the assignment above.
-2. SD: switchable pad supply with translators, or a level-translator chip.
-3. Regulator for the SoC rails. It must allow the PWM0 feedback network.
-4. No magnetometer on the board: approve. dToF, camera connectors, USB switch.
-5. Document number for the title block.
+1. SD: switchable pad supply with translators, or a level-translator chip.
+2. Regulator for the SoC rails. It must allow the PWM0 feedback network.
+3. dToF, camera connectors, USB switch, I2C buffer for the GPS connector.
+4. Document number for the title block.
