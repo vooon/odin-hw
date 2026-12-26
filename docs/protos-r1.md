@@ -93,7 +93,7 @@ Proposed parts, data sheets not read; one direction per buffer.
 | --- | --- |
 | Receiver, GPS: into the SoC; ESC telemetry | 74LVC2G17 (C50714) fed from 1.8 V; Schmitt trigger, inputs take 5 V |
 | Receiver, GPS: out of the SoC | SN74LV1T34 (C78541) fed from 3.3 V |
-| External I2C | I2C level translator, 1.8 V to 3.3 V, type open |
+| External I2C | PCA9306 level translator, C123752; ESD protection on the pads |
 | Motors 1-4 | **None:** bidirectional DShot answers on the same wire. `VDDIO_SD1` stays at a fixed 3.3 V; series resistors and ESD protection |
 | Debug connector | None: 1.8 V signals with a 1.8 V reference pin |
 
@@ -170,13 +170,13 @@ JTAG is attachable.
 | CRSF | 18, 19 | `UART0_TX`, `UART0_RX` | 1.8 V |
 | GPS (proposed); debug connector: TMS, TCK | 26, 27 | `UART1_TX`, `UART1_RX`; JTAG | 1.8 V |
 | Debug connector: TDI / console TX, TDO / console RX | 28, 29 | JTAG or `UART2_TX`, `UART2_RX` | 1.8 V |
-| External I2C: compass, dToF (proposed) | 43, 44 | `IIC4_SCL`, `IIC4_SDA` | 1.8 V |
+| External I2C, small core: compass, dToF (proposed) | 43, 44 | `IIC4_SCL`, `IIC4_SDA` | 1.8 V, translated to 3.3 V |
 | ESC telemetry in | 47 | `PWR_UART0_RX` | 1.8 V |
 | IMU data out, in, clock | 62, 63, 64 | `SPI1_SDO`, `SPI1_SDI`, `SPI1_SCK` | 1.8 V |
 | IMU select | 65 | `XGPIOB_26` | 1.8 V |
 | IMU interrupt | 48 | `PWR_GPIO_1`, input | 1.8 V |
-| Sensor I2C, barometer only | 83, 84 | `IIC1_SDA`, `IIC1_SCL` | 1.8 V |
-| Camera I2C, both cameras | 85, 86 | `IIC2_SDA`, `IIC2_SCL` | 1.8 V |
+| Internal sensor I2C, small core: barometer | 83, 84 | `IIC1_SDA`, `IIC1_SCL` | 1.8 V |
+| Camera I2C, Linux: both cameras | 85, 86 | `IIC2_SDA`, `IIC2_SCL` | 1.8 V |
 | Camera clocks | 88, 87 | `CAM_MCLK0`, `CAM_MCLK1` | 1.8 V |
 | 2-lane camera | 76-81 | `MIPIRX0..2`, clock on pair 1 | |
 | 1-lane camera | 72-75 | `MIPIRX3..4` | |
@@ -186,26 +186,98 @@ JTAG is attachable.
 | Core voltage | 58 | `PWM_0` | 1.8 V |
 | Audio | 2, 4; enable 17 | | |
 | LEDs, USB switch, VBUS detect, camera resets | 20-25, 30 | `XGPIOA` | 1.8 V |
-| Spare | 49 | ADC VIN1 or input | 1.8 V |
+| Board revision | 49 | ADC VIN1, divider | 1.8 V |
 
 - **Differs from the Duo's camera wiring in one signal:** the reset leaves pin
   84 for a GPIO, because 84 is needed for the sensor I2C. Data, clock pair, I2C
   and `CAM_MCLK0` are the same. Resets are 1.8 V, as the
   cameras need.
-- Both cameras share one I2C bus, so their addresses must differ.
 - Pin 67 is also the core-select strap: pulled down for the A53. Low must mean
   3.3 V card signalling, so the reset state suits both.
 - ESC telemetry uses the always-on domain's own UART (Read: interrupt 49 on the
   small core). Unproven, but nothing depends on this signal.
-- **External I2C on its own bus (proposed, 2026-12-26, owner's idea):** I2C4 on 43 and 44, so
-  a fault on a cable cannot stop the barometer. To free those pins the GPS takes UART1 on 26
-  and 27, shared with JTAG: no debugger while a GPS is connected. The console on 28 and 29
-  is not affected. Of the other controllers, I2C2 serves the cameras, I2C3 has only the spare
-  motor pads 55 and 56, and I2C0 is not available to Linux on this package. Pin 44 is also
-  the power button; its 7-second reset is off by default (Read).
+- **I2C is split by the core that uses it (decided, owner, 2026-12-26):** all sensors are read
+  by the small core, the cameras are set up by Linux, and two cores must not drive one I2C
+  controller. So I2C1 and I2C4 are the small core's and I2C2 is Linux's.
+- **Three buses, no mux (owner, 2026-12-26):**
+  - Cameras share I2C2, all at 1.8 V. Needs different addresses (OV9281: check on the
+    module) and both cameras powered together, so that an unpowered one cannot hold the bus.
+    0 ohm links in each camera's SDA and SCL let one be cut off.
+  - Internal sensors on I2C1, powered from 1.8 V: the barometer, VDD and VDDIO.
+    Test points on SDA and SCL, to try another part by hand. No EEPROM (owner, 2026-12-26):
+    offsets are calibrated after each reflash and parameters are on the SD card; the serial
+    number comes from the SoC's fuses, as already done on the CV1800B Duo.
+  - External I2C on its own controller, so a cable fault cannot reach the barometer.
+    Proposed: I2C4 on 43 and 44 through a PCA9306 (Read: 1.8 V to 3.3 V, no direction pin,
+    400 kHz; pull-ups on both sides).
+  - Price of I2C4: the GPS moves to UART1 on 26 and 27, shared with JTAG. Proposed: about
+    1 k in series between the GPS input buffer and pin 27, so that a debug probe can override
+    it. The GPS does not work during a debug session; the console does.
+  - Alternative: I2C3 on 55 and 56, already 3.3 V, at the price of motor outputs 5 and 6.
+  - Pin 44 is also the power button; its 7-second reset is off by default (Read).
+  - The SoC's I2C is specified for 100 and 400 kbit/s only (Read, manual).
 - The real-time core's text log has no pin in this plan.
 - Every signal to an external connector is 1.8 V at the SoC, except the motors: see
   "Buffers on external signals".
+
+### Board revision
+
+**Decided (owner, 2026-12-26):** a resistor divider from 1.8 V on the spare ADC input, pin 49,
+so that the board tells its revision itself, readable in the first boot stage. No EEPROM and
+no straps shared with other functions. Values must work with 10 % resistors.
+
+| Level | To 1.8 V | To ground | Share of 1.8 V | Worst case | Use (proposed) |
+| --- | --- | --- | --- | --- | --- |
+| 0 | - | 4.7 k | 0 | 0 to 0.02 | Not valid: also reads so with no resistors |
+| 1 | 33 k | 3.9 k | 0.106 | 0.068 to 0.146 | r1 |
+| 2 | 6.8 k | 2.2 k | 0.244 | 0.189 to 0.303 | r2 |
+| 3 | 5.6 k | 3.9 k | 0.411 | 0.343 to 0.480 | r3 |
+| 4 | 3.9 k | 5.6 k | 0.589 | 0.520 to 0.657 | r4 |
+| 5 | 2.2 k | 6.8 k | 0.756 | 0.697 to 0.811 | r5 |
+| 6 | 4.7 k | 39 k | 0.892 | 0.852 to 0.930 | r6 |
+| 7 | 4.7 k | - | 1 | 0.98 to 1 | Reserved |
+
+- Calculated for both resistors 10 % off in opposite directions plus 2 % of full scale for the
+  ADC (assumed). Between neighbouring levels at least 4 % of full scale stays free. A reading
+  in a gap means a fault, not the nearest revision.
+- The ADC must use the 1.8 V supply as its reference (`reg_saradc_vrefsel` = 1), so that
+  supply errors cancel out.
+- The pad's pull-down is on at reset (about 87 k, 51 to 169 k, Read) and must be switched off
+  first: it shifts the middle levels.
+- 100 nF at the pin. This ADC is the always-on domain's, at `0x0502C000`. Nothing in our
+  first-stage loader reads it yet; not tried on the bench.
+
+### Analog inputs
+
+**Direction (owner, 2026-12-26):** use the SoC's own ADC. Read: 12 bit, up to 320 k conversions
+per second. The full scale is not stated for the internal reference; with the 1.8 V supply as
+reference one step is 0.44 mV.
+
+- Both signals are strong (owner): the battery comes through a divider, the current from the
+  shunt amplifier on the ESC. That output is made for the 3.3 V ADC of usual flight
+  controllers, so **it needs a divider too**: about 1:2, which brings 3.3 V to 1.65 V. One step
+  is then 0.88 mV at the ESC's output, about the same as a 12-bit ADC on 3.3 V.
+- The 4 to 19 mV measured on the bench were without propellers, so at very little current.
+- Each input: divider, clamp to protect the 1.8 V pin, about 100 nF at the pin. Average in
+  software. The current scale is a parameter, set against a known load.
+- No amplifier and no external ADC.
+
+### I2C addresses
+
+7-bit addresses. No two parts on one bus collide, if the OV9281 is confirmed.
+
+| Bus | Part | Address | Source |
+| --- | --- | --- | --- |
+| I2C1 | SPA06-003 barometer | 0x77; 0x76 with SDO pulled to ground | Data sheet |
+| I2C4 | VL53L5CX | 0x29 (ST writes 0x52, the 8-bit form); can be changed | Data sheet |
+| I2C4 | VL53L7CX, VL53L8CX | 0x29 | ST's driver headers |
+| I2C4 | Compass QMC5883L | 0x0D | PX4 driver |
+| I2C4 | Compass IST8310 | 0x0E; 0x0C seen by one GPS reviewer | PX4 driver; web |
+| I2C4 | Compass QMC5883P | 0x2C | Web (Adafruit) |
+| I2C2 | SC2336 | 0x30, set by its SID pin, pulled down inside | Data sheet, Sophgo driver |
+| I2C2 | OV9281 | 0x60 in the example of the Linux binding; depends on the SID pin | **Check on the module** |
+
+The IMU is on SPI and has no address here.
 
 ### Debug connector
 
@@ -321,7 +393,7 @@ placed on a sheet.
 | 4, 3 | SCK, SDA | Sensor I2C, SoC pins 84 and 83, pull-ups 5 k or more to 1.8 V |
 | 5 | SDO | Open: address 0x77 (0x76 if pulled to ground) |
 | 2 | CSB | 1.8 V, which selects I2C |
-| 8 | VDD | 1.7 to 3.6 V, 100 nF; which supply is open |
+| 8 | VDD | 1.8 V, 100 nF (range 1.7 to 3.6 V) |
 | 6 | VDDIO | 1.8 V, 100 nF |
 | 1, 7 | GND | Ground |
 
@@ -348,7 +420,8 @@ placed on a sheet.
 **Direction (owner's view, 2026-12-26):** none on the board; motor and ESC currents
 would disturb it, and most current flight controllers of this class have none. Bring
 I2C out on the GPS connector for a GPS module with a compass, which can sit
-away from the currents. It uses the external I2C bus, translated to 3.3 V.
+away from the currents. It is on the external I2C,
+read by the small core.
 
 ### GPS
 
@@ -369,7 +442,7 @@ GM10 versions with one.
 **Direction (owner, 2026-12-26):** optional, off the board: an ST VL53L5CX, L7CX or
 L8CX on an existing breakout. So `protos-r1` has a connector, not the chip.
 
-- Proposed: the same external I2C bus as the compass on the GPS pads,
+- Proposed: on the external I2C with the compass, read by the small core,
   at 3.3 V on the outside (common breakouts take 3.3 V; check the one used).
   Signals: supply, ground, SDA, SCL; INT and LPn if pins allow, else polled.
 - The sensor needs its firmware loaded over I2C at every power-on (Read, SparkFun).
@@ -514,6 +587,6 @@ Two separate limits, so two measures (Proposed):
 
 1. SD: supply switch for the card side of the translator; boot through it unproven.
 2. Regulator for the SoC rails. It must allow the PWM0 feedback network.
-3. USB switch, level translator for the external I2C, control pin for the camera supplies.
+3. USB switch, control pin for the camera supplies.
    Control pin for the Wi-Fi regulator; which DC-DC backpack for the M8812EU2.
 4. Document number for the title block.

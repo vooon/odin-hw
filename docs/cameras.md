@@ -10,7 +10,7 @@ after the first boards are ordered.
 | | Down (flow) | Forward (FPV) |
 | --- | --- | --- |
 | Sensor | OV9281, mono, global shutter | SC2336, colour, rolling shutter |
-| Module | On hand, marked `DC-5CM-9281-3463V1` | To buy, version with the 90 degree lens |
+| Module | On hand, marked `DC-5CM-9281-3463V1` | Two ordered 2026-12-26, see the SC2336 notes |
 | Port | 2-lane | 1-lane, lane 0 only |
 | Mode | 1280x800 | 1080p30 (Sophgo driver `sms_sc2336_1L`, not tried) |
 | Driver for our SoC | None, to be ported | Exists |
@@ -69,6 +69,10 @@ the sensor name and pin 1.
 
 ## SC2336 notes
 
+- **Ordered (owner, 2026-12-26):** two pieces, listed as "1080P SC2336 Camera Module 2Lane
+  MIPI for Esp32-P4 100MM Length 2MP". Flex length 100 mm by the title. Not recorded: whether
+  the listing shows the 24-contact order below, and the lens angle. Two lanes in the title
+  is no problem: the sensor also runs on one, and lane 1 stays open.
 - Same order in every listing the owner found with a drawing, among them
   `datasheets/Se05a7815d3c344498dbbc32f652db54el.webp` (72 degrees diagonal, 65
   horizontal) and `datasheets/S6db28caddf7e462ca6bebd41faabca499.avif` (93 degrees), and
@@ -102,8 +106,9 @@ Agreed (owner, 2026-12-26), because the boards are ordered before the SC2336 is 
 - Swapped + and - of a pair is no problem: the driver has a swap per lane (Read,
   `pn_swap` in Sophgo's receiver driver).
 
-Proposed: resets as open drain with a pull-up to 1.8 V; the two I2C addresses must
-differ, so check the OV9281's against 0x30.
+Proposed: resets driven at 1.8 V; both cameras on one I2C
+bus, powered together. Their addresses must differ: check the OV9281 against 0x30. 0 ohm
+links in each camera's SDA and SCL.
 
 ## Other sensors with a one-lane driver
 
