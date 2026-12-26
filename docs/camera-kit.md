@@ -103,7 +103,8 @@ schematic v1.01, `J9`; OV9281 and SC2336: sellers' drawings). Nothing built.
 
 ## Open
 
-- Duo's 16-contact connector: pitch, contact side, orientation.
+- Duo's 16-contact connector: contact side, orientation. Its flex is about 8 mm wide (owner, 2026-12-26), so the
+  pitch is almost certainly 0.5 mm: 16 contacts are then nominally 8.5 mm wide, at 1 mm pitch 17 mm.
 - Cables: contacts on the same or on opposite sides. The wrong type reverses the numbering and
   puts 3.3 V on ground.
 - ISG1321: check the pinout with a meter, measure its I2C level.

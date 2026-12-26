@@ -63,6 +63,11 @@ right way by itself and the two are hard to mix up. Consequences:
   head upwards and bends back over the board, top-contact if it leaves downwards.
   Proposed for both: Hirose FH34SRJ-24S-0.5SH(50), C324726, contacts on both sides, 1 mm high,
   gold, for 0.3 mm flex (catalogue line, data sheet not read). It fits every case.
+- **Order on the board, OV9281 (owner, 2026-12-26): 1 to 24 from left to right, contacts down to the
+  board.** The drawings show 24 to 1 only because they look at the contacts. This is seen facing the
+  side of the board that carries the connector, with the end of the flex pointing down, so the cable comes
+  from above. With the cable coming from below it is 24 to 1. KiCad shows the bottom side through the board, mirrored.
+  Before ordering, compare with the connector's own numbering: print the footprint 1:1 and lay the flex on it.
 - The price of contacts on both sides: a flex put in upside down also connects, with the order
   reversed. On the OV9281 the 1.2 V supply then meets a ground contact (10 to 15), and on the
   SC2336 1.8 V meets `MDN0` (16 to 9). A single-sided connector would simply not connect.

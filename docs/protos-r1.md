@@ -45,12 +45,12 @@ Proposed values, for the layout stage:
 | 1 | `protos-r1` | Block diagram |
 | 2 | `power-tree` | Sources, converters, rails, loads (drawing only, no parts) |
 | 3 | `power-input` | Battery 2S-6S, TVS, buck, OR with USB |
-| 4 | `power-soc` | SoC rails, sequencing, 2.8 V LDOs |
+| 4 | `power-soc` | SoC rails, sequencing |
 | 5 | `soc` | SG2002, crystal, straps, decoupling |
 | 6 | `storage` | microSD, its supply, pad voltage |
 | 7 | `usb-wifi` | USB-C, switch, Wi-Fi module |
 | 8 | `cameras` | Two MIPI cameras |
-| 9 | `sensors` | IMU, barometer, dToF |
+| 9 | `sensors` | IMU and its supply, barometer, translator of the external I2C |
 | 10 | `connectors` | ESC (connector and solder pads), receiver, GPS, servo outputs, debug |
 | 11 | `audio` | Microphone, speaker amplifier |
 
@@ -198,7 +198,7 @@ the owner, 2026-12-26: looks correct.
   enable threshold.
 - Proposed: supply monitor divider 27 k / 10 k on `PWR_VBAT_DET`, so the SoC shuts down when 4V5
   falls to about 3.7 V; the pin sees 1.38 V at 5.1 V.
-- The 2.8 V regulators and the camera supplies are not on the sheet yet.
+- The camera supplies are not on the sheet yet. The IMU regulator is on `sensors`.
 - Open: the order at power-off (3.3 V first, core last) when the battery is pulled.
 
 ## Power input
@@ -394,6 +394,22 @@ JTAG is attachable.
 - VBUS detect: 22 k / 10 k, 1.56 V at 5 V (computed); the pin's own pull-down lowers it a little.
 - The Wi-Fi module is `A1`: `A` is the prefix for modules.
 
+### Sensors page
+
+**Drawn, 2026-12-26 (sheet `sensors`, for the owner's review).**
+
+- IMU supply: LP5907MFX-2.8, C186700, SOT-23-5 (5,611 in stock, 0.50 USD on 2026-12-26), from `4V5`. The
+  same part is meant for the cameras' analog supply (decided earlier: 2.8 V, one part number for all
+  sensors). Read: 6.5 uV noise, 82 dB rejection at 1 kHz.
+- Second source with the same pins: TPS7A2028PDBVR. Flix2, which has the same IMU, uses it twice, for
+  the IMU and for the camera (Read, [schematic rev. 4](https://quadcopter.dev/flix2rev4.pdf)). The JLCPCB
+  index lists only a part with the suffix `-TP`, C49452003, with different data.
+- Its enable is on the 1.8 V rail (Read: 1.2 V is enough), so the IMU's two supplies come and go together.
+- Pull-ups: 5.1 k on both 1.8 V buses, 2.2 k on the external 3.3 V side. A compass or distance sensor
+  module usually has its own as well.
+- PCA9306DCT, C123752, wired as TI shows: VREF2 and EN joined, 200 k to 3.3 V, 100 n. ESD protection of the
+  external lines belongs to the connectors page.
+
 ### Control signals
 
 **Decided (owner, 2026-12-26).** Eight signals and seven free pins on port A (20 to 25, 30), so one
@@ -578,14 +594,14 @@ Stock and unit price are from a third-party index of the JLCPCB catalogue
 #### ICM-40609-D connections
 
 Read from the data sheet, DS-000330 rev. 1.2 (in the workspace's `datasheets/`).
-The symbol is in the library, not yet placed on a sheet.
+Drawn on the sheet `sensors`.
 
 | Pin | Signal | Connection |
 | --- | --- | --- |
 | 23, 24, 9, 22 | SCLK, SDI, SDO, nCS | SoC pins 64, 62, 63, 65 |
 | 12 | INT1 | SoC pin 48, data ready |
-| 19 | INT2 / FSYNC | Proposed: test pad |
-| 13 | VDD | 2.8 V LDO of the IMU; 0.1 uF and 2.2 uF |
+| 19 | INT2 / FSYNC | Test pad |
+| 13 | VDD | 2.8 V regulator of the IMU, LP5907; 0.1 uF and 2.2 uF |
 | 8 | VDDIO | 1.8 V; 10 nF |
 | 18, 11, 20 | GND, RESV, RESV | Ground |
 | 1-7, 10, 14-17, 21 | NC | Leave open |
@@ -612,8 +628,7 @@ noise is not worth paying for.
 SPL06-001 is obsolete; the SPL07-003 (C3253727, 23,888, 0.88 USD) is the fallback.
 
 Read from the data sheet, version 2.0 (in the workspace's `datasheets/`; it is marked
-confidential, so do not commit or publish it). The symbol is in the library, not yet
-placed on a sheet.
+confidential, so do not commit or publish it). Drawn on the sheet `sensors`.
 
 | Pin | Signal | Connection |
 | --- | --- | --- |
