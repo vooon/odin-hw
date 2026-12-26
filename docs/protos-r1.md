@@ -127,7 +127,7 @@ JTAG is attachable.
 | IMU data out, in, clock | 62, 63, 64 | `SPI1_SDO`, `SPI1_SDI`, `SPI1_SCK` | 1.8 V |
 | IMU select | 65 | `XGPIOB_26` | 1.8 V |
 | IMU interrupt | 48 | `PWR_GPIO_1`, input | 1.8 V |
-| Sensor I2C (barometer, dToF) | 83, 84 | `IIC1_SDA`, `IIC1_SCL` | 1.8 V |
+| Sensor I2C (barometer; dToF and compass through a buffer) | 83, 84 | `IIC1_SDA`, `IIC1_SCL` | 1.8 V |
 | Camera I2C, both cameras | 85, 86 | `IIC2_SDA`, `IIC2_SCL` | 1.8 V |
 | Camera clocks | 88, 87 | `CAM_MCLK0`, `CAM_MCLK1` | 1.8 V |
 | 2-lane camera | 76-81 | `MIPIRX0..2`, clock on pair 1 | |
@@ -298,9 +298,30 @@ away from the currents. Those lines need translation to 1.8 V. Proposed: a
 buffer that can also disconnect the connector, so that a cable fault does not stop
 the barometer and the dToF on the same bus.
 
+### dToF
+
+**Direction (owner, 2026-12-26):** optional, off the board: an ST VL53L5CX, L7CX or
+L8CX on an existing breakout. So `protos-r1` has a connector, not the chip.
+
+- Proposed: the same buffered external I2C segment as the GPS connector's compass,
+  at 3.3 V on the outside (common breakouts take 3.3 V; check the one used).
+  Signals: supply, ground, SDA, SCL; INT and LPn if pins allow, else polled.
+- The barometer is then the only part on the 1.8 V side, so nothing on a cable can
+  stop it.
+- The sensor needs its firmware loaded over I2C at every power-on (Read, SparkFun).
+
+### Cameras
+
+**Decided (owner, 2026-12-26):** down camera OV9281 (modules on hand) on the 2-lane
+port, forward camera SC2336 on the 1-lane port, each on a 24-pin 0.5 mm flex connector.
+Pinouts, checks and safeguards: [cameras.md](cameras.md).
+
+For the power page: the cameras need 2.8 V, 1.8 V and, for the OV9281 only, 1.2 V,
+switched and current-limited.
+
 ## Open decisions
 
 1. SD: switchable pad supply with translators, or a level-translator chip.
 2. Regulator for the SoC rails. It must allow the PWM0 feedback network.
-3. dToF, camera connectors, USB switch, I2C buffer for the GPS connector.
+3. USB switch, I2C buffer for the external segment, control pin for the camera supplies.
 4. Document number for the title block.
