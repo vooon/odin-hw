@@ -7162,7 +7162,7 @@
 			)
 		)
 	)
-	(global_label "SENS_SDA"
+	(global_label "INT_SDA"
 		(shape bidirectional)
 		(at 248.92 63.5 0)
 		(fields_autoplaced yes)
@@ -7484,7 +7484,7 @@
 			)
 		)
 	)
-	(global_label "SENS_SCL"
+	(global_label "INT_SCL"
 		(shape output)
 		(at 248.92 60.96 0)
 		(fields_autoplaced yes)
@@ -9519,7 +9519,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7k"
+		(property "Value" "5.1k"
 			(at 379.73 229.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11578,7 +11578,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7k"
+		(property "Value" "5.1k"
 			(at 379.73 217.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18113,7 +18113,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7k"
+		(property "Value" "5.1k"
 			(at 379.73 204.47 0)
 			(show_name no)
 			(do_not_autoplace no)

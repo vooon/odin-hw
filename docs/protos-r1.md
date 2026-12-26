@@ -405,7 +405,10 @@ JTAG is attachable.
   the IMU and for the camera (Read, [schematic rev. 4](https://quadcopter.dev/flix2rev4.pdf)). The JLCPCB
   index lists only a part with the suffix `-TP`, C49452003, with different data.
 - Its enable is on the 1.8 V rail (Read: 1.2 V is enough), so the IMU's two supplies come and go together.
-- Pull-ups: 5.1 k on both 1.8 V buses, 2.2 k on the external 3.3 V side. A compass or distance sensor
+- **5.1 k, no 4.7 k (owner, 2026-12-26):** fewer part numbers, the USB CC resistors are 5.1 k already. The
+  barometer's data sheet asks for 5 k or more. Rise time at 400 kHz, limit 300 ns, estimated: 130 ns at 30 pF.
+- The internal bus is `INT_SCL` and `INT_SDA`, the external one `EXT_SCL` and `EXT_SDA`.
+- Pull-ups: 5.1 k on both 1.8 V buses, 2.2 k on the external 3.3 V side (estimated 190 ns at 100 pF). A compass or distance sensor
   module usually has its own as well.
 - PCA9306DCT, C123752, wired as TI shows: VREF2 and EN joined, 200 k to 3.3 V, 100 n. ESD protection of the
   external lines belongs to the connectors page.
@@ -417,10 +420,10 @@ input goes to pin 35. Nothing is left over on port A after this.
 
 | Signal | Pin | At reset (Read) | Effect at reset |
 | --- | --- | --- | --- |
-| SD card signalling voltage | 30 | Pulled down | 3.3 V, as needed. Also 4.7 k to ground, as on the Duo |
+| SD card signalling voltage | 30 | Pulled down | 3.3 V, as needed. Also 5.1 k to ground (4.7 k on the Duo) |
 | Camera supplies on | 21 | Driven low | Off |
 | Down camera reset | 20 | Pulled down, then driven high | Cameras are off; 10 k in series limits the current into the unpowered sensor |
-| Front camera reset | 24 | Pulled up | Held low by an external 4.7 k to ground |
+| Front camera reset | 24 | Pulled up | Held low by an external 5.1 k to ground |
 | Wi-Fi supply on | 22, boot strap | Pulled up | On |
 | USB switch | 23, boot strap | Pulled up, then driven high | High = USB connector, for loading over USB |
 | Linux status LED | 25 | Driven high | Lit: a sign of power |
