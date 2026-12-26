@@ -117,8 +117,13 @@ signalling. External connectors go through small buffers.
     2,570 in stock, 0.21 USD, to 85 C. HOAUC HYCW104-TF08-375B, C2962029, 3.75 mm, 12,934 in stock, 0.23 USD,
     has the same recommended pads (Read, both drawings), so it is the second source.
   - All of these are "extended" parts at JLCPCB; the stock index lists no microSD socket as basic or preferred.
-  - The drawings do not say whether the detect switch is open or closed with a card in: measure one.
-    Drawn: wired between pin 14 and ground, with the 10 k to ground, which decides for as long as it is fitted.
+  - **Detect switch:** POL and DET are its two ends; drawn with POL to ground and DET to pin 14. The drawings
+    do not say when it closes. Their geometry suggests closed with a card in (two springs 0.27 mm apart, the card
+    seems to push the inner one against the outer one): an inference, to be checked on a socket with a meter.
+  - **R40, 10 k from pin 14 to ground, stays fitted (owner, 2026-12-26)**, whatever the switch does: a contact that
+    opens for a moment from vibration would otherwise tell Linux that the card with its root file system is gone.
+  - The "Card Detection" field at LCSC is not reliable: it says "No" for Hanbo TF-027-H300 (C5310495), whose
+    drawing has the switch.
 - **No card detect (owner, 2026-12-26):** the board cannot run without its card. Pin 14 must read
   low, which means "card present" (Read: vendor device tree, active low; the Duo pulls it low
   through a transistor when a card is in; the pin has a pull-up inside). Whether the boot ROM

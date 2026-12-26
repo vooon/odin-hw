@@ -8,10 +8,23 @@
 		(title "Odin Protos flight controller\nElectrical schematic")
 		(rev "r1")
 		(company "VEHQ")
-		(comment 2 "Claude")
+		(comment 2 "Opus 5.6")
+		(comment 3 "Astra 6.3")
 		(comment 4 "Vladimir Ermakov")
 	)
 	(lib_symbols)
+	(rectangle
+		(start 234 112)
+		(end 294 125)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "000e7564-1873-57f3-917a-fd600767b3f7")
+	)
 	(polyline
 		(pts
 			(xy 234 46.5) (xy 231.46 45.6) (xy 231.46 47.4) (xy 234 46.5)
@@ -63,6 +76,31 @@
 		)
 		(uuid "091aa6dc-ae93-5b00-a5d1-3dfca268f4d7")
 	)
+	(rectangle
+		(start 366 184)
+		(end 412 197)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "14a38569-eab7-552b-ad34-df3325d62132")
+	)
+	(circle
+		(center 302 136.5)
+		(radius 0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "165e4ade-631a-5b17-a133-62bd4c7865fd")
+	)
 	(polyline
 		(pts
 			(xy 86 118.5) (xy 86 208.5) (xy 94 208.5)
@@ -102,6 +140,46 @@
 		)
 		(uuid "1b5f537a-c55e-5178-9299-0b7ec83dab63")
 	)
+	(polyline
+		(pts
+			(xy 366 190.5) (xy 363.46 189.6) (xy 363.46 191.4) (xy 366 190.5)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "1d95c80c-d67f-50dc-94b0-9c09d207a1c9")
+	)
+	(rectangle
+		(start 366 112)
+		(end 412 125)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "22ac5d24-e12e-560a-98b8-2346a7d23fe7")
+	)
+	(polyline
+		(pts
+			(xy 310 154.5) (xy 307.46 153.6) (xy 307.46 155.4) (xy 310 154.5)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "28e9c6bc-f223-5bb8-bd3d-31417470c8f0")
+	)
 	(rectangle
 		(start 234 76)
 		(end 294 89)
@@ -126,6 +204,96 @@
 		)
 		(uuid "36e73380-12aa-5161-b312-d4d6592df949")
 	)
+	(polyline
+		(pts
+			(xy 310 172.5) (xy 307.46 171.6) (xy 307.46 173.4) (xy 310 172.5)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "394c78e1-9878-5d5e-996f-7621a57b5a53")
+	)
+	(rectangle
+		(start 310 184)
+		(end 358 197)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "3a038705-df87-5abc-bf0c-ad8726fe5d33")
+	)
+	(rectangle
+		(start 310 166)
+		(end 358 179)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "3d5ff92b-7aec-5a1c-9bbe-c711b6c95c20")
+	)
+	(rectangle
+		(start 310 130)
+		(end 358 143)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "3e62bf2a-bb11-5838-bd10-c07930abbefe")
+	)
+	(polyline
+		(pts
+			(xy 234 208.5) (xy 231.46 207.6) (xy 231.46 209.4) (xy 234 208.5)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "400aa9e9-6bc7-5cec-8d14-75c3d363d7f4")
+	)
+	(rectangle
+		(start 234 220)
+		(end 294 233)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "415e3d5f-9378-55bb-ac90-f5773ed29531")
+	)
+	(polyline
+		(pts
+			(xy 234 100.5) (xy 231.46 99.6) (xy 231.46 101.4) (xy 234 100.5)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "46bdb1e3-2fa8-5606-820c-8958947b9ae2")
+	)
 	(rectangle
 		(start 366 76)
 		(end 412 89)
@@ -137,6 +305,19 @@
 			(type none)
 		)
 		(uuid "4702ddac-5d66-5fe7-b1c6-3e63c9ab2b79")
+	)
+	(circle
+		(center 221 118.5)
+		(radius 0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "490f8fa8-a2f0-57fc-88bc-847a1e08f351")
 	)
 	(rectangle
 		(start 94 112)
@@ -162,6 +343,20 @@
 			(color 0 0 0 0)
 		)
 		(uuid "53016a34-5fb4-56cd-9d81-6167e2325c01")
+	)
+	(polyline
+		(pts
+			(xy 334 184) (xy 333.1 181.46) (xy 334.9 181.46) (xy 334 184)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "56957e33-0f98-5d20-8ab2-f608ee6dbe57")
 	)
 	(rectangle
 		(start 234 58)
@@ -204,6 +399,31 @@
 		(uuid "5c8cc035-8191-535f-bc88-75565f48865d")
 	)
 	(rectangle
+		(start 366 166)
+		(end 412 179)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "6615c81d-3f5c-5668-9a7d-54c625678155")
+	)
+	(circle
+		(center 302 154.5)
+		(radius 0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "6633f562-3b08-5545-839b-87f3e142dc90")
+	)
+	(rectangle
 		(start 366 40)
 		(end 412 53)
 		(stroke
@@ -241,6 +461,73 @@
 			(color 0 0 0 0)
 		)
 		(uuid "713864dd-9d0c-524b-9900-3ef5f3be9232")
+	)
+	(circle
+		(center 302 118.5)
+		(radius 0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "753418f3-fc61-51b4-9c6e-6b82495bd51a")
+	)
+	(polyline
+		(pts
+			(xy 366 136.5) (xy 363.46 135.6) (xy 363.46 137.4) (xy 366 136.5)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "7eb64356-f95b-5b75-b4d8-54095e5d5b2f")
+	)
+	(polyline
+		(pts
+			(xy 366 208.5) (xy 363.46 207.6) (xy 363.46 209.4) (xy 366 208.5)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "803f58be-f56c-51cf-ade8-f3a6b6f0da76")
+	)
+	(rectangle
+		(start 310 148)
+		(end 358 161)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "839e22e0-2af2-5a31-b5f7-972d13dd1397")
+	)
+	(polyline
+		(pts
+			(xy 366 118.5) (xy 363.46 117.6) (xy 363.46 119.4) (xy 366 118.5)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "8d016401-a20c-5c53-888e-aab8cd64c5d8")
 	)
 	(polyline
 		(pts
@@ -282,6 +569,54 @@
 		)
 		(uuid "995ba771-2d77-59cc-8e65-b36e2878a816")
 	)
+	(rectangle
+		(start 366 148)
+		(end 412 161)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "9d9b76a5-a47d-581d-aa89-9b9ca7746676")
+	)
+	(rectangle
+		(start 366 130)
+		(end 412 143)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "9eeb339e-d652-5305-a1e5-49ca1e3ee716")
+	)
+	(rectangle
+		(start 366 202)
+		(end 412 215)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "a257e3b7-a9e6-5d49-a0de-3c7fd1a2b5ba")
+	)
+	(rectangle
+		(start 366 94)
+		(end 412 107)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "a54c9bf9-1ed3-5f33-8b8e-c0d346c9f383")
+	)
 	(polyline
 		(pts
 			(xy 366 64.5) (xy 363.46 63.6) (xy 363.46 65.4) (xy 366 64.5)
@@ -309,6 +644,18 @@
 		(uuid "b47f94e7-533c-5b14-9a5d-dbb5c9d32256")
 	)
 	(rectangle
+		(start 234 94)
+		(end 294 107)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "c4d2aba1-326a-5fdd-9a11-f742f78200a0")
+	)
+	(rectangle
 		(start 234 40)
 		(end 294 53)
 		(stroke
@@ -319,6 +666,18 @@
 			(type none)
 		)
 		(uuid "cbf4623d-1850-5d67-b6a3-98190afe73b2")
+	)
+	(rectangle
+		(start 234 202)
+		(end 294 215)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "cc8d9455-0b82-5062-9de0-a63348cc4693")
 	)
 	(circle
 		(center 221 64.5)
@@ -363,6 +722,34 @@
 	)
 	(polyline
 		(pts
+			(xy 366 100.5) (xy 363.46 99.6) (xy 363.46 101.4) (xy 366 100.5)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "d6d4775d-0426-594a-a920-825a97d5235b")
+	)
+	(polyline
+		(pts
+			(xy 366 154.5) (xy 363.46 153.6) (xy 363.46 155.4) (xy 366 154.5)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "d9e6c1d9-05d8-542a-bcc3-d7191bb67096")
+	)
+	(polyline
+		(pts
 			(xy 234 64.5) (xy 231.46 63.6) (xy 231.46 65.4) (xy 234 64.5)
 		)
 		(stroke
@@ -402,6 +789,60 @@
 		)
 		(uuid "e51d6352-f206-50e4-bc7e-0864ed45a9e8")
 	)
+	(polyline
+		(pts
+			(xy 234 118.5) (xy 231.46 117.6) (xy 231.46 119.4) (xy 234 118.5)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "f76109d4-b0d4-5986-8110-e67b62a3d9de")
+	)
+	(polyline
+		(pts
+			(xy 366 172.5) (xy 363.46 171.6) (xy 363.46 173.4) (xy 366 172.5)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "feab641b-58f5-5236-9e30-c707ef79c5f5")
+	)
+	(polyline
+		(pts
+			(xy 310 136.5) (xy 307.46 135.6) (xy 307.46 137.4) (xy 310 136.5)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill
+			(type color)
+			(color 0 0 0 0)
+		)
+		(uuid "ff764704-4de2-5126-9fad-c4abf5c83597")
+	)
+	(text "BL-M8731BU3"
+		(exclude_from_sim no)
+		(at 367.8 205 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "0406df47-59df-56f9-98e2-434fcbe7cba9")
+	)
 	(text "Source select"
 		(exclude_from_sim no)
 		(at 163.8 79 0)
@@ -414,6 +855,28 @@
 		)
 		(uuid "05c8e47c-5624-5728-818a-0da89e4c044f")
 	)
+	(text "ICM-40609-D, 1 mA"
+		(exclude_from_sim no)
+		(at 367.8 100.2 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "10902e6e-5bfc-50db-9b95-ec013ea29a52")
+	)
+	(text "After the camera 1.8 V"
+		(exclude_from_sim no)
+		(at 311.8 190.2 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "16f8a198-d57c-5979-bd25-d583b05f2124")
+	)
 	(text "Battery pads"
 		(exclude_from_sim no)
 		(at 69 206.5 0)
@@ -424,6 +887,30 @@
 			(justify left)
 		)
 		(uuid "19d1f77b-cd26-5c16-867f-0ce7b25644dd")
+	)
+	(text "LDO 2.8 V"
+		(exclude_from_sim no)
+		(at 235.8 97 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "1cf73420-9916-517d-9ce6-10e88722acea")
+	)
+	(text "LDO 1.8 V, switched"
+		(exclude_from_sim no)
+		(at 311.8 169 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "1dfb94ef-6820-5b56-abe3-30985badbe87")
 	)
 	(text "TPS54360B, 5.0 V\nInput rated 60 V"
 		(exclude_from_sim no)
@@ -504,6 +991,17 @@
 		)
 		(uuid "3443d6ad-c377-5c9f-8cc6-c6d075de61e7")
 	)
+	(text "LEDs, external I2C\n(dToF, compass)"
+		(exclude_from_sim no)
+		(at 367.8 120.7 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "37df6720-93ee-5d8e-8c14-a1559e291ed2")
+	)
 	(text "ESC connector\n6-25.2 V, TVS"
 		(exclude_from_sim no)
 		(at 31.8 120.7 0)
@@ -514,6 +1012,29 @@
 			(justify left)
 		)
 		(uuid "37feb771-644f-5d75-b280-84966ddb9e65")
+	)
+	(text "Via NVT4858, card side\n3.3 or 1.8 V (pin 30)"
+		(exclude_from_sim no)
+		(at 367.8 138.7 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "3e9c916d-74da-5e90-be56-f8d6ddf2dd48")
+	)
+	(text "Cameras DOVDD"
+		(exclude_from_sim no)
+		(at 367.8 169 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "423a982f-a81f-5c01-93cc-07abd5c7138c")
 	)
 	(text "5V"
 		(exclude_from_sim no)
@@ -526,6 +1047,18 @@
 		)
 		(uuid "450155bf-2e33-5034-a05a-384a8d13770c")
 	)
+	(text "Switch 3.3 V"
+		(exclude_from_sim no)
+		(at 311.8 133 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "4b7e3f2a-8a68-5f2d-97e6-4b96b820c309")
+	)
 	(text "In package"
 		(exclude_from_sim no)
 		(at 367.8 64.2 0)
@@ -536,6 +1069,18 @@
 			(justify left)
 		)
 		(uuid "4bf08f9c-836a-55c5-8b4e-d732384cf016")
+	)
+	(text "3.3 V, 1 A"
+		(exclude_from_sim no)
+		(at 235.8 115 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "4e717566-58ed-52c2-a580-602ccae7d2cd")
 	)
 	(text "About 0.2 A without the speaker"
 		(exclude_from_sim no)
@@ -559,6 +1104,30 @@
 		)
 		(uuid "508f2b5e-171c-5fe6-b0fe-3277dc232c33")
 	)
+	(text "microSD card"
+		(exclude_from_sim no)
+		(at 367.8 133 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "51beeed3-af12-54dd-b72f-e0f5f8d96da4")
+	)
+	(text "Wi-Fi 3.3 V, 1 A"
+		(exclude_from_sim no)
+		(at 235.8 205 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "530f1343-10ef-544e-8baf-6b84052508f1")
+	)
 	(text "SoC DRAM"
 		(exclude_from_sim no)
 		(at 367.8 61 0)
@@ -570,6 +1139,17 @@
 			(justify left)
 		)
 		(uuid "54cec262-c488-5139-86a9-21ae8b66800f")
+	)
+	(text "CAM_PWR_EN, limited"
+		(exclude_from_sim no)
+		(at 311.8 172.2 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "5a8afcfb-7d68-5b38-a919-31ce00d2c44c")
 	)
 	(text "BL-M8812EU2"
 		(exclude_from_sim no)
@@ -605,6 +1185,17 @@
 		)
 		(uuid "5d92f916-0452-5391-99c2-77113b9026b0")
 	)
+	(text "Apart from the SoC 3.3 V"
+		(exclude_from_sim no)
+		(at 235.8 208.2 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "63463b6d-24d1-5f08-b68a-5b8beab7d846")
+	)
 	(text "VBAT"
 		(exclude_from_sim no)
 		(at 79.5 116.5 0)
@@ -615,6 +1206,42 @@
 			(justify left)
 		)
 		(uuid "697a9b94-48db-5f4a-9761-503133bcde9d")
+	)
+	(text "IMU VDD"
+		(exclude_from_sim no)
+		(at 367.8 97 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "6b01fe1d-f052-5e68-a6b8-0bf5be5410a3")
+	)
+	(text "OV9281 DVDD"
+		(exclude_from_sim no)
+		(at 367.8 187 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "6b3d6d1b-4615-5845-817f-7e5bd8856810")
+	)
+	(text "LDO 2.8 V, switched"
+		(exclude_from_sim no)
+		(at 311.8 151 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "6e080dfe-4f34-5792-aba7-185f1d44ae2c")
 	)
 	(text "SoC core"
 		(exclude_from_sim no)
@@ -628,6 +1255,28 @@
 		)
 		(uuid "73176b5d-33b5-526d-99e5-3c36500fa042")
 	)
+	(text "IMU only, on with 1.8 V"
+		(exclude_from_sim no)
+		(at 235.8 100.2 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "7fb1cdbf-88e6-5f41-bc70-a4211d120b9a")
+	)
+	(text "OV9281 3, SC2336 37 mA"
+		(exclude_from_sim no)
+		(at 367.8 172.2 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "812e9dd6-2ee3-565c-af38-8eedae227db8")
+	)
 	(text "SoC 1.8 V I/O"
 		(exclude_from_sim no)
 		(at 367.8 79 0)
@@ -639,6 +1288,28 @@
 			(justify left)
 		)
 		(uuid "88aa352e-9c7b-5c41-80ce-712ac87e48f7")
+	)
+	(text "Down camera only, 52 mA"
+		(exclude_from_sim no)
+		(at 367.8 190.2 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "8fa67e0f-445c-519b-a51d-84efd223011e")
+	)
+	(text "Enable: PWR_SEQ2\nNever before 1.8 V"
+		(exclude_from_sim no)
+		(at 235.8 120.7 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "9ca53af8-51ca-52b5-8fef-209ad9f8d8ca")
 	)
 	(text "USB VBUS"
 		(exclude_from_sim no)
@@ -652,18 +1323,6 @@
 		)
 		(uuid "a06125c9-f658-54ce-892f-f2ba5454c36a")
 	)
-	(rectangle
-		(start 234 220)
-		(end 294 233)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "415e3d5f-9378-55bb-ac90-f5773ed29531")
-	)
 	(text "Receiver, GPS, speaker"
 		(exclude_from_sim no)
 		(at 235.8 223 0)
@@ -676,6 +1335,28 @@
 		)
 		(uuid "a803b2d9-191e-5a32-98f1-4040fc35fdaa")
 	)
+	(text "About 0.5 A max"
+		(exclude_from_sim no)
+		(at 367.8 208.2 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "ad3c126b-d34b-5b3d-a5c0-467a946adf9d")
+	)
+	(text "OV9281 24, SC2336 26 mA"
+		(exclude_from_sim no)
+		(at 367.8 154.2 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "b168ebb2-5df3-55be-83dd-c069a1549646")
+	)
 	(text "VDDC"
 		(exclude_from_sim no)
 		(at 367.8 46.2 0)
@@ -686,6 +1367,17 @@
 			(justify left)
 		)
 		(uuid "b74163f8-c7cd-5c88-aea5-3661b2060544")
+	)
+	(text "CAM_PWR_EN, limited"
+		(exclude_from_sim no)
+		(at 311.8 154.2 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "ba66ceb4-0ea1-5976-8daa-91065e14b7c8")
 	)
 	(text "VBUS"
 		(exclude_from_sim no)
@@ -720,6 +1412,18 @@
 		)
 		(uuid "cf403e8b-02c5-5e2b-8d23-08c48117dc15")
 	)
+	(text "Cameras AVDD"
+		(exclude_from_sim no)
+		(at 367.8 151 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "d13aa36a-e9dd-52f1-8e5c-3857190ae90d")
+	)
 	(text "Battery 2S-6S"
 		(exclude_from_sim no)
 		(at 31.8 115 0)
@@ -731,6 +1435,18 @@
 			(justify left)
 		)
 		(uuid "d49018f6-bdec-5f32-aae4-bc29c2489cde")
+	)
+	(text "LDO 1.2 V"
+		(exclude_from_sim no)
+		(at 311.8 187 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "d9535f18-cc17-5217-9ef3-f76620855f4d")
 	)
 	(text "1.8 V, 0.5 A"
 		(exclude_from_sim no)
@@ -778,6 +1494,18 @@
 		)
 		(uuid "e55518e9-82dd-5ae1-b575-93cd78bc6041")
 	)
+	(text "SoC USB, motor I/O"
+		(exclude_from_sim no)
+		(at 367.8 115 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "ec52763c-5083-5936-8b96-c09bb6b16296")
+	)
 	(text "DC-DC backpack, 5 V"
 		(exclude_from_sim no)
 		(at 95.8 205 0)
@@ -813,6 +1541,17 @@
 		)
 		(uuid "f4e70cb3-5fe4-5cbf-8a8c-d2626cc2397c")
 	)
+	(text "SD card, pin 15"
+		(exclude_from_sim no)
+		(at 311.8 136.2 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "f9da8f7a-4453-50c1-8240-da3a0bb59aea")
+	)
 	(polyline
 		(pts
 			(xy 146 118.5) (xy 162 118.5)
@@ -835,6 +1574,16 @@
 	)
 	(polyline
 		(pts
+			(xy 221 118.5) (xy 234 118.5)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(uuid "09ad500d-b223-51ca-b152-96c517d45b69")
+	)
+	(polyline
+		(pts
 			(xy 294 82.5) (xy 366 82.5)
 		)
 		(stroke
@@ -845,6 +1594,16 @@
 	)
 	(polyline
 		(pts
+			(xy 358 172.5) (xy 366 172.5)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(uuid "0d74919e-97fd-5880-8c08-d7e5d57cd76a")
+	)
+	(polyline
+		(pts
 			(xy 221 46.5) (xy 234 46.5)
 		)
 		(stroke
@@ -852,6 +1611,36 @@
 			(type solid)
 		)
 		(uuid "0fde7557-504a-552a-a66c-3d02b1801e49")
+	)
+	(polyline
+		(pts
+			(xy 302 172.5) (xy 310 172.5)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(uuid "17bed7c8-051c-56da-8d95-8054824f4225")
+	)
+	(polyline
+		(pts
+			(xy 294 118.5) (xy 366 118.5)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(uuid "1bd127b0-8d12-5e43-bb17-b1549c5acc8b")
+	)
+	(polyline
+		(pts
+			(xy 302 118.5) (xy 302 172.5)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(uuid "23bbef72-eda3-560a-a0c9-dc989cfaab81")
 	)
 	(polyline
 		(pts
@@ -875,6 +1664,16 @@
 	)
 	(polyline
 		(pts
+			(xy 221 100.5) (xy 234 100.5)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(uuid "482e38b3-a54f-5255-a408-a63672ae7233")
+	)
+	(polyline
+		(pts
 			(xy 78 118.5) (xy 94 118.5)
 		)
 		(stroke
@@ -882,6 +1681,16 @@
 			(type solid)
 		)
 		(uuid "57fbfacd-afc7-52b5-b271-698ab4a90a37")
+	)
+	(polyline
+		(pts
+			(xy 294 208.5) (xy 366 208.5)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(uuid "5e53961c-cbaa-5d07-8681-d34316f3e8ec")
 	)
 	(polyline
 		(pts
@@ -895,6 +1704,16 @@
 	)
 	(polyline
 		(pts
+			(xy 358 154.5) (xy 366 154.5)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(uuid "72c2bb58-7980-5d51-89ba-4757ea5a04cd")
+	)
+	(polyline
+		(pts
 			(xy 294 46.5) (xy 366 46.5)
 		)
 		(stroke
@@ -902,6 +1721,46 @@
 			(type solid)
 		)
 		(uuid "7482456b-da2b-53b6-9301-c6322b8c63c0")
+	)
+	(polyline
+		(pts
+			(xy 358 136.5) (xy 366 136.5)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(uuid "8de8fdac-0ae5-5a45-8b54-ffd023fdfc20")
+	)
+	(polyline
+		(pts
+			(xy 358 190.5) (xy 366 190.5)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(uuid "8f300b3a-e201-510c-995f-a05c4ae80dab")
+	)
+	(polyline
+		(pts
+			(xy 334 179) (xy 334 184)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(uuid "96ef5666-58b0-5952-a321-bb64db12eaff")
+	)
+	(polyline
+		(pts
+			(xy 221 208.5) (xy 234 208.5)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(uuid "a54a51a1-5858-5a7e-aabd-89b628959769")
 	)
 	(polyline
 		(pts
@@ -915,6 +1774,26 @@
 	)
 	(polyline
 		(pts
+			(xy 302 154.5) (xy 310 154.5)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(uuid "c9346920-0acb-539f-a531-313424d1bd41")
+	)
+	(polyline
+		(pts
+			(xy 302 136.5) (xy 310 136.5)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(uuid "d3eaef6a-ab04-526d-a8c5-bd412134f9ee")
+	)
+	(polyline
+		(pts
 			(xy 221 82.5) (xy 234 82.5)
 		)
 		(stroke
@@ -922,6 +1801,16 @@
 			(type solid)
 		)
 		(uuid "d76f7e19-4b6e-51eb-837b-73c8876a6f1a")
+	)
+	(polyline
+		(pts
+			(xy 294 100.5) (xy 366 100.5)
+		)
+		(stroke
+			(width 0.4)
+			(type solid)
+		)
+		(uuid "d9798ca7-1024-5503-947c-4fe3b344ba41")
 	)
 	(polyline
 		(pts
@@ -943,892 +1832,4 @@
 		)
 		(uuid "f74987ce-0734-509c-ae9c-c9819a0a46f9")
 	)
-	(polyline
-		(pts
-			(xy 221 100.5) (xy 234 100.5)
-		)
-		(stroke
-			(width 0.4)
-			(type solid)
-		)
-		(uuid "482e38b3-a54f-5255-a408-a63672ae7233")
-	)
-	(polyline
-		(pts
-			(xy 234 100.5) (xy 231.46 99.6) (xy 231.46 101.4) (xy 234 100.5)
-		)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill
-			(type color)
-			(color 0 0 0 0)
-		)
-		(uuid "46bdb1e3-2fa8-5606-820c-8958947b9ae2")
-	)
-	(rectangle
-		(start 234 94.0)
-		(end 294 107.0)
-		(stroke
-			(width 0.5)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "c4d2aba1-326a-5fdd-9a11-f742f78200a0")
-	)
-	(text "LDO 2.8 V"
-		(exclude_from_sim no)
-		(at 235.8 97.0 0)
-		(effects
-			(font
-				(size 1.9 1.9)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "1cf73420-9916-517d-9ce6-10e88722acea")
-	)
-	(text "IMU only, on with 1.8 V"
-		(exclude_from_sim no)
-		(at 235.8 100.2 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left)
-		)
-		(uuid "7fb1cdbf-88e6-5f41-bc70-a4211d120b9a")
-	)
-	(polyline
-		(pts
-			(xy 294 100.5) (xy 366 100.5)
-		)
-		(stroke
-			(width 0.4)
-			(type solid)
-		)
-		(uuid "d9798ca7-1024-5503-947c-4fe3b344ba41")
-	)
-	(polyline
-		(pts
-			(xy 366 100.5) (xy 363.46 99.6) (xy 363.46 101.4) (xy 366 100.5)
-		)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill
-			(type color)
-			(color 0 0 0 0)
-		)
-		(uuid "d6d4775d-0426-594a-a920-825a97d5235b")
-	)
-	(rectangle
-		(start 366 94.0)
-		(end 412 107.0)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "a54c9bf9-1ed3-5f33-8b8e-c0d346c9f383")
-	)
-	(text "IMU VDD"
-		(exclude_from_sim no)
-		(at 367.8 97.0 0)
-		(effects
-			(font
-				(size 1.9 1.9)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "6b01fe1d-f052-5e68-a6b8-0bf5be5410a3")
-	)
-	(text "ICM-40609-D, 1 mA"
-		(exclude_from_sim no)
-		(at 367.8 100.2 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left)
-		)
-		(uuid "10902e6e-5bfc-50db-9b95-ec013ea29a52")
-	)
-	(polyline
-		(pts
-			(xy 221 118.5) (xy 234 118.5)
-		)
-		(stroke
-			(width 0.4)
-			(type solid)
-		)
-		(uuid "09ad500d-b223-51ca-b152-96c517d45b69")
-	)
-	(polyline
-		(pts
-			(xy 234 118.5) (xy 231.46 117.6) (xy 231.46 119.4) (xy 234 118.5)
-		)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill
-			(type color)
-			(color 0 0 0 0)
-		)
-		(uuid "f76109d4-b0d4-5986-8110-e67b62a3d9de")
-	)
-	(rectangle
-		(start 234 112.0)
-		(end 294 125.0)
-		(stroke
-			(width 0.5)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "000e7564-1873-57f3-917a-fd600767b3f7")
-	)
-	(text "3.3 V, 1 A"
-		(exclude_from_sim no)
-		(at 235.8 115.0 0)
-		(effects
-			(font
-				(size 1.9 1.9)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "4e717566-58ed-52c2-a580-602ccae7d2cd")
-	)
-	(text "Enable: PWR_SEQ2\nNever before 1.8 V"
-		(exclude_from_sim no)
-		(at 235.8 120.7 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left)
-		)
-		(uuid "9ca53af8-51ca-52b5-8fef-209ad9f8d8ca")
-	)
-	(polyline
-		(pts
-			(xy 294 118.5) (xy 366 118.5)
-		)
-		(stroke
-			(width 0.4)
-			(type solid)
-		)
-		(uuid "1bd127b0-8d12-5e43-bb17-b1549c5acc8b")
-	)
-	(polyline
-		(pts
-			(xy 366 118.5) (xy 363.46 117.6) (xy 363.46 119.4) (xy 366 118.5)
-		)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill
-			(type color)
-			(color 0 0 0 0)
-		)
-		(uuid "8d016401-a20c-5c53-888e-aab8cd64c5d8")
-	)
-	(circle
-		(center 221 118.5)
-		(radius 0.7)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill
-			(type color)
-			(color 0 0 0 0)
-		)
-		(uuid "490f8fa8-a2f0-57fc-88bc-847a1e08f351")
-	)
-	(rectangle
-		(start 366 112.0)
-		(end 412 125.0)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "22ac5d24-e12e-560a-98b8-2346a7d23fe7")
-	)
-	(text "SoC USB, motor I/O"
-		(exclude_from_sim no)
-		(at 367.8 115.0 0)
-		(effects
-			(font
-				(size 1.9 1.9)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "ec52763c-5083-5936-8b96-c09bb6b16296")
-	)
-	(text "LEDs, external I2C\n(dToF, compass)"
-		(exclude_from_sim no)
-		(at 367.8 120.7 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left)
-		)
-		(uuid "37df6720-93ee-5d8e-8c14-a1559e291ed2")
-	)
-	(circle
-		(center 302 118.5)
-		(radius 0.7)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill
-			(type color)
-			(color 0 0 0 0)
-		)
-		(uuid "753418f3-fc61-51b4-9c6e-6b82495bd51a")
-	)
-	(polyline
-		(pts
-			(xy 302 118.5) (xy 302 172.5)
-		)
-		(stroke
-			(width 0.4)
-			(type solid)
-		)
-		(uuid "23bbef72-eda3-560a-a0c9-dc989cfaab81")
-	)
-	(circle
-		(center 302 136.5)
-		(radius 0.7)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill
-			(type color)
-			(color 0 0 0 0)
-		)
-		(uuid "165e4ade-631a-5b17-a133-62bd4c7865fd")
-	)
-	(circle
-		(center 302 154.5)
-		(radius 0.7)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill
-			(type color)
-			(color 0 0 0 0)
-		)
-		(uuid "6633f562-3b08-5545-839b-87f3e142dc90")
-	)
-	(polyline
-		(pts
-			(xy 302 136.5) (xy 310 136.5)
-		)
-		(stroke
-			(width 0.4)
-			(type solid)
-		)
-		(uuid "d3eaef6a-ab04-526d-a8c5-bd412134f9ee")
-	)
-	(polyline
-		(pts
-			(xy 310 136.5) (xy 307.46 135.6) (xy 307.46 137.4) (xy 310 136.5)
-		)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill
-			(type color)
-			(color 0 0 0 0)
-		)
-		(uuid "ff764704-4de2-5126-9fad-c4abf5c83597")
-	)
-	(rectangle
-		(start 310 130.0)
-		(end 358 143.0)
-		(stroke
-			(width 0.5)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "3e62bf2a-bb11-5838-bd10-c07930abbefe")
-	)
-	(text "Switch 3.3 V"
-		(exclude_from_sim no)
-		(at 311.8 133.0 0)
-		(effects
-			(font
-				(size 1.9 1.9)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "4b7e3f2a-8a68-5f2d-97e6-4b96b820c309")
-	)
-	(text "SD card, pin 15"
-		(exclude_from_sim no)
-		(at 311.8 136.2 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left)
-		)
-		(uuid "f9da8f7a-4453-50c1-8240-da3a0bb59aea")
-	)
-	(polyline
-		(pts
-			(xy 358 136.5) (xy 366 136.5)
-		)
-		(stroke
-			(width 0.4)
-			(type solid)
-		)
-		(uuid "8de8fdac-0ae5-5a45-8b54-ffd023fdfc20")
-	)
-	(polyline
-		(pts
-			(xy 366 136.5) (xy 363.46 135.6) (xy 363.46 137.4) (xy 366 136.5)
-		)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill
-			(type color)
-			(color 0 0 0 0)
-		)
-		(uuid "7eb64356-f95b-5b75-b4d8-54095e5d5b2f")
-	)
-	(rectangle
-		(start 366 130.0)
-		(end 412 143.0)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "9eeb339e-d652-5305-a1e5-49ca1e3ee716")
-	)
-	(text "microSD card"
-		(exclude_from_sim no)
-		(at 367.8 133.0 0)
-		(effects
-			(font
-				(size 1.9 1.9)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "51beeed3-af12-54dd-b72f-e0f5f8d96da4")
-	)
-	(text "Via NVT4858, card side\n3.3 or 1.8 V (pin 30)"
-		(exclude_from_sim no)
-		(at 367.8 138.7 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left)
-		)
-		(uuid "3e9c916d-74da-5e90-be56-f8d6ddf2dd48")
-	)
-	(polyline
-		(pts
-			(xy 302 154.5) (xy 310 154.5)
-		)
-		(stroke
-			(width 0.4)
-			(type solid)
-		)
-		(uuid "c9346920-0acb-539f-a531-313424d1bd41")
-	)
-	(polyline
-		(pts
-			(xy 310 154.5) (xy 307.46 153.6) (xy 307.46 155.4) (xy 310 154.5)
-		)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill
-			(type color)
-			(color 0 0 0 0)
-		)
-		(uuid "28e9c6bc-f223-5bb8-bd3d-31417470c8f0")
-	)
-	(rectangle
-		(start 310 148.0)
-		(end 358 161.0)
-		(stroke
-			(width 0.5)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "839e22e0-2af2-5a31-b5f7-972d13dd1397")
-	)
-	(text "LDO 2.8 V, switched"
-		(exclude_from_sim no)
-		(at 311.8 151.0 0)
-		(effects
-			(font
-				(size 1.9 1.9)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "6e080dfe-4f34-5792-aba7-185f1d44ae2c")
-	)
-	(text "CAM_PWR_EN, limited"
-		(exclude_from_sim no)
-		(at 311.8 154.2 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left)
-		)
-		(uuid "ba66ceb4-0ea1-5976-8daa-91065e14b7c8")
-	)
-	(polyline
-		(pts
-			(xy 358 154.5) (xy 366 154.5)
-		)
-		(stroke
-			(width 0.4)
-			(type solid)
-		)
-		(uuid "72c2bb58-7980-5d51-89ba-4757ea5a04cd")
-	)
-	(polyline
-		(pts
-			(xy 366 154.5) (xy 363.46 153.6) (xy 363.46 155.4) (xy 366 154.5)
-		)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill
-			(type color)
-			(color 0 0 0 0)
-		)
-		(uuid "d9e6c1d9-05d8-542a-bcc3-d7191bb67096")
-	)
-	(rectangle
-		(start 366 148.0)
-		(end 412 161.0)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "9d9b76a5-a47d-581d-aa89-9b9ca7746676")
-	)
-	(text "Cameras AVDD"
-		(exclude_from_sim no)
-		(at 367.8 151.0 0)
-		(effects
-			(font
-				(size 1.9 1.9)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "d13aa36a-e9dd-52f1-8e5c-3857190ae90d")
-	)
-	(text "OV9281 24, SC2336 26 mA"
-		(exclude_from_sim no)
-		(at 367.8 154.2 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left)
-		)
-		(uuid "b168ebb2-5df3-55be-83dd-c069a1549646")
-	)
-	(polyline
-		(pts
-			(xy 302 172.5) (xy 310 172.5)
-		)
-		(stroke
-			(width 0.4)
-			(type solid)
-		)
-		(uuid "17bed7c8-051c-56da-8d95-8054824f4225")
-	)
-	(polyline
-		(pts
-			(xy 310 172.5) (xy 307.46 171.6) (xy 307.46 173.4) (xy 310 172.5)
-		)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill
-			(type color)
-			(color 0 0 0 0)
-		)
-		(uuid "394c78e1-9878-5d5e-996f-7621a57b5a53")
-	)
-	(rectangle
-		(start 310 166.0)
-		(end 358 179.0)
-		(stroke
-			(width 0.5)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "3d5ff92b-7aec-5a1c-9bbe-c711b6c95c20")
-	)
-	(text "LDO 1.8 V, switched"
-		(exclude_from_sim no)
-		(at 311.8 169.0 0)
-		(effects
-			(font
-				(size 1.9 1.9)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "1dfb94ef-6820-5b56-abe3-30985badbe87")
-	)
-	(text "CAM_PWR_EN, limited"
-		(exclude_from_sim no)
-		(at 311.8 172.2 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left)
-		)
-		(uuid "5a8afcfb-7d68-5b38-a919-31ce00d2c44c")
-	)
-	(polyline
-		(pts
-			(xy 358 172.5) (xy 366 172.5)
-		)
-		(stroke
-			(width 0.4)
-			(type solid)
-		)
-		(uuid "0d74919e-97fd-5880-8c08-d7e5d57cd76a")
-	)
-	(polyline
-		(pts
-			(xy 366 172.5) (xy 363.46 171.6) (xy 363.46 173.4) (xy 366 172.5)
-		)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill
-			(type color)
-			(color 0 0 0 0)
-		)
-		(uuid "feab641b-58f5-5236-9e30-c707ef79c5f5")
-	)
-	(rectangle
-		(start 366 166.0)
-		(end 412 179.0)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "6615c81d-3f5c-5668-9a7d-54c625678155")
-	)
-	(text "Cameras DOVDD"
-		(exclude_from_sim no)
-		(at 367.8 169.0 0)
-		(effects
-			(font
-				(size 1.9 1.9)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "423a982f-a81f-5c01-93cc-07abd5c7138c")
-	)
-	(text "OV9281 3, SC2336 37 mA"
-		(exclude_from_sim no)
-		(at 367.8 172.2 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left)
-		)
-		(uuid "812e9dd6-2ee3-565c-af38-8eedae227db8")
-	)
-	(polyline
-		(pts
-			(xy 334 179) (xy 334 184)
-		)
-		(stroke
-			(width 0.4)
-			(type solid)
-		)
-		(uuid "96ef5666-58b0-5952-a321-bb64db12eaff")
-	)
-	(polyline
-		(pts
-			(xy 334 184) (xy 333.1 181.46) (xy 334.9 181.46) (xy 334 184)
-		)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill
-			(type color)
-			(color 0 0 0 0)
-		)
-		(uuid "56957e33-0f98-5d20-8ab2-f608ee6dbe57")
-	)
-	(rectangle
-		(start 310 184.0)
-		(end 358 197.0)
-		(stroke
-			(width 0.5)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "3a038705-df87-5abc-bf0c-ad8726fe5d33")
-	)
-	(text "LDO 1.2 V"
-		(exclude_from_sim no)
-		(at 311.8 187.0 0)
-		(effects
-			(font
-				(size 1.9 1.9)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "d9535f18-cc17-5217-9ef3-f76620855f4d")
-	)
-	(text "After the camera 1.8 V"
-		(exclude_from_sim no)
-		(at 311.8 190.2 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left)
-		)
-		(uuid "16f8a198-d57c-5979-bd25-d583b05f2124")
-	)
-	(polyline
-		(pts
-			(xy 358 190.5) (xy 366 190.5)
-		)
-		(stroke
-			(width 0.4)
-			(type solid)
-		)
-		(uuid "8f300b3a-e201-510c-995f-a05c4ae80dab")
-	)
-	(polyline
-		(pts
-			(xy 366 190.5) (xy 363.46 189.6) (xy 363.46 191.4) (xy 366 190.5)
-		)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill
-			(type color)
-			(color 0 0 0 0)
-		)
-		(uuid "1d95c80c-d67f-50dc-94b0-9c09d207a1c9")
-	)
-	(rectangle
-		(start 366 184.0)
-		(end 412 197.0)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "14a38569-eab7-552b-ad34-df3325d62132")
-	)
-	(text "OV9281 DVDD"
-		(exclude_from_sim no)
-		(at 367.8 187.0 0)
-		(effects
-			(font
-				(size 1.9 1.9)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "6b3d6d1b-4615-5845-817f-7e5bd8856810")
-	)
-	(text "Down camera only, 52 mA"
-		(exclude_from_sim no)
-		(at 367.8 190.2 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left)
-		)
-		(uuid "8fa67e0f-445c-519b-a51d-84efd223011e")
-	)
-	(polyline
-		(pts
-			(xy 221 208.5) (xy 234 208.5)
-		)
-		(stroke
-			(width 0.4)
-			(type solid)
-		)
-		(uuid "a54a51a1-5858-5a7e-aabd-89b628959769")
-	)
-	(polyline
-		(pts
-			(xy 234 208.5) (xy 231.46 207.6) (xy 231.46 209.4) (xy 234 208.5)
-		)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill
-			(type color)
-			(color 0 0 0 0)
-		)
-		(uuid "400aa9e9-6bc7-5cec-8d14-75c3d363d7f4")
-	)
-	(rectangle
-		(start 234 202.0)
-		(end 294 215.0)
-		(stroke
-			(width 0.5)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "cc8d9455-0b82-5062-9de0-a63348cc4693")
-	)
-	(text "Wi-Fi 3.3 V, 1 A"
-		(exclude_from_sim no)
-		(at 235.8 205.0 0)
-		(effects
-			(font
-				(size 1.9 1.9)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "530f1343-10ef-544e-8baf-6b84052508f1")
-	)
-	(text "Apart from the SoC 3.3 V"
-		(exclude_from_sim no)
-		(at 235.8 208.2 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left)
-		)
-		(uuid "63463b6d-24d1-5f08-b68a-5b8beab7d846")
-	)
-	(polyline
-		(pts
-			(xy 294 208.5) (xy 366 208.5)
-		)
-		(stroke
-			(width 0.4)
-			(type solid)
-		)
-		(uuid "5e53961c-cbaa-5d07-8681-d34316f3e8ec")
-	)
-	(polyline
-		(pts
-			(xy 366 208.5) (xy 363.46 207.6) (xy 363.46 209.4) (xy 366 208.5)
-		)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(fill
-			(type color)
-			(color 0 0 0 0)
-		)
-		(uuid "803f58be-f56c-51cf-ade8-f3a6b6f0da76")
-	)
-	(rectangle
-		(start 366 202.0)
-		(end 412 215.0)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "a257e3b7-a9e6-5d49-a0de-3c7fd1a2b5ba")
-	)
-	(text "BL-M8731BU3"
-		(exclude_from_sim no)
-		(at 367.8 205.0 0)
-		(effects
-			(font
-				(size 1.9 1.9)
-				(bold yes)
-			)
-			(justify left)
-		)
-		(uuid "0406df47-59df-56f9-98e2-434fcbe7cba9")
-	)
-	(text "About 0.5 A max"
-		(exclude_from_sim no)
-		(at 367.8 208.2 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left)
-		)
-		(uuid "ad3c126b-d34b-5b3d-a5c0-467a946adf9d")
-	)
-	)
+)
