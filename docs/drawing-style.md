@@ -82,6 +82,7 @@ The maintainer's preferences (2026-12-26). `power-input` is the example.
 - Leave room between symbols: no label or value touches a neighbour.
 - Ground symbols of neighbouring parts on one level; lengthen the wire if a part ends higher.
 - Capacitors and diodes between a rail and ground sit about halfway, not right under the rail.
+- In a resistor divider the tap goes at the midpoint between the two resistors.
 - Once the maintainer has edited a sheet, change it in place. Never regenerate it from a
   script.
 

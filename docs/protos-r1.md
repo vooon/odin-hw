@@ -95,8 +95,11 @@ signalling. External connectors go through small buffers.
 - Chip, proposed: NXP NVT4858HKZ, C3035811. Read: host side 1.08 to 1.98 V, card side 1.62
   to 3.6 V, SDR104, up to 208 MHz, 8 kV ESD protection on the card side. The TXS0206 takes
   3.3 V on the host side but stops at 60 Mbit/s per line, so it would gain nothing.
-- Card-side supply of the chip: 3.3 V or 1.8 V, chosen by pin 30, low = 3.3 V. A TPS2116
-  power multiplexer may do it (data sheet not read). It must go off together with the card.
+- Second source with the same pinout: Nexperia NXS0506GU, C27795240 (Read, both data sheets).
+- Card-side supply of the chip: 3.3 V or 1.8 V, chosen by pin 30, low = 3.3 V, with a TPS2116 in
+  manual mode. It takes its 3.3 V from the switched card supply, so it goes off with the card.
+  It waits for its output to fall before it connects 1.8 V: 1 k across 1 uF, under 1 ms; the 1 k
+  draws 1.8 mA at 1.8 V and 3.3 mA at 3.3 V (computed).
 - The card's 3.3 V is switched by pin 15. An SoC reset must cut it, so that the card starts
   again at 3.3 V signalling.
 - `VDDIO_SD0_EMMC` now belongs to the 1.8 V group. `PWR_SEQ2` still holds back the 3.3 V
@@ -107,9 +110,21 @@ signalling. External connectors go through small buffers.
 - Needs driver work in Linux: the vendor code switches an on-chip supply this package does
   not use. Until then the card runs at 3.3 V signalling.
 
-- **Card socket (decided, owner, 2026-12-26):** the kind used on the Duo 256M; hot glue holds
-  the card if vibration proves a problem. The Duo's schematic names no part, only
-  "CONN_TF 2x2 9P": identify it from the board. No separate ESD parts on the card lines:
+- **Card socket (decided, owner, 2026-12-26):** the short-body kind (短体) used on the Duo 256M and the
+  Avaota F2: it covers only the contacts, about 11.4 x 5.5 mm, and 9.7 mm of the card stays
+  outside. Hot glue holds the card if vibration proves a problem.
+  - **With detect contacts (owner, 2026-12-26: cheaper):** LCKELEC TF-027H300, C50380692, 3.0 mm high,
+    2,570 in stock, 0.21 USD, to 85 C. HOAUC HYCW104-TF08-375B, C2962029, 3.75 mm, 12,934 in stock, 0.23 USD,
+    has the same recommended pads (Read, both drawings), so it is the second source.
+    The sheet still names the SOFNG TF-021B: to change.
+  - All of these are "extended" parts at JLCPCB; the stock index lists no microSD socket as basic or preferred.
+  - The drawings do not say whether the detect switch is open or closed with a card in: measure one.
+    Proposed: wire it to pin 14 and keep the 10 k to ground, which decides for as long as it is fitted.
+- **No card detect (owner, 2026-12-26):** the board cannot run without its card. Pin 14 must read
+  low, which means "card present" (Read: vendor device tree, active low; the Duo pulls it low
+  through a transistor when a card is in; the pin has a pull-up inside). Whether the boot ROM
+  looks at it is not known, so the pin keeps its function and has 10 k to ground.
+- No separate ESD parts on the card lines:
   the translator has them built in.
 
 ### Buffers on external signals
@@ -353,6 +368,19 @@ JTAG is attachable.
   buses, the card supply and the card signal supply. In-line pads on the camera pairs.
 - None on the SD card data lines, the crystal and the regulators' feedback pins.
 - If the layout gets tight, the sensor and I2C points go first, the supplies last.
+
+### Storage page
+
+**Drawn, 2026-12-26 (sheet `storage`, for the owner's review).**
+
+- Card supply: TPS22919, C2149796, with its output discharge connected.
+- **The card is on by default:** 10 k from the switch's enable to 1.8 V, pin 15 through 1 k. No board
+  we have drawings of shows what the boot ROM does with pin 15: the Duos feed the card directly, Sophgo's
+  board only takes the signal to a connector. If the ROM drives it low, leave out the 1 k.
+- **Open: an SoC reset then does not cut the card by itself,** because the pin floats and the 10 k keeps it
+  on. After a watchdog reset during 1.8 V signalling the card may not answer the boot ROM. If the ROM
+  turns out to drive pin 15 high, leave out the 10 k and the reset cuts the card. To measure on the Duo:
+  pin function and output of `XGPIOA_14` as the boot ROM leaves them. Until then: no 1.8 V signalling.
 
 ### Control signals
 
