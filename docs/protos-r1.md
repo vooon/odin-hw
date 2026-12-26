@@ -116,10 +116,9 @@ signalling. External connectors go through small buffers.
   - **With detect contacts (owner, 2026-12-26: cheaper):** LCKELEC TF-027H300, C50380692, 3.0 mm high,
     2,570 in stock, 0.21 USD, to 85 C. HOAUC HYCW104-TF08-375B, C2962029, 3.75 mm, 12,934 in stock, 0.23 USD,
     has the same recommended pads (Read, both drawings), so it is the second source.
-    The sheet still names the SOFNG TF-021B: to change.
   - All of these are "extended" parts at JLCPCB; the stock index lists no microSD socket as basic or preferred.
   - The drawings do not say whether the detect switch is open or closed with a card in: measure one.
-    Proposed: wire it to pin 14 and keep the 10 k to ground, which decides for as long as it is fitted.
+    Drawn: wired between pin 14 and ground, with the 10 k to ground, which decides for as long as it is fitted.
 - **No card detect (owner, 2026-12-26):** the board cannot run without its card. Pin 14 must read
   low, which means "card present" (Read: vendor device tree, active low; the Duo pulls it low
   through a transistor when a card is in; the pin has a pull-up inside). Whether the boot ROM
@@ -374,6 +373,8 @@ JTAG is attachable.
 **Drawn, 2026-12-26 (sheet `storage`, for the owner's review).**
 
 - Card supply: TPS22919, C2149796, with its output discharge connected.
+- **Order for the driver:** set pin 30 low (3.3 V) first, then switch the card off with pin 15. With 1.8 V
+  still selected the translator stays powered from `1V8` and feeds the unpowered card through its lines.
 - **The card is on by default:** 10 k from the switch's enable to 1.8 V, pin 15 through 1 k. No board
   we have drawings of shows what the boot ROM does with pin 15: the Duos feed the card directly, Sophgo's
   board only takes the signal to a connector. If the ROM drives it low, leave out the 1 k.

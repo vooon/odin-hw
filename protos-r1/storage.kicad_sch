@@ -1507,7 +1507,7 @@
 					)
 				)
 			)
-			(property "Description" "microSD card socket, short body, no card detect"
+			(property "Description" "microSD card socket, short body, with detect switch between DET and POL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1692,7 +1692,9 @@
 						)
 					)
 				)
-			)
+			(pin passive line (at 12.7 -7.62 180) (length 5.08) (name "DET" (effects (font (size 1.27 1.27)))) (number "G4" (effects (font (size 1.27 1.27)))))
+			(pin passive line (at 12.7 -12.7 180) (length 5.08) (name "POL" (effects (font (size 1.27 1.27)))) (number "G3" (effects (font (size 1.27 1.27)))))
+		)
 			(embedded_fonts no)
 		)
 		(symbol "odin:XT_Pad"
@@ -1807,7 +1809,7 @@
 		)
 		(uuid "0a85c8c2-dcb9-58b7-b2f4-05e9e21ed559")
 	)
-	(text "1. The card is on by default (10 k to 1V8). SD_PWR_EN low cuts it.\n2. Open: what the boot ROM does with SD_PWR_EN. If it drives it low, do not fit the 1 k resistor.\n3. SD_1V8_EN: low = 3.3 V, high = 1.8 V. The 1 k at SD_VIO discharges it on the way to 1.8 V.\n4. Second sources: NXS0506GU for the translator, TF-027H300 for the socket.\n5. SD_CD low = card present. The board has no card detect."
+	(text "1. The card is on by default (10 k to 1V8). SD_PWR_EN low cuts it.\n2. Open: what the boot ROM does with SD_PWR_EN. If it drives it low, do not fit the 1 k resistor.\n3. SD_1V8_EN: low = 3.3 V, high = 1.8 V. The 1 k at SD_VIO discharges it on the way to 1.8 V.\n4. Second sources: NXS0506GU for the translator, HYCW104 for the socket.\n5. SD_CD low = card present. The 10 k holds it low, whatever the detect switch in the socket does."
 		(exclude_from_sim no)
 		(at 83.82 218.44 0)
 		(effects
@@ -4029,7 +4031,7 @@
 				)
 			)
 		)
-		(property "Value" "TF-021B-H265"
+		(property "Value" "TF-027H300"
 			(at 274.32 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4072,7 +4074,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C498185"
+		(property "LCSC" "C50380692"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -4106,6 +4108,12 @@
 		)
 		(pin "8"
 			(uuid "394c2645-0f91-5866-bbd0-8bbcec673586")
+		)
+		(pin "G4"
+			(uuid "4e0502a8-986a-5e76-a381-1bb1702b4447")
+		)
+		(pin "G3"
+			(uuid "823f55e7-b4e0-52f2-ba1e-5c0892aab624")
 		)
 		(pin "SH"
 			(uuid "8274786d-80ee-5ea5-9635-3fb1e6aaef83")
@@ -6595,4 +6603,9 @@
 			)
 		)
 	)
+	(wire (pts (xy 287.02 99.06) (xy 289.56 99.06)) (stroke (width 0) (type default)) (uuid "bfc86285-c7cc-5145-a9dc-bbec25c5d855"))
+	(wire (pts (xy 287.02 104.14) (xy 292.1 104.14)) (stroke (width 0) (type default)) (uuid "4f74a136-79e8-5858-8681-b3aea185e520"))
+	(wire (pts (xy 292.1 104.14) (xy 292.1 111.76)) (stroke (width 0) (type default)) (uuid "550f145f-6628-5a66-a88d-97296235298d"))
+	(global_label "SD_CD" (shape output) (at 289.56 99.06 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b133e628-6cc0-52f4-abce-90b2bb587c01") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 289.56 99.06 0) (hide yes) (effects (font (size 1.27 1.27)))))
+	(symbol (lib_id "odin:GND") (at 292.1 111.76 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "fdb82abc-5ed4-5741-89b7-ae0818d7eb40") (property "Reference" "#PWR690" (at 292.1 118.11 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 292.1 116.205 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 292.1 111.76 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 292.1 111.76 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 292.1 111.76 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "33278091-6b5a-55cf-a376-6d261690841d")) (instances (project "protos-r1" (path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/267706ae-baf5-51c0-ac1e-9b01d72bb51f" (reference "#PWR690") (unit 1)))))
 )
