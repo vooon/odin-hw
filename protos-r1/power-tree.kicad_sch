@@ -924,7 +924,7 @@
 		)
 		(uuid "19d1f77b-cd26-5c16-867f-0ce7b25644dd")
 	)
-	(text "Set to 5.0-5.1 V\nInput rated 36-40 V"
+	(text "TPS54360B, 5.0 V\nInput rated 60 V"
 		(exclude_from_sim no)
 		(at 95.8 120.7 0)
 		(effects
@@ -1026,7 +1026,7 @@
 		)
 		(uuid "30392d9d-6cbc-543b-bbc9-3a0642f2a6aa")
 	)
-	(text "Status: proposal, 2026-12-26. No regulator is chosen; currents are budgets or estimates."
+	(text "Status: proposal, 2026-12-26. Regulators: see pages 3 and 4; currents are budgets or estimates."
 		(exclude_from_sim no)
 		(at 30 236 0)
 		(effects

@@ -69,6 +69,11 @@ Rules:
 - When generating a new symbol (for example from a datasheet pin table), set
   the prefix from the table above and add it to the project library.
 
+## Values
+
+Resistors, capacitors and inductors: number and multiplier only, `100k`, `22u`, `6.8p`. No unit
+letters; the symbol says what it is. Parts lists are matched by LCSC number, not by value.
+
 ## Sheet layout
 
 The maintainer's preferences (2026-12-26). `power-soc` is the example.

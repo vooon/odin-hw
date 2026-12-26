@@ -44,7 +44,7 @@ Proposed values, for the layout stage:
 | --- | --- | --- |
 | 1 | `protos-r1` | Block diagram |
 | 2 | `power-tree` | Sources, converters, rails, loads (drawing only, no parts) |
-| 3 | `power-input` | Battery 2S-6S, buck, OR with USB |
+| 3 | `power-input` | Battery 2S-6S, TVS, buck, OR with USB |
 | 4 | `power-soc` | SoC rails, sequencing, 2.8 V LDOs |
 | 5 | `soc` | SG2002, crystal, straps, decoupling |
 | 6 | `storage` | microSD, its supply, pad voltage |
@@ -186,6 +186,46 @@ the owner, 2026-12-26: looks correct.
   falls to about 3.7 V; the pin sees 1.38 V at 5.1 V.
 - The 2.8 V regulators and the camera supplies are not on the sheet yet.
 - Open: the order at power-off (3.3 V first, core last) when the battery is pulled.
+
+## Power input
+
+**Proposed, 2026-12-26** (owner agrees that back EMF calls for margin):
+
+- Battery to 5 V: TPS54360B (C524806), rated to 60 V. The 32 to 40 V converters would sit at their
+  limit: a TVS diode for 6S (26 V standoff) holds a spike only to about 42 V at full current.
+- TVS at the battery input: SMAJ26A, 400 W (C309879). The ESC's 470 u takes the switching spikes
+  and the converter stands 60 V, so a larger one is not needed.
+- **Rule (owner, 2026-12-26): do not protect against every possible thing.** Board space and solder
+  points count; look for the smaller part.
+- Design levels (owner, 2026-12-26: no continuous 60 V needed): 25.2 V continuous, about 42 V for
+  short spikes. Only the converter chip is rated higher; input capacitors are 50 V parts.
+- Estimated, not measured: the ESC's 470 u capacitor absorbs switching spikes (under 1 mJ each)
+  and damps the ringing at plug-in, which without damping can reach twice the battery voltage. It
+  does not absorb braking: 0.14 J from 25 to 35 V, against roughly 26 J in one 5 inch propeller
+  and motor at 25000 rpm. That energy goes into the battery.
+- **Battery or USB: TPS2116 (C3235557), decided (owner, 2026-12-26);** USB gets a TVS diode in any
+  case. Read: 1.6 to 5.5 V, 6 V absolute maximum, 2.5 A; blocks current back into either
+  input; switches over in about 8 us at 5 V.
+  - Battery first: MODE to VIN1 (the converter), PR1 from a divider of VIN1. 30 k / 10 k gives
+    4.0 V (3.68 to 4.32 V over the reference's tolerance). Below that the switch takes USB even
+    if none is connected (Read), so it must not trip on a sagging 2S battery.
+  - **USB input: 1 u and a TVS diode, PTVS5V0S1UR (C478011, SOD-123W,
+    400 W); no damping network (owner, 2026-12-26).**
+    Calculated for a live 5.25 V cable of 0.5 to 2 uH: 6.5 to 7.3 V at the pin for 3 to 7 us, over
+    the 6 V limit but with very little energy; accepted. Without the TVS it is 8.8 to 9.7 V, so
+    the TVS stays. To check with an oscilloscope on the first board.
+  - 100 u at the output: TI asks for about that much where current could flow backwards.
+- The ESC carries a 470 u, 35 V, 105 C Rubycon capacitor (owner).
+- **Drawn, 2026-12-26 (sheet `power-input`, for the owner's review).** Converter by TI's procedure
+  for 2 A: 600 kHz (162 k), 10 uH, 2 x 47 u, divider 53.6 k / 10.2 k for 5.00 V, compensation
+  10 k, 15 n and 56 p, catch diode PMEG6030EP (C456127, SOD-128, 60 V, 3 A), roughly 0.8 W at
+  6S and 2 A.
+  - EN is left open, so the converter runs down to about 4 V and a weak 2S battery never
+    switches it off by a threshold of ours. Below about 5.5 V its output follows the battery.
+  - The compensation does not count the 100 u behind the switch; that makes the loop slower.
+    Check the load step on the first board.
+  - Diode symbols have pin 1 = anode. KiCad's stock footprints have pad 1 = cathode: mind this when
+    footprints are assigned.
 
 ## Pin plan
 
@@ -347,7 +387,17 @@ reference one step is 0.44 mV.
   controllers, so **it needs a divider too**: about 1:2, which brings 3.3 V to 1.65 V. One step
   is then 0.88 mV at the ESC's output, about the same as a 12-bit ADC on 3.3 V.
 - The 4 to 19 mV measured on the bench were without propellers, so at very little current.
-- Each input: divider, clamp to protect the 1.8 V pin, about 100 nF at the pin. Average in
+- **Protection (owner, 2026-12-26: back EMF of the motors can be high).** The pins take 1.98 V at
+  most (Read). Proposed:
+  - Battery: 220 k / 10 k, ratio 1:23. A full 6S gives 1.10 V, and the 42 V to which a 6S TVS diode
+    limits a spike gives 1.83 V, so the divider alone keeps the pin safe. One step is 10 mV at
+    the battery. The ratio 1:15 first planned would give 2.6 V at 42 V.
+  - Current: 10 k / 10 k, so 3.3 V gives 1.65 V. With the battery on this contact by mistake, the
+    10 k limits the current to about 2.3 mA.
+  - Both: a low-leakage diode pair (BAV199) to 1.8 V and ground behind the divider, then 1 k in
+    series and 100 nF at the pin. The diodes alone hold only about 2.4 V, so they are the second
+    line; the 1 k limits what reaches the chip.
+- Each input: 100 nF at the pin. Average in
   software. The current scale is a parameter, set against a known load.
 - No amplifier and no external ADC.
 
@@ -634,7 +684,11 @@ Proposed:
 - The remote USB-C socket needs its own two 5.1 k pull-downs on CC1 and CC2 (no CC wire in
   the cable); without them a C-to-C cable gives no power. A USB-C socket board that
   already has them will do.
-- ESD protection on our board, after the pads; it then covers both connectors.
+- ESD protection on our board, after the pads; it then covers both connectors. **Part (owner,
+  2026-12-26): USBLC6-2P6, C15999, SOT-666,** on D+ and D-; nothing on the CC pins.
+- Read, for comparison: the Duo 256M has no protection on D+/D- and VBUS; the Duo S has one ESD
+  diode each on D+, D-, CC1 and CC2, none on VBUS. Both have a Schottky diode and a converter for
+  18 V behind VBUS, where we have the TPS2116 with its 6 V limit, hence our TVS.
 - Only one of the two connectors may be used at a time: they are in parallel. With the
   extension fitted, the on-board connector may stay unfitted.
 - Cable short, D+/D- twisted; the usable length at 480 Mbit/s is to be tested.
