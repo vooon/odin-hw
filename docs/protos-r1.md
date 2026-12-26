@@ -5,6 +5,12 @@ Labels: **Decided** (owner), **Read** (documents or source), **Measured**
 workspace brief (`fc-project-context.md`, sections 7 to 12), which stays the
 source of truth for them.
 
+## Format
+
+**Direction (owner, 2026-12-26):** the SpeedyBee F405 AIO, V1 and V2 (25.5 x 25.5 mm
+M2 holes, 33 x 33 mm, 3S-6S), is the model for a later AIO. Ours may
+be a few cm bigger. `protos-r1` uses an external ESC, so it has no power stage.
+
 ## Pages
 
 | Page | File | Content |
@@ -170,10 +176,125 @@ Read (firmware header and vendor spreadsheet): UART0 30, UART1 31, I2C0-4 32 to
 SPI3 and UART2-4 have none. The SG2002 manual counts SPI from 1 in its interrupt
 tables: its "SPI2" is our SPI1.
 
+## Parts
+
+**Rule (owner, 2026-12-26):** most parts should be stocked by LCSC or JLCPCB, so
+they are bought off the shelf. The SG2002 is the exception: the owner buys a
+small lot through another service, whose manager offered to help.
+
+**Price against quality (owner, 2026-12-26):** at these volumes cents do not
+matter; genuine, good-quality parts matter more, in balance with the price (5
+times the price for a small gain is too much). No clones.
+
+### IMU
+
+**Decided (owner, 2026-12-26):** TDK ICM-40609-D, LCSC C5360621, on SPI1 at 1.8 V I/O. TDK sells it
+for drones, it is cheap and stocked, Betaflight supports it, and Flix's driver
+library has had a driver since 2026-07, which helps the Flix port. The
+ICM-42688-P has lower noise but costs five times as much, which the owner, paying
+out of pocket, does not accept.
+
+Stock and unit price are from a third-party index of the JLCPCB catalogue
+(jlcsearch, 2026-12-26); check them at LCSC before ordering.
+
+| Part | LCSC | Stock | USD | Gyro noise, mdps/rtHz | Betaflight's position |
+| --- | --- | --- | --- | --- | --- |
+| ICM-40609-D | C5360621 | 5575 | 3.9 | 4.5 | supported |
+| ICM-42688-P | C1850418 | 3157 | 20.0 | 2.8 | recommended for new designs |
+| IIM-42652 | C2988404 | 2043 | 12.4 | not checked | supported |
+| BMI088 | C194919 | 7219 | 6.8 | not checked | not supported |
+| LSM6DSV32X | C22461202 | 3730 | 4.4 | not checked | supported since 2026-09, disputed |
+| LSM6DSV16X | C5267406 | 2867 | 3.6 | 2.8 | removed 2026-05 for performance; its build flag is back since 2026-09 |
+| BMI270 | C2836813 | 5668 | 2.4 | 7 | not recommended |
+| ICM-45686 | none | 0 | | 3.8 | supported |
+| LSM6DSK320X | none | 0 | | not checked | the alternative to the ICM-42688-P |
+
+- What autopilots use (Read from the board definitions, 2026-12-26; one board
+  often lists several parts, for redundancy or for revisions). PX4, 119 boards:
+  ICM-42688-P 50, BMI088 48, ICM-20602 34, ICM-45686 22, IIM-42653 12, LSM6DSV 9,
+  BMI270 7. ArduPilot, 288 boards: the TDK driver that covers ICM-426xx, 456xx and
+  40609 on 186, BMI088 66, BMI270 39.
+- Data sheet noise does not settle it: the LSM6DSV16X equals the ICM-42688-P
+  there, yet Betaflight's developers dropped it.
+- Avoid C46550687 (HXY) and C54308212 (TOKMAS): other makers' parts sold under
+  the ICM-42688-P number, about 3.5 USD. No test of them was found.
+- The ST part and the ICM-45686 share the 14-pin 2.5 x 3 mm package and, as far as
+  read, the SPI, supply and INT1 pins. The ICM-42688-P's own pin table was not
+  read (only page 1 of its data sheet was available): check it before drawing.
+
+#### ICM-40609-D connections
+
+Read from the data sheet, DS-000330 rev. 1.2 (in the workspace's `datasheets/`).
+The symbol is in the library, not yet placed on a sheet.
+
+| Pin | Signal | Connection |
+| --- | --- | --- |
+| 23, 24, 9, 22 | SCLK, SDI, SDO, nCS | SoC pins 64, 62, 63, 65 |
+| 12 | INT1 | SoC pin 48, data ready |
+| 19 | INT2 / FSYNC | Proposed: test pad |
+| 13 | VDD | 2.8 V LDO of the IMU; 0.1 uF and 2.2 uF |
+| 8 | VDDIO | 1.8 V; 10 nF |
+| 18, 11, 20 | GND, RESV, RESV | Ground |
+| 1-7, 10, 14-17, 21 | NC | Leave open |
+
+- VDD and VDDIO are separate, 1.71 to 3.6 V each, so 2.8 V and 1.8 V are allowed.
+  Supply noise limit: 10 mV peak to peak. The 6-axis current is 0.77 mA.
+- SPI up to 24 MHz, modes 0 and 3. Gyro +-2000 deg/s, 4.5 mdps/rtHz;
+  accelerometer +-32 g, 100 ug/rtHz; both to 32 kHz output rate.
+- No external clock input: pin 19 is only INT2 or FSYNC. The ICM-42688-P's clock
+  feature (used on the SpeedyBee V2) is not available here.
+- FSYNC could time-stamp a camera frame sync in the IMU data. No SoC pin is needed
+  for that, but whether our cameras give such a signal is not known.
+- For firmware: `INT_ASYNC_RESET` (register 0x64, bit 4) must be cleared or the
+  interrupt pins do not work properly; at 4 kHz and above the 8 us pulse and no
+  de-assert time are required.
+
+### Barometer
+
+**Decided (owner, 2026-12-26):** Goertek's SPL/SPA family, not the Bosch BMP581:
+above the dToF's range errors of tens of centimetres do not matter, so lower
+noise is not worth paying for.
+
+**Part:** SPA06-003, LCSC C30589048 (59,726 in stock, 0.74 USD on 2026-12-26). The
+SPL06-001 is obsolete; the SPL07-003 (C3253727, 23,888, 0.88 USD) is the fallback.
+
+Read from the data sheet, version 2.0 (in the workspace's `datasheets/`; it is marked
+confidential, so do not commit or publish it). The symbol is in the library, not yet
+placed on a sheet.
+
+| Pin | Signal | Connection |
+| --- | --- | --- |
+| 4, 3 | SCK, SDA | Sensor I2C, SoC pins 84 and 83, pull-ups 5 k or more to 1.8 V |
+| 5 | SDO | Open: address 0x77 (0x76 if pulled to ground) |
+| 2 | CSB | 1.8 V, which selects I2C |
+| 8 | VDD | 1.7 to 3.6 V, 100 nF; which supply is open |
+| 6 | VDDIO | 1.8 V, 100 nF |
+| 1, 7 | GND | Ground |
+
+- Noise 0.5 Pa typical, 1.2 Pa maximum at 28 ms a reading; 0.3 Pa at 105 ms. Drift
+  +-0.5 Pa/K (about 4 cm per degree). Range 300 to 1100 hPa. The BMP581 has 0.15 Pa
+  at 46 Hz and the same drift.
+- For firmware: identity register 0x0D reads 0x11, the value Betaflight also
+  expects from the SPL07-003; the SPL06-001's driver lacks the coefficients c31 and
+  c40 this part needs.
+- Proposed, layout: away from the SoC's heat, the board edges, prop wash and the
+  motor lines; leave room for foam over it.
+- Proposed, firmware: reject readings outside 300 to 1200 hPa and sudden jumps, not
+  only bus errors. Measured 2026-12-26 on the owner's Flywoo F405 (Betaflight
+  2026.6.2, at rest on USB): altitude from -753 m to +7716 m within 20 s with 0
+  I2C errors reported.
+
+### Magnetometer
+
+**Proposed:** none on the board; motor and ESC currents would disturb it. Bring
+I2C out on the GPS connector for a GPS module with a compass, which can sit
+away from the currents. Those lines need translation to 1.8 V, and a fault on
+the cable would also stop the barometer if it shares the bus.
+
 ## Open decisions
 
 1. Pin plan: approve the assignment above.
 2. SD: switchable pad supply with translators, or a level-translator chip.
 3. Regulator for the SoC rails. It must allow the PWM0 feedback network.
-4. IMU, barometer, dToF, camera connectors, USB switch.
+4. No magnetometer on the board: approve. dToF, camera connectors, USB switch.
 5. Document number for the title block.

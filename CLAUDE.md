@@ -9,6 +9,9 @@ Guidance for Claude Code in this repository. `README.md` lists what is here.
 - Read `docs/protos-r1.md` before proposing pins, supplies or parts. It keeps
   owner's decisions, facts read from documents, and proposals apart; keep them
   apart when editing, and replace superseded statements.
+- Parts: most should be stocked by LCSC or JLCPCB (owner's rule). Check the stock
+  before proposing one. Genuine and good quality comes before saving cents, in
+  balance with the price; see "Parts" in `docs/protos-r1.md`.
 - The lines on page 1 are graphics, not nets. Real connections are drawn on
   the pages.
 - KiCad may have a file open: check for `*.lck` before editing one.
