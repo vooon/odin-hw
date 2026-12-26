@@ -1072,7 +1072,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Core, VDDC: 0.90 V at reset, up to 1.05 V by PWM0"
+	(text "Core, VDDC: 0.90 V at reset, up to 1.02 V by PWM0"
 		(exclude_from_sim no)
 		(at 30.48 43.18 0)
 		(effects
@@ -1096,7 +1096,7 @@
 		)
 		(uuid "390b2aa3-3805-57f1-bc2c-f2753f5dd5ba")
 	)
-	(text "1. Order: core, then 1.8 V and 1.35 V on its power-good, then 3.3 V by PWR_SEQ2.\n2. Core divider and PWM0 network as on Sophgo reference board: the loader expects these values.\n3. Supply monitor: the SoC shuts down below about 1.0 V at the pin, 3.7 V at 4V5.\n4. L: 2.2 uH, saturation current 3 A or more. 22 uF and 10 uF: X5R, 10 V, 0805 or larger.\n5. Divider resistors R1, R2, R4, R6 to R9, R11 to R14: 1 %.\n6. Open: power-off order."
+	(text "1. Order: core, then 1.8 V and 1.35 V on its power-good, then 3.3 V by PWR_SEQ2.\n2. PWM0 network as on Sophgo reference board, but R4 is 51 k, not 40.2 k: PWM0_BUCK held low then gives 1.044 V at most (limit 1.05 V). Loader code for 1.00 V: 0x5F.\n3. Supply monitor: the SoC shuts down below about 1.0 V at the pin, 3.7 V at 4V5.\n4. L: 2.2 uH, saturation current 3 A or more. 22 uF and 10 uF: X5R, 10 V, 0805 or larger.\n5. Divider resistors R1, R2, R4, R6 to R9, R11 to R14: 1 %.\n6. Open: power-off order."
 		(exclude_from_sim no)
 		(at 127 184.15 0)
 		(effects
@@ -8413,7 +8413,7 @@
 				)
 			)
 		)
-		(property "Value" "40.2k"
+		(property "Value" "51k"
 			(at 154.94 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)

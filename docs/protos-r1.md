@@ -78,6 +78,16 @@ The owner named both limits on 2026-12-25. Each is a circuit the Duo omits.
 
   So the loader expects this network. With the pin floating at reset the core
   gets 0.90 V. A buck with another reference voltage needs new values.
+- **Changed, 2026-12-26 (found by the third review): R4 is 51 k (C25794, basic part), not 40.2 k.** Calculated with 1 %
+  resistors, the 2 % reference and the I/O supply at 1.74 to 1.86 V; the data sheet's destructive limit for `VDDC` is 1.05 V:
+
+  | R4 | Pin held low, nominal / worst | Loader code for 1.00 V | Worst at that code |
+  | --- | --- | --- | --- |
+  | 40.2 k | 1.046 / 1.076 V | 0x58 | 1.024 V |
+  | 51 k | 1.015 / 1.044 V | 0x5F | 1.027 V |
+
+  So a stopped PWM or a GPIO set low can no longer exceed the limit. The r1 loader must use 0x5F: with the stock 0x58
+  the core gets 0.97 V, too little for the overdrive profile. The table above is for 40.2 k.
 - Proposed: fit it, and size the core buck above the 1.2 A budget, which is
   not stated for overdrive.
 - Caution: the datasheet's maximum for `VDDC` is 0.99 V. Overdrive at 1.00 V
@@ -948,6 +958,15 @@ No wiring error found. The layout and the footprints are not covered.
   measure 3.3 V, 1.8 V and the core with an oscilloscope while the battery is pulled.
 - Corrected: the power tree sheet. It had the cameras' 1.8 V, the IMU regulator and the SD card on other rails than the
   circuit pages.
+- **Third review (another model, 2026-12-26), checked against the data sheet and the netlist.** No wrong pin found; not checked
+  by it: `A1`, `VT1`, `VT2`, `XS2`, `XP1`, `ZQ1`, so compare those with their drawings when footprints are assigned.
+  - Core voltage with `PWM0_BUCK` low: correct, R4 changed (see "1 GHz").
+  - Power-off, core against 1.8 V: with 1.2 A assumed, the core is below 0.5 V in about 20 us, while 1.8 V is still up; the
+    data sheet warns of eFuse errors in that case. The Duo's converters lose their input together too. Measure on r1.
+  - `PWR_VBAT_DET`, early warning at 1.3875 V while the pin sees 1.35 V at 5.0 V: no fault. Read: that comparator is off after
+    reset (`RTC_PWR_DET_COMP`), its threshold is 1.20 V plus 0 to 31 steps of 12.5 mV. Firmware sets code 4, 1.25 V, which
+    is 4.6 V on 4V5, before it selects the comparator. 22 k instead of 27 k would lower the automatic shutdown; not done.
+  - Wi-Fi jumpers `XT26`, `XT27`: use KiCad's bridged solder jumper footprint; it is a net tie, so two nets are allowed.
 - To do: footprints for all parts; LCSC numbers for the crystal's capacitors, resistors, other capacitors and LEDs.
 
 ## Open decisions
