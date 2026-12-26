@@ -5,8 +5,11 @@
 	(uuid "5a085c3e-37f3-55ab-98e5-66ec4152f2ef")
 	(paper "A3")
 	(title_block
-		(title "Odin Protos flight controller\nElectrical schematic")
+		(title "Odin Protos R1\nElectrical schematic")
 		(rev "r1")
+		(company "VEHQ")
+		(comment 2 "Claude")
+		(comment 4 "Vladimir Ermakov")
 	)
 	(lib_symbols)
 	(polyline
@@ -1347,4 +1350,5 @@
 			(page "1")
 		)
 	)
+	(embedded_fonts no)
 )

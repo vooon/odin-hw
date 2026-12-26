@@ -7,6 +7,9 @@
 	(title_block
 		(title "Odin Protos flight controller\nElectrical schematic")
 		(rev "r1")
+		(company "VEHQ")
+		(comment 2 "Claude")
+		(comment 4 "Vladimir Ermakov")
 	)
 	(lib_symbols)
 	(text "Audio"
