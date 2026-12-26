@@ -30,7 +30,7 @@ after the first boards are ordered.
 | 5 | SCL | Camera I2C | GND | Ground |
 | 6 | RESET | GPIO | MCN | 1-lane port, clock - |
 | 7 | VSYNC | Open | MCP | 1-lane port, clock + |
-| 8 | PWDN or NC | Resistor options | GND | Ground |
+| 8 | PWDN or NC | Open | GND | Ground |
 | 9 | HSYNC | Open | MDN0 | 1-lane port, data - |
 | 10 | DVDD 1.2 V | 1.2 V | MDP0 | 1-lane port, data + |
 | 11 | DOVDD | 1.8 V | NC | Open |
@@ -68,6 +68,9 @@ right way by itself and the two are hard to mix up. Consequences:
   side of the board that carries the connector, with the end of the flex pointing down, so the cable comes
   from above. With the cable coming from below it is 24 to 1. KiCad shows the bottom side through the board, mirrored.
   Before ordering, compare with the connector's own numbering: print the footprint 1:1 and lay the flex on it.
+- **The SC2336's order is the other way round (read in the 72 degree drawing, 2026-12-26):** contacts towards you, flex end
+  down, 1 is on the left and 24 on the right; the OV9281 has 24 on the left. So with contacts down to the board and
+  the cable from above, the SC2336 is 24 to 1 from left to right. Check with the module in hand.
 - The price of contacts on both sides: a flex put in upside down also connects, with the order
   reversed. On the OV9281 the 1.2 V supply then meets a ground contact (10 to 15), and on the
   SC2336 1.8 V meets `MDN0` (16 to 9). A single-sided connector would simply not connect.
@@ -128,7 +131,7 @@ to any contact. The flex is printed `24` and `01` at the ends, as in the drawing
 - **Working assumption: the flex follows the seller's drawing.** The supplies and the signal
   order stay unproven until the first boards arrive (see the [test kit](camera-kit.md)).
 
-Contacts towards you, flex end down: 24 is on the left, 1 on the right (both drawings).
+Contacts towards you, flex end down: 24 is on the left, 1 on the right (both OV9281 drawings).
 
 1. Resistance to 15: 4, 10 and 11 must not be a short. Done, see above.
 2. Diode test, red probe on 15 or 2, black on each contact: a diode drop on every connected
@@ -216,15 +219,14 @@ a separate reset line per camera, which the pin tables above have.
 Agreed (owner, 2026-12-26), because the boards are ordered before the SC2336 is tested:
 
 - 0 ohm links on the SC2336 supply contacts 16, 23 and 24.
-- Camera supplies switched by the SoC and current-limited. The control pin is not in the
-  pin plan yet.
+- Camera supplies switched by the SoC (`CAM_PWR_EN`, pin 21) and current-limited.
 - Test points on I2C, reset and clock of each camera.
 - Swapped + and - of a pair is no problem: the driver has a swap per lane (Read,
   `pn_swap` in Sophgo's receiver driver).
 
 Proposed: resets driven at 1.8 V; both cameras on one I2C
-bus, powered together. Their addresses differ: 0x60 (or 0x10) and 0x30. 0 ohm
-links in each camera's SDA and SCL.
+bus, powered together. Their addresses differ: 0x60 (or 0x10) and 0x30. No links in SDA and
+SCL: unplug the flex instead.
 
 ## Other sensors with a one-lane driver
 

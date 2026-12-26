@@ -198,7 +198,7 @@ the owner, 2026-12-26: looks correct.
   enable threshold.
 - Proposed: supply monitor divider 27 k / 10 k on `PWR_VBAT_DET`, so the SoC shuts down when 4V5
   falls to about 3.7 V; the pin sees 1.38 V at 5.1 V.
-- The camera supplies are not on the sheet yet. The IMU regulator is on `sensors`.
+- The camera supplies are on `cameras`, the IMU regulator is on `sensors`.
 - Open: the order at power-off (3.3 V first, core last) when the battery is pulled.
 
 ## Power input
@@ -322,7 +322,7 @@ JTAG is attachable.
 - **Three buses, no mux (owner, 2026-12-26):**
   - Cameras share I2C2, all at 1.8 V. Their addresses differ (see the table). Both cameras
     must be powered together, so that an unpowered one cannot hold the bus.
-    0 ohm links in each camera's SDA and SCL let one be cut off.
+    To cut one off, unplug its flex.
   - Internal sensors on I2C1, powered from 1.8 V: the barometer, VDD and VDDIO.
     Test points on SDA and SCL, to try another part by hand. No EEPROM (owner, 2026-12-26):
     offsets are calibrated after each reflash and parameters are on the SD card; the serial
@@ -433,6 +433,24 @@ JTAG is attachable.
 - External I2C: four pads, no connector (owner, 2026-12-26), in the Qwiic order `G 3V3 SDA SCL`, for a distance
   sensor on a breakout. The same bus as on the GPS pads, which have no 3.3 V.
 - Debug: six pads `1V8 G TMS TCK TDI TDO`, no connector (Proposed).
+
+### Cameras page
+
+**Drawn, 2026-12-26 (sheet `cameras`, for the owner's review).**
+
+- Connectors: FH34SRJ-24S-0.5SH(50), C324726, for both cameras.
+- Supplies, all SOT-23-5, one symbol: 2.8 V LP5907MFX-2.8 (C186700, as for the IMU), 1.8 V LP5907MFX-1.8 (C92498), 1.2 V
+  TPS7A2012PDBVR (C2864597; the LP5907 for 1.2 V costs 0.64 USD, 1,358 in stock).
+- Load, read in the sensors' data sheets, both cameras: 2.8 V 50 mA, 1.8 V 40 mA, 1.2 V 52 mA. Computed: about 0.14 A
+  from 3.3 V, 0.11 A from 4V5.
+- **Differs from the power tree:** the cameras' 1.8 V comes from 3.3 V through a regulator, not from the 1.8 V rail through a
+  switch. A shorted flex then meets the regulator's limit (Read: 0.5 A typical) and does not pull down the SoC's
+  1.8 V. The 1.2 V regulator runs from the cameras' 1.8 V and starts after it, as the OV9281 wants.
+- Switched off, the regulators discharge their outputs (Read, TI).
+- I2C pull-ups 5.1 k to the cameras' 1.8 V, so an unpowered camera is not fed through them.
+- 100 ohm in series with each camera clock, at the SoC.
+- **No 0 ohm links in SDA and SCL** (they were proposed): unplugging the flex does the same.
+- Contact 8 of the OV9281 (`PWDN or NC`) stays open: the chip has no such pin.
 
 ### Audio page
 
@@ -776,7 +794,7 @@ Consequences, all Proposed:
 - A supply on the USB connector without data (charger, power bank) can still run the
   BL-M8731BU3, so VBUS alone must not force the switch to the connector; software decides.
 - 5 V budget (estimate; SoC rails at their full budget, 88 % conversion): SoC 0.65 A,
-  SD card 0.15 A, cameras 0.05 A, receiver and GPS 0.2 A, together about 1.1 A. Plus
+  SD card 0.15 A, cameras 0.1 A, receiver and GPS 0.2 A, together about 1.1 A. Plus
   BL-M8731BU3 at 0.35 A: **1.4 A**. One converter for 2 A.
 - The brief's idea to set the battery rail above USB so that the battery wins is not
   needed: a priority switch chooses the source, and the rail is set to 5.0 to 5.1 V.
