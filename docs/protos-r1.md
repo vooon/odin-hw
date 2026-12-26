@@ -128,14 +128,14 @@ signalling. External connectors go through small buffers.
 
 ### Buffers on external signals
 
-Proposed parts, data sheets not read; one direction per buffer.
+One direction per buffer. Drawn on the sheet `connectors`.
 
 | Signal | Buffer |
 | --- | --- |
-| Receiver, GPS: into the SoC; ESC telemetry | 74LVC2G17 (C50714) fed from 1.8 V; Schmitt trigger, inputs take 5 V |
+| Receiver, GPS: into the SoC; ESC telemetry | One SN74LVC3G17DCU (C68245) fed from 1.8 V; Schmitt trigger, inputs take 5 V |
 | Receiver, GPS: out of the SoC | SN74LV1T34 (C78541) fed from 3.3 V |
-| External I2C | PCA9306 level translator, C123752; ESD protection on the pads |
-| Motors 1-4 | **None:** bidirectional DShot answers on the same wire. `VDDIO_SD1` stays at a fixed 3.3 V; series resistors and ESD protection |
+| External I2C | PCA9306 level translator, C123752 |
+| Motors 1-4 | **None:** bidirectional DShot answers on the same wire. `VDDIO_SD1` stays at a fixed 3.3 V; 100 ohm in series |
 | Debug connector | None: 1.8 V signals with a 1.8 V reference pin |
 
 ## Read from the reference designs
@@ -251,8 +251,9 @@ signals as well**, as on the ESC itself: some people solder every wire.
   the silkscreen. The traces run through the pads to the connector, so the motor signals have no
   branches.
 - The connector may stay unfitted when the wires are soldered.
-- The pin order of ESC connectors differs between makers: check it against the ESC on hand
-  before the `connectors` page is drawn.
+- The pin order of ESC connectors differs between makers. **Ours: `G V 1 2 3 4 C T`**, as the Flywoo GOKU
+  G45M on hand is wired on the bench. Its manual lists the pads in this order but says that the maker does
+  not publish the order of the connector: compare the cable before the first use, `V` is battery voltage.
 
 ## Pin plan
 
@@ -311,7 +312,8 @@ JTAG is attachable.
 - **ESC telemetry stays (owner, 2026-12-26):** AM32 should report on it. Measured: the wire and its
   joints on the bench are good, and the line is low only while the ESC is powered, so the cause is on
   the ESC's side: probably its AM32 version, which drives the wrong pin (bench log). The F421 driver
-  drives the line high itself when idle or uses the chip's pull-up, so no pull-up here.
+  drives the line high itself when idle or uses the chip's pull-up, so a missing pull-up is not the cause.
+  The board has 10 k all the same, for other ESCs (see "Connectors page").
 - ESC telemetry uses the always-on domain's own UART (Read: interrupt 49 on the
   small core). Unproven, but nothing depends on this signal.
 - **I2C is split by the core that uses it (decided, owner, 2026-12-26):** all sensors are read
@@ -410,8 +412,27 @@ JTAG is attachable.
 - The internal bus is `INT_SCL` and `INT_SDA`, the external one `EXT_SCL` and `EXT_SDA`.
 - Pull-ups: 5.1 k on both 1.8 V buses, 2.2 k on the external 3.3 V side (estimated 190 ns at 100 pF). A compass or distance sensor
   module usually has its own as well.
-- PCA9306DCT, C123752, wired as TI shows: VREF2 and EN joined, 200 k to 3.3 V, 100 n. ESD protection of the
-  external lines belongs to the connectors page.
+- PCA9306DCT, C123752, wired as TI shows: VREF2 and EN joined, 200 k to 3.3 V, 100 n.
+
+### Connectors page
+
+**Drawn, 2026-12-26 (sheet `connectors`, for the owner's review).**
+
+- ESC: JST SH 1.0 mm, SM08B-SRSS-TB (C160407), and a row of eight pads.
+- **Motor lines (owner, 2026-12-26): 100 ohm in series, no ESD protection,** as on common flight controllers.
+- Outputs 5 and 6: pads `5`, `6`, `G`, no connector (owner), 100 ohm in series.
+- **No ESD protection on this page (owner, 2026-12-26):** only USB has it.
+- 100 k to 3.3 V on the receiver and GPS inputs of the buffer: they must not float when nothing is connected
+  (Read, TI).
+- **10 k on the ESC telemetry input.** Four ESC processors share the wire in single-wire mode. Read, AM32 source:
+  the STM32G071 version has an open-drain output with only the chip's own pull-up; the AT32F421 version, as
+  on the G45M, drives both ways while sending. Computed at 100 pF: 2.2 us rise, with 100 k it would be 22 us,
+  longer than a bit at 115200 baud (8.7 us).
+- Out of the SoC: SN74LV1T34DCK (C78541). Read: 1.37 to 1.39 V is a high level at 3.3 V supply, so 1.8 V is enough.
+  The Schmitt buffer used for the inputs does not fit here: at 3 V supply it needs up to 1.87 V (Read).
+- External I2C: four pads, no connector (owner, 2026-12-26), in the Qwiic order `G 3V3 SDA SCL`, for a distance
+  sensor on a breakout. The same bus as on the GPS pads, which have no 3.3 V.
+- Debug: six pads `1V8 G TMS TCK TDI TDO`, no connector (Proposed).
 
 ### Control signals
 
@@ -685,7 +706,7 @@ GM10 versions with one.
 ### dToF
 
 **Direction (owner, 2026-12-26):** optional, off the board: an ST VL53L5CX, L7CX or
-L8CX on an existing breakout. So `protos-r1` has a connector, not the chip.
+L8CX on an existing breakout. So `protos-r1` has solder pads, not the chip.
 
 - Proposed: on the external I2C with the compass, read by the small core,
   at 3.3 V on the outside (common breakouts take 3.3 V; check the one used).
