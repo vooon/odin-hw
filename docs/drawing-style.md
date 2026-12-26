@@ -76,11 +76,12 @@ letters; the symbol says what it is. Parts lists are matched by LCSC number, not
 
 ## Sheet layout
 
-The maintainer's preferences (2026-12-26). `power-soc` is the example.
+The maintainer's preferences (2026-12-26). `power-input` is the example.
 
 - Do not crowd the left edge of the sheet; the main circuit belongs towards the centre.
 - Leave room between symbols: no label or value touches a neighbour.
 - Ground symbols of neighbouring parts on one level; lengthen the wire if a part ends higher.
+- Capacitors and diodes between a rail and ground sit about halfway, not right under the rail.
 - Once the maintainer has edited a sheet, change it in place. Never regenerate it from a
   script.
 

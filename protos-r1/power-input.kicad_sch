@@ -2069,7 +2069,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 222.25) (xy 109.22 233.68)
+			(xy 109.22 227.33) (xy 109.22 233.68)
 		)
 		(stroke
 			(width 0)
@@ -2189,7 +2189,7 @@
 	)
 	(wire
 		(pts
-			(xy 130.81 210.82) (xy 130.81 213.36)
+			(xy 130.81 210.82) (xy 130.81 218.44)
 		)
 		(stroke
 			(width 0)
@@ -2209,7 +2209,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 86.36) (xy 109.22 99.06)
+			(xy 109.22 92.71) (xy 109.22 99.06)
 		)
 		(stroke
 			(width 0)
@@ -2509,7 +2509,7 @@
 	)
 	(wire
 		(pts
-			(xy 130.81 220.98) (xy 130.81 233.68)
+			(xy 130.81 226.06) (xy 130.81 233.68)
 		)
 		(stroke
 			(width 0)
@@ -2526,6 +2526,16 @@
 			(type default)
 		)
 		(uuid "830ffcce-59b0-5a77-bc22-3180048cfd22")
+	)
+	(wire
+		(pts
+			(xy 243.84 218.44) (xy 243.84 220.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84e1b9ab-9a9b-41ed-9a14-e4f964f9a60a")
 	)
 	(wire
 		(pts
@@ -2749,6 +2759,16 @@
 	)
 	(wire
 		(pts
+			(xy 109.22 82.55) (xy 109.22 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd462dca-180e-4cbe-abb3-a18fbd609819")
+	)
+	(wire
+		(pts
 			(xy 312.42 81.28) (xy 327.66 81.28)
 		)
 		(stroke
@@ -2776,6 +2796,16 @@
 			(type default)
 		)
 		(uuid "d284ea24-afe0-5249-a8d0-aec66c78ab03")
+	)
+	(wire
+		(pts
+			(xy 353.06 218.44) (xy 353.06 220.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d4e54624-a3d4-496e-a5f5-c5d051c52a1b")
 	)
 	(wire
 		(pts
@@ -2919,7 +2949,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 210.82) (xy 109.22 212.09)
+			(xy 109.22 210.82) (xy 109.22 217.17)
 		)
 		(stroke
 			(width 0)
@@ -5775,7 +5805,7 @@
 	)
 	(symbol
 		(lib_id "odin:VD_TVS")
-		(at 109.22 81.28 90)
+		(at 109.22 87.63 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5785,7 +5815,7 @@
 		(dnp no)
 		(uuid "75e82c6f-20ef-5439-8b93-4ad7f9e3d870")
 		(property "Reference" "VD1"
-			(at 113.03 80.01 90)
+			(at 113.03 86.36 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5796,7 +5826,7 @@
 			)
 		)
 		(property "Value" "SMAJ26A"
-			(at 113.03 82.55 90)
+			(at 113.03 88.9 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5807,7 +5837,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 109.22 81.28 90)
+			(at 109.22 87.63 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5819,7 +5849,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 109.22 81.28 90)
+			(at 109.22 87.63 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5831,7 +5861,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 109.22 81.28 90)
+			(at 109.22 87.63 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5843,7 +5873,7 @@
 			)
 		)
 		(property "LCSC" "C309879"
-			(at 0 0 0)
+			(at 0 6.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5870,7 +5900,7 @@
 	)
 	(symbol
 		(lib_id "odin:C")
-		(at 130.81 217.17 90)
+		(at 130.81 222.25 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5880,7 +5910,7 @@
 		(dnp no)
 		(uuid "7b4e1074-d7ed-5333-9f02-0cb449533adc")
 		(property "Reference" "C29"
-			(at 135.89 215.9 90)
+			(at 135.89 220.98 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5891,7 +5921,7 @@
 			)
 		)
 		(property "Value" "1u"
-			(at 135.89 218.44 90)
+			(at 135.89 223.52 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5902,7 +5932,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 130.81 217.17 90)
+			(at 130.81 222.25 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5914,7 +5944,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 130.81 217.17 90)
+			(at 130.81 222.25 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5926,7 +5956,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 130.81 217.17 90)
+			(at 130.81 222.25 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6877,7 +6907,7 @@
 	)
 	(symbol
 		(lib_id "odin:PWR")
-		(at 353.06 220.98 0)
+		(at 353.06 218.44 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6887,7 +6917,7 @@
 		(dnp no)
 		(uuid "aac58551-fd19-5986-90c5-04c9063df99d")
 		(property "Reference" "#PWR332"
-			(at 353.06 224.79 0)
+			(at 353.06 222.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6898,7 +6928,7 @@
 			)
 		)
 		(property "Value" "1V8"
-			(at 353.06 216.535 0)
+			(at 353.06 213.995 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6908,7 +6938,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 353.06 220.98 0)
+			(at 353.06 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6919,7 +6949,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 353.06 220.98 0)
+			(at 353.06 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6930,7 +6960,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 353.06 220.98 0)
+			(at 353.06 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7122,7 +7152,7 @@
 	)
 	(symbol
 		(lib_id "odin:VD_TVS")
-		(at 109.22 217.17 90)
+		(at 109.22 222.25 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7132,7 +7162,7 @@
 		(dnp no)
 		(uuid "bbc9b35c-4d2a-540a-991e-ec3e129e290c")
 		(property "Reference" "VD3"
-			(at 113.03 215.9 90)
+			(at 113.03 220.98 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7143,7 +7173,7 @@
 			)
 		)
 		(property "Value" "PTVS5V0S1UR"
-			(at 113.03 218.44 90)
+			(at 113.03 223.52 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7154,7 +7184,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 109.22 217.17 90)
+			(at 109.22 222.25 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7166,7 +7196,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 109.22 217.17 90)
+			(at 109.22 222.25 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7178,7 +7208,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 109.22 217.17 90)
+			(at 109.22 222.25 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7190,7 +7220,7 @@
 			)
 		)
 		(property "LCSC" "C478011"
-			(at 0 0 0)
+			(at 0 5.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8068,7 +8098,7 @@
 	)
 	(symbol
 		(lib_id "odin:PWR")
-		(at 243.84 220.98 0)
+		(at 243.84 218.44 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8078,7 +8108,7 @@
 		(dnp no)
 		(uuid "d61cbdaf-afa0-5761-897e-46a50bf37f94")
 		(property "Reference" "#PWR328"
-			(at 243.84 224.79 0)
+			(at 243.84 222.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8089,7 +8119,7 @@
 			)
 		)
 		(property "Value" "1V8"
-			(at 243.84 216.535 0)
+			(at 243.84 213.995 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8099,7 +8129,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 243.84 220.98 0)
+			(at 243.84 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8110,7 +8140,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 243.84 220.98 0)
+			(at 243.84 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8121,7 +8151,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 243.84 220.98 0)
+			(at 243.84 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

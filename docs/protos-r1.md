@@ -51,7 +51,7 @@ Proposed values, for the layout stage:
 | 7 | `usb-wifi` | USB-C, switch, Wi-Fi module |
 | 8 | `cameras` | Two MIPI cameras |
 | 9 | `sensors` | IMU, barometer, dToF |
-| 10 | `connectors` | ESC, receiver, GPS, servo outputs, debug |
+| 10 | `connectors` | ESC (connector and solder pads), receiver, GPS, servo outputs, debug |
 | 11 | `audio` | Microphone, speaker amplifier |
 
 Split Proposed.
@@ -226,6 +226,19 @@ the owner, 2026-12-26: looks correct.
     Check the load step on the first board.
   - Diode symbols have pin 1 = anode. KiCad's stock footprints have pad 1 = cathode: mind this when
     footprints are assigned.
+
+## ESC connection
+
+**Decided (owner, 2026-12-26):** the usual 8-pin connector, and **solder pads for the same eight
+signals as well**, as on the ESC itself: some people solder every wire.
+
+- Signals: VBAT, GND, CURR, TELEM, M1 to M4.
+- Proposed: pads in a row at the board edge, in the same order as the connector, each with its name on
+  the silkscreen. The traces run through the pads to the connector, so the motor signals have no
+  branches.
+- The connector may stay unfitted when the wires are soldered.
+- The pin order of ESC connectors differs between makers: check it against the ESC on hand
+  before the `connectors` page is drawn.
 
 ## Pin plan
 
