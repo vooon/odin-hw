@@ -322,20 +322,28 @@ switched and current-limited.
 
 ### Wi-Fi
 
-**Direction (owner, 2026-12-26):** an RTL8733BU module on the board; it must be possible
-to solder a BL-M8812EU2 instead. The second one draws up to 1.8 A at 5 V.
+**Decided (owner, 2026-12-26):** the BL-M8731BU3 on the board (RTL8731BU, the module on
+hand that already runs on the bench; "8733" is only its driver's name). It must be
+possible to solder a BL-M8812EU2 instead, which draws up to 1.8 A at 5 V.
 
-Read from LB-Link's data sheets (`datasheets/wifi/` in the workspace, not in git):
+Read (`datasheets/wifi/` in the workspace, not in git; the BU3's own data sheet is not
+among them):
 
-| | BL-M8733BU1 (example) | BL-M8812EU2 |
+| | BL-M8731BU3 | BL-M8812EU2 |
 | --- | --- | --- |
 | Supply | 3.3 V +-0.2 V | 5.0 V +-0.25 V, ripple below 200 mV |
-| Maximum | 450 mA; dealers give 800 to 900 mA for the BU2 | 1800 mA |
-| Transmitting | 296 mA (5 GHz, 6 Mbit/s, 15 dBm) | 649 mA typical, 952 mA peak (one antenna, 29 dBm); 927 / 1510 mA (two, 27.5 dBm) |
-| Receiving, or link up | 85 to 98 mA | 208 mA typical |
-| Size | 13.0 x 12.2 x 1.6 mm, 22 pads | 32 x 32 x 3.5 mm, 18 pads, or an 11-contact flex connector |
-| Signals | 11 VDD33, 12 DM, 13 DP, 18 CHIP_EN, 1, 4, 14 GND, 3 Wi-Fi antenna | 2 DP, 3 DM, 5 RESET (low active, 3.3 V, 47 k up), 6, 7 VDD5.0, 1, 4, 8 to 18 GND |
-| Mounting | Reflow | **Not reflow** (its thermal pad suffers): solder by hand; needs a heat sink |
+| Maximum | Not found for the BU3; 450 mA for its sister BL-M8731BU2; it declares 500 mA over USB | 1800 mA |
+| Transmitting | BU2: 296 mA (5 GHz, 6 Mbit/s, 15 dBm) | 649 mA typical, 952 mA peak (one antenna, 29 dBm); 927 / 1510 mA (two, 27.5 dBm) |
+| Receiving, or link up | BU2: 85 to 98 mA | 208 mA typical |
+| Size | 13 x 12.3 x 1.9 mm (seller) | 32 x 32 x 3.5 mm, 18 pads, or an 11-contact flex connector |
+| Signals | 1 GND, 2 NC, 3 VDD 3.3 V, 4 D-, 5 D+, 6 GND (OpenIPC) | 2 DP, 3 DM, 5 RESET (low active, 3.3 V, 47 k up), 6, 7 VDD5.0, 1, 4, 8 to 18 GND |
+| Antenna | IPEX connector on the module (OpenIPC) | Two IPEX connectors |
+| Mounting | Pad pitch and size to be measured on a module | **Not reflow** (its thermal pad suffers): solder by hand; needs a heat sink |
+
+- The BL-M8731BU2 and BL-M8733BU1 have 22 pads: their footprint does not fit the BU3.
+- The BU3 has no reset or enable pin: only its supply can restart it. So its regulator's
+  enable goes to a GPIO (Proposed), which also saves power with a USB cable connected.
+- 10 uF and 100 nF at its supply pin (Measured: without the 100 nF the board froze).
 
 Consequences, all Proposed:
 
@@ -345,18 +353,47 @@ Consequences, all Proposed:
   more (OpenIPC reports above 2 A at high power settings). A USB port cannot be relied on for 1.8 A. Nothing is lost: the SoC has one USB port, so
   with a data cable connected no Wi-Fi module works anyway (owner, 2026-12-26).
 - A supply on the USB connector without data (charger, power bank) can still run the
-  RTL8733BU, so VBUS alone must not force the switch to the connector; software decides.
+  BL-M8731BU3, so VBUS alone must not force the switch to the connector; software decides.
 - 5 V budget (estimate; SoC rails at their full budget, 88 % conversion): SoC 0.65 A,
   SD card 0.15 A, cameras 0.05 A, receiver and GPS 0.2 A, together about 1.1 A. Plus
-  RTL8733BU at 0.35 A: **1.4 A**. One converter for 2 A.
+  BL-M8731BU3 at 0.35 A: **1.4 A**. One converter for 2 A.
 - The brief's idea to set the battery rail above USB so that the battery wins is not
   needed: a priority switch chooses the source, and the rail is set to 5.0 to 5.1 V.
 - Pads for the M8812EU2: battery, ground, D+, D-, and RESET (3.3 V level).
-- The RTL8733BU gets its own 3.3 V regulator for 1 A, apart from the SoC's 3.3 V.
+- The BL-M8731BU3 gets its own 3.3 V regulator for 1 A, apart from the SoC's 3.3 V.
 - One USB pair, two modules: resistor links next to the pads select one, so that the
   other leaves no stub. Never both.
 - The M8812EU2 is as large as an AIO board, so it sits above or beside ours on short
   wires or its flex, not on a footprint inside our outline.
+
+### Control receiver (ExpressLRS)
+
+**Decided (owner, 2026-12-26):** no receiver on the board, only four pads at 2.54 mm pitch
+and a free place of 10 x 12 mm, likely on the back, where a small ready-made module is
+glued and joined by short jumper wires. The owner finds the BETAFPV ELRS Lite
+on the bench a little worse because of its ceramic antenna, so a module with an external
+antenna, such as the HGLRC, is preferred.
+
+| | BETAFPV ELRS Lite, flat antenna (on hand, runs on the bench) | HGLRC ELRS 2.4G |
+| --- | --- | --- |
+| Size | 11 x 10 x 3 mm, 0.46 g (maker, by web search) | 11.2 x 12.5 mm, 0.6 g (dealers, for the RX-T version) |
+| Antenna | Ceramic, on the module | External T antenna on an IPEX connector |
+| Supply | 5 V | 5 V |
+| Pads | 5 V, ground, TX, RX; order not recorded | G, V, T, R (owner) |
+
+Proposed:
+
+- Leave the receiver's boot pad reachable: with it grounded at power-on, the board itself
+  can flash the receiver over its UART (Measured on the prototype).
+- Pad order, seen from the side the module is glued to: `G`, `4V5`, `RX`, `TX`, named from
+  the board's side as on any flight controller (T to RX, R to TX). It faces the HGLRC's
+  G, V, T, R, so four straight jumpers fit and none cross.
+- The place: no components and no exposed vias or pads under the module, solder mask only.
+  Dealers give 11.2 x 12.5 mm for the HGLRC RX-T version: measure the module before layout.
+- UART0, pins 18 and 19, is in the SD card's domain: if that domain drops to 1.8 V, these
+  two lines need a translator. `UART0_TX` (18) must be high at reset; the receiver on hand
+  does not pull it low (Measured).
+- ELRS and the BL-M8731BU3 can both use 2.4 GHz. Run the Wi-Fi on 5 GHz in flight.
 
 ### USB connector and extension
 
@@ -397,15 +434,18 @@ Two separate limits, so two measures (Proposed):
 
 | Part | LCSC | Stock | USD | Sensitivity | SNR | AOP |
 | --- | --- | --- | --- | --- | --- | --- |
-| **ZTS6216** | C481302 | 31,784 | 0.74 | -38 dBV/Pa | 65 dB | 125 dB SPL (web summary of its data sheet, not read) |
+| **ZTS6216** | C481302 | 31,784 | 0.74 | -38 dBV/Pa | 65 dB | 125 dB SPL (10 % distortion) |
 | IM68A130 | C6639389 | 552 | 2.4 | -38 dBV/Pa | 68 dB | 130 dB SPL (Infineon's page, web summary) |
 | MAX9814, amplifier with automatic gain, not a microphone | C41714 | 4645 | 2.5 | | | not needed |
 
-- ZTS6216: 2.8 x 1.9 mm, supply 1.5 to 3.6 V, 0.12 mA, analog. To check in its data
-  sheet: AOP at 1.8 V, pinout, and the side of the sound hole (it decides the board side
-  and a hole in the board).
-- Supply: filtered 1.8 V, as the codec's own. Coupling capacitor small, about 100 nF
-  into the 20 kOhm input (80 Hz), to cut wind and rumble before the amplifier.
+- ZTS6216, read from data sheet DS-1.4 (`datasheets/ZTS6216.pdf` in the workspace, marked
+  confidential: do not publish). Pins: 1 OUT, 2 and 3 GND, 4 VDD; symbol in the library,
+  not yet placed. 2.75 x 1.85 x 1.0 mm, **sound hole on top**, so no hole in the board.
+  Supply 1.5 to 3.6 V, 0.12 mA, supply rejection 65 dB at 1.8 V. Withstands reflow at 260 C.
+- Supply: filtered 1.8 V, as the codec's own, 100 nF. Coupling capacitor small, about
+  100 nF into the 20 kOhm input (80 Hz), to cut wind and rumble before the amplifier.
+- **No X5R or X7R capacitors near the microphone** (data sheet: no Class 2 dielectrics):
+  they turn vibration into voltage, and a drone vibrates. Use C0G there.
 - Placement: away from the propellers' downwash, foam over the hole.
 
 ## Open decisions
@@ -413,5 +453,5 @@ Two separate limits, so two measures (Proposed):
 1. SD: switchable pad supply with translators, or a level-translator chip.
 2. Regulator for the SoC rails. It must allow the PWM0 feedback network.
 3. USB switch, I2C buffer for the external segment, control pin for the camera supplies.
-   Exact RTL8733BU module; which DC-DC backpack for the M8812EU2.
+   Control pin for the Wi-Fi regulator; which DC-DC backpack for the M8812EU2.
 4. Document number for the title block.
