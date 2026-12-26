@@ -1735,6 +1735,21 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "odin:XT_Pad"
+		(pin_numbers (hide yes))
+		(pin_names (offset 0) (hide yes))
+		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "XT" (at 0 8.255 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+		(property "Value" "XT_Pad" (at 0 5.715 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "Test point or solder pad" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "XT_Pad_1_1"
+			(circle (center 0 3.54) (radius 1) (stroke (width 0.254) (type default)) (fill (type none)))
+			(pin passive line (at 0 0 90) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+		)
+		(embedded_fonts no)
+	)
 	)
 	(text "Battery 2S-6S to 5 V, 2 A"
 		(exclude_from_sim no)
@@ -2249,13 +2264,23 @@
 	)
 	(wire
 		(pts
-			(xy 274.32 167.64) (xy 292.1 167.64)
+			(xy 274.32 167.64) (xy 281.94 167.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "382c988c-6e56-56bb-9e72-ee6eb218a9c7")
+	)
+	(wire
+		(pts
+			(xy 281.94 167.64) (xy 292.1 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9952baa6-077a-5c73-beca-e777aae80814")
 	)
 	(wire
 		(pts
@@ -2299,13 +2324,23 @@
 	)
 	(wire
 		(pts
-			(xy 158.75 76.2) (xy 182.88 76.2)
+			(xy 158.75 76.2) (xy 170.18 76.2)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "55f675d8-3fa0-58c3-852e-e85c72f6dcd0")
+	)
+	(wire
+		(pts
+			(xy 170.18 76.2) (xy 182.88 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7846c0d8-8f8e-541f-9a28-b62d3f99f15a")
 	)
 	(wire
 		(pts
@@ -2879,13 +2914,23 @@
 	)
 	(wire
 		(pts
-			(xy 297.18 81.28) (xy 312.42 81.28)
+			(xy 297.18 81.28) (xy 304.8 81.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "e498ea6a-4269-5e33-b9d8-8b7a677ab9ea")
+	)
+	(wire
+		(pts
+			(xy 304.8 81.28) (xy 312.42 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a233a084-6ac6-5d92-9ba3-7d129c831995")
 	)
 	(wire
 		(pts
@@ -8821,4 +8866,12 @@
 			)
 		)
 	)
+(symbol (lib_id "odin:XT_Pad") (at 170.18 76.2 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "a65e34d1-dcb2-5c1f-8b54-777d3c1fbc25") (property "Reference" "XT3" (at 172.72 71.755 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "VBAT" (at 172.72 73.66 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 170.18 76.2 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 170.18 76.2 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "" (at 170.18 76.2 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "dbee5ee4-1720-50ba-836d-6abfeadce1d7")) (instances (project "protos-r1" (path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/f797939d-3451-5d05-8fdc-d1b30f6c80ae" (reference "XT3") (unit 1)))))
+(junction (at 170.18 76.2) (diameter 0) (color 0 0 0 0) (uuid "d9b0c861-e3ec-513c-8699-41db4b9fb64e"))
+(symbol (lib_id "odin:XT_Pad") (at 304.8 81.28 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "49896f4a-6c0f-5e80-b0a5-19f6c619dc1d") (property "Reference" "XT4" (at 307.34 76.835 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "5V" (at 307.34 78.74 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 304.8 81.28 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 304.8 81.28 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "" (at 304.8 81.28 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "47ce6b4b-dfeb-536d-a651-adbb3dcd91d0")) (instances (project "protos-r1" (path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/f797939d-3451-5d05-8fdc-d1b30f6c80ae" (reference "XT4") (unit 1)))))
+(junction (at 304.8 81.28) (diameter 0) (color 0 0 0 0) (uuid "ab2e64ea-09be-5183-b64a-8ba50e2aac5e"))
+(symbol (lib_id "odin:XT_Pad") (at 281.94 167.64 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "380c217e-64f8-5b94-b0d7-96e2f99c9981") (property "Reference" "XT5" (at 284.48 163.195 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "4V5" (at 284.48 165.1 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 281.94 167.64 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 281.94 167.64 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "" (at 281.94 167.64 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "66bcc85d-3cc0-5f5b-b3c4-69d6b51efef6")) (instances (project "protos-r1" (path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/f797939d-3451-5d05-8fdc-d1b30f6c80ae" (reference "XT5") (unit 1)))))
+(junction (at 281.94 167.64) (diameter 0) (color 0 0 0 0) (uuid "b9283cbf-15d1-511b-a360-d454720d41a6"))
+(symbol (lib_id "odin:XT_Pad") (at 335.28 99.06 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "bcf3a7e1-cbc5-5b89-b4e6-2f45d25aa11f") (property "Reference" "XT6" (at 337.82 94.615 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "GND, hole" (at 337.82 96.52 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 335.28 99.06 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 335.28 99.06 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "" (at 335.28 99.06 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "6a9991fa-30d3-5471-8ed4-c8999e89f5f7")) (instances (project "protos-r1" (path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/f797939d-3451-5d05-8fdc-d1b30f6c80ae" (reference "XT6") (unit 1)))))
+(symbol (lib_id "odin:GND") (at 335.28 99.06 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "8d037145-3a45-591c-b515-a86f9d5a1cd9") (property "Reference" "#PWR390" (at 335.28 105.41 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 335.28 103.505 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 335.28 99.06 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 335.28 99.06 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 335.28 99.06 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "1e990905-18b7-5695-93e4-80a82767b68f")) (instances (project "protos-r1" (path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/f797939d-3451-5d05-8fdc-d1b30f6c80ae" (reference "#PWR390") (unit 1)))))
 )

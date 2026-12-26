@@ -294,6 +294,10 @@ JTAG is attachable.
   cameras need.
 - Pin 67 is also the core-select strap: pulled down for the A53. Its LED goes through a
   transistor. Pin 30 is pulled down at reset, and low means 3.3 V card signalling.
+- **ESC telemetry stays (owner, 2026-12-26):** AM32 should report on it. Measured: the wire and its
+  joints on the bench are good, and the line is low only while the ESC is powered, so the cause is on
+  the ESC's side: probably its AM32 version, which drives the wrong pin (bench log). The F421 driver
+  drives the line high itself when idle or uses the chip's pull-up, so no pull-up here.
 - ESC telemetry uses the always-on domain's own UART (Read: interrupt 49 on the
   small core). Unproven, but nothing depends on this signal.
 - **I2C is split by the core that uses it (decided, owner, 2026-12-26):** all sensors are read
@@ -318,6 +322,37 @@ JTAG is attachable.
 - The real-time core's text log has no pin in this plan.
 - Every signal to an external connector is 1.8 V at the SoC, except the motors: see
   "Buffers on external signals".
+
+### SoC page
+
+**Drawn, 2026-12-26 (sheet `soc`, for the owner's review).** All 89 pins compared with the table above.
+
+- Signal names used by the other pages are the global labels on this sheet. `CAMD_` is the down
+  camera, `CAMF_` the front one, `SENS_` the internal sensor I2C, `EXT_` the external one.
+- Front camera: clock on pair 4 (72, 73), data on pair 3 (74, 75). Read, manual 19: the second
+  camera port's clock and data lanes are chosen by registers. Not tested.
+- Decoupling values from Sophgo's reference board, plus 100 nF for each 1.8 V supply pin.
+- Crystal X322525MOB4SI (C9006), 12 pF load, so 18 pF to ground on each side with about 3 pF
+  of stray capacitance assumed.
+- Reset: TS-1088 button (C720477), 10 k to 1.8 V and 100 nF, about 1 ms at power-up. Both
+  reference boards tie the pin straight to 1.8 V. Not tested.
+- **Two plain status LEDs, both kept (owner, 2026-12-26);** no addressable RGB LED: no pin left for it.
+- LEDs from 3.3 V through PDTC143ZT (C426852), transistors with built-in resistors. Those resistors
+  also hold the core-select strap (67) low. LED types not chosen; forward voltage 2.2 V or less.
+- M1 to M4 on pins 51 to 54 in that order; may be reordered for the layout, the order
+  is set in software.
+
+### Test points
+
+**Drawn on the three finished sheets (owner asked for more, 2026-12-26).** Bare pads, symbol `XT_Pad`.
+
+- Power input: `VBAT`, `5V`, `4V5`, and a ground hole for a scope clip.
+- SoC power: `VDDC`, `1V8`, `1V35`, `3V3`, `CORE_PG`, `PWR_SEQ2`, `PWM0_BUCK`, ground.
+- SoC: `PWR_SEQ1`, `BOOT`, `PWR_RSTN`, `WIFI_PWR_EN`, `USB_SEL`, ground.
+- Proposed for the pages to come: the IMU's five signals, `SDA` and `SCL` of the sensor and camera
+  buses, the card supply and the card signal supply. In-line pads on the camera pairs.
+- None on the SD card data lines, the crystal and the regulators' feedback pins.
+- If the layout gets tight, the sensor and I2C points go first, the supplies last.
 
 ### Control signals
 

@@ -971,6 +971,21 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "odin:XT_Pad"
+		(pin_numbers (hide yes))
+		(pin_names (offset 0) (hide yes))
+		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "XT" (at 0 8.255 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+		(property "Value" "XT_Pad" (at 0 5.715 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "Test point or solder pad" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "XT_Pad_1_1"
+			(circle (center 0 3.54) (radius 1) (stroke (width 0.254) (type default)) (fill (type none)))
+			(pin passive line (at 0 0 90) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+		)
+		(embedded_fonts no)
+	)
 	)
 	(text "Core, VDDC: 0.90 V at reset, up to 1.05 V by PWM0"
 		(exclude_from_sim no)
@@ -1311,13 +1326,23 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 151.13) (xy 256.54 151.13)
+			(xy 246.38 151.13) (xy 251.46 151.13)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "048b66d7-f4d2-518d-81b9-332e4cb560b6")
+	)
+	(wire
+		(pts
+			(xy 251.46 151.13) (xy 256.54 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "52acc768-b142-5b99-b9d0-fc5710de10b9")
 	)
 	(wire
 		(pts
@@ -1561,7 +1586,7 @@
 	)
 	(wire
 		(pts
-			(xy 355.6 128.27) (xy 372.11 128.27)
+			(xy 355.6 128.27) (xy 363.22 128.27)
 		)
 		(stroke
 			(width 0)
@@ -1571,13 +1596,33 @@
 	)
 	(wire
 		(pts
-			(xy 355.6 62.23) (xy 372.11 62.23)
+			(xy 363.22 128.27) (xy 372.11 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3cf0f07b-56a6-5d75-a2b0-54c12eeadf1e")
+	)
+	(wire
+		(pts
+			(xy 355.6 62.23) (xy 363.22 62.23)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "435f7f74-b72d-4da3-a06f-3d4ffe1429be")
+	)
+	(wire
+		(pts
+			(xy 363.22 62.23) (xy 372.11 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ced5f41c-b1e9-5fe5-9ea3-907a2475bf3f")
 	)
 	(wire
 		(pts
@@ -1821,13 +1866,23 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 128.27) (xy 171.45 128.27)
+			(xy 156.21 128.27) (xy 163.83 128.27)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "71eb816e-dc2f-5776-9f2b-7d99d3467076")
+	)
+	(wire
+		(pts
+			(xy 163.83 128.27) (xy 171.45 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6774fe2a-4e26-53e5-9362-960ff7baffdd")
 	)
 	(wire
 		(pts
@@ -2111,13 +2166,23 @@
 	)
 	(wire
 		(pts
-			(xy 153.67 62.23) (xy 165.1 62.23)
+			(xy 153.67 62.23) (xy 158.75 62.23)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "a1c87d5e-b98e-5c97-8faa-2f2a6564627b")
+	)
+	(wire
+		(pts
+			(xy 158.75 62.23) (xy 165.1 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f6c3811-1b1d-5182-8b53-b618b960934c")
 	)
 	(wire
 		(pts
@@ -2211,13 +2276,23 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 87.63) (xy 111.76 87.63)
+			(xy 104.14 87.63) (xy 107.95 87.63)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "b850d6a8-fbf9-5194-9f08-c8777c2c6487")
+	)
+	(wire
+		(pts
+			(xy 107.95 87.63) (xy 111.76 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "904e8582-713d-5bf7-a56f-db7d23fa0792")
 	)
 	(wire
 		(pts
@@ -9403,4 +9478,20 @@
 			)
 		)
 	)
+(symbol (lib_id "odin:XT_Pad") (at 158.75 62.23 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "827c73d4-7280-5be9-bb83-ea735f343fdc") (property "Reference" "XT7" (at 161.29 57.785 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "VDDC" (at 161.29 59.69 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 158.75 62.23 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 158.75 62.23 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "" (at 158.75 62.23 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "29285e45-53b4-5ae0-9621-517895cd8ddc")) (instances (project "protos-r1" (path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/a8cf7ab3-ae9d-559a-a9e9-ee161c306fe1" (reference "XT7") (unit 1)))))
+(junction (at 158.75 62.23) (diameter 0) (color 0 0 0 0) (uuid "08bba6c6-607a-55e5-8d9c-e71e8bb12591"))
+(symbol (lib_id "odin:XT_Pad") (at 363.22 62.23 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "4ba35596-c2a6-5f08-880b-89ad3732a4a6") (property "Reference" "XT8" (at 365.76 57.785 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "1V8" (at 365.76 59.69 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 363.22 62.23 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 363.22 62.23 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "" (at 363.22 62.23 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "3d683c24-6ea0-514a-8535-8c5a62753603")) (instances (project "protos-r1" (path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/a8cf7ab3-ae9d-559a-a9e9-ee161c306fe1" (reference "XT8") (unit 1)))))
+(junction (at 363.22 62.23) (diameter 0) (color 0 0 0 0) (uuid "e5b276a7-b84d-5fab-b879-778d6c64f868"))
+(symbol (lib_id "odin:XT_Pad") (at 163.83 128.27 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "cdf3b4c9-416a-5776-afb0-33e3d8303c5f") (property "Reference" "XT9" (at 161.29 123.825 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "1V35" (at 161.29 125.73 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "" (at 163.83 128.27 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 163.83 128.27 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "" (at 163.83 128.27 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "361008a6-ccb7-50cc-8164-a19518434aa2")) (instances (project "protos-r1" (path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/a8cf7ab3-ae9d-559a-a9e9-ee161c306fe1" (reference "XT9") (unit 1)))))
+(junction (at 163.83 128.27) (diameter 0) (color 0 0 0 0) (uuid "048accef-5d78-5bd4-adb3-81ef303c2fc8"))
+(symbol (lib_id "odin:XT_Pad") (at 363.22 128.27 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "078d3e77-d84c-55d7-9c0e-066d451d495f") (property "Reference" "XT10" (at 365.76 123.825 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "3V3" (at 365.76 125.73 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 363.22 128.27 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 363.22 128.27 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "" (at 363.22 128.27 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "09a3a866-3715-5231-85bb-6ac5511695cf")) (instances (project "protos-r1" (path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/a8cf7ab3-ae9d-559a-a9e9-ee161c306fe1" (reference "XT10") (unit 1)))))
+(junction (at 363.22 128.27) (diameter 0) (color 0 0 0 0) (uuid "618813c4-be0b-5680-a83d-8f4edde1c8fe"))
+(symbol (lib_id "odin:XT_Pad") (at 107.95 87.63 180) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "fa69c74d-c0f0-5924-bd0f-b8f2dabc7812") (property "Reference" "XT11" (at 110.49 90.17 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "CORE_PG" (at 110.49 92.075 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "" (at 107.95 87.63 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify right))) (property "Datasheet" "" (at 107.95 87.63 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify right))) (property "Description" "" (at 107.95 87.63 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify right))) (pin "1" (uuid "83fc9525-9ec3-5af4-a5e0-dabf3d95e800")) (instances (project "protos-r1" (path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/a8cf7ab3-ae9d-559a-a9e9-ee161c306fe1" (reference "XT11") (unit 1)))))
+(junction (at 107.95 87.63) (diameter 0) (color 0 0 0 0) (uuid "506adde6-456c-5d59-9c0a-2e3e8beecd03"))
+(symbol (lib_id "odin:XT_Pad") (at 251.46 151.13 180) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "bceb64d1-64da-5e2c-87f5-bc91929724cb") (property "Reference" "XT12" (at 248.92 153.67 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "PWR_SEQ2" (at 248.92 155.575 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 251.46 151.13 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 251.46 151.13 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "" (at 251.46 151.13 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "42b1b28f-8728-5349-b5d9-06f99e743439")) (instances (project "protos-r1" (path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/a8cf7ab3-ae9d-559a-a9e9-ee161c306fe1" (reference "XT12") (unit 1)))))
+(junction (at 251.46 151.13) (diameter 0) (color 0 0 0 0) (uuid "1c4e73ac-84f3-556d-b0f3-d0fbbca2c544"))
+(symbol (lib_id "odin:XT_Pad") (at 187.96 85.09 180) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "abeb5ac2-aa12-5b5e-b22b-577b4de0e570") (property "Reference" "XT13" (at 190.5 87.63 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify right))) (property "Value" "PWM0_BUCK" (at 190.5 89.535 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify right))) (property "Footprint" "" (at 187.96 85.09 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify right))) (property "Datasheet" "" (at 187.96 85.09 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify right))) (property "Description" "" (at 187.96 85.09 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify right))) (pin "1" (uuid "7d99d153-737f-5ad6-86c5-509d4e7a5773")) (instances (project "protos-r1" (path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/a8cf7ab3-ae9d-559a-a9e9-ee161c306fe1" (reference "XT13") (unit 1)))))
+(junction (at 187.96 85.09) (diameter 0) (color 0 0 0 0) (uuid "3e88c1bf-42d3-5ca0-a2fb-b43c30737368"))
+(symbol (lib_id "odin:XT_Pad") (at 109.22 226.06 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "a8443c3f-2e29-5f8c-bf14-1064a55513de") (property "Reference" "XT14" (at 111.76 221.615 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "GND" (at 111.76 223.52 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 109.22 226.06 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 109.22 226.06 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "" (at 109.22 226.06 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "d034bb66-365d-5d4d-aed4-ee4f50a2fff0")) (instances (project "protos-r1" (path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/a8cf7ab3-ae9d-559a-a9e9-ee161c306fe1" (reference "XT14") (unit 1)))))
+(symbol (lib_id "odin:GND") (at 109.22 226.06 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "30dedee9-7ea0-5081-aa66-cb6b8efce7a2") (property "Reference" "#PWR490" (at 109.22 232.41 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 109.22 230.505 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 109.22 226.06 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 109.22 226.06 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 109.22 226.06 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "e1d753db-c0de-53a2-9fa7-7653a734efd5")) (instances (project "protos-r1" (path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/a8cf7ab3-ae9d-559a-a9e9-ee161c306fe1" (reference "#PWR490") (unit 1)))))
 )
