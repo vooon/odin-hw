@@ -940,6 +940,62 @@
 		)
 		(uuid "fb2480e2-8b3c-5e3a-baf5-8ff6d43b14e3")
 	)
+	(text "Sources, converters, rails, loads\nCurrent budget"
+		(exclude_from_sim no)
+		(at 36.83 246.38 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+			(justify left)
+		)
+		(uuid "6c8ad2f4-5e91-566a-89ec-c76023e9e6e2")
+	)
+	(sheet
+		(at 34.29 234.95)
+		(size 72.39 21.59)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "ff98533e-7071-501d-a248-8dc95b1feacc")
+		(property "Sheetname" "Power tree"
+			(at 34.29 234.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 2.5 2.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power-tree.kicad_sch"
+			(at 34.29 257.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "protos-r1"
+				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef"
+					(page "2")
+				)
+			)
+		)
+	)
 	(sheet
 		(at 166.37 43.18)
 		(size 76.2 177.8)
@@ -980,7 +1036,7 @@
 		(instances
 			(project "protos-r1"
 				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef"
-					(page "4")
+					(page "5")
 				)
 			)
 		)
@@ -1025,7 +1081,7 @@
 		(instances
 			(project "protos-r1"
 				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef"
-					(page "6")
+					(page "7")
 				)
 			)
 		)
@@ -1070,7 +1126,7 @@
 		(instances
 			(project "protos-r1"
 				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef"
-					(page "5")
+					(page "6")
 				)
 			)
 		)
@@ -1115,7 +1171,7 @@
 		(instances
 			(project "protos-r1"
 				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef"
-					(page "8")
+					(page "9")
 				)
 			)
 		)
@@ -1160,7 +1216,7 @@
 		(instances
 			(project "protos-r1"
 				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef"
-					(page "10")
+					(page "11")
 				)
 			)
 		)
@@ -1205,7 +1261,7 @@
 		(instances
 			(project "protos-r1"
 				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef"
-					(page "3")
+					(page "4")
 				)
 			)
 		)
@@ -1250,7 +1306,7 @@
 		(instances
 			(project "protos-r1"
 				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef"
-					(page "7")
+					(page "8")
 				)
 			)
 		)
@@ -1295,7 +1351,7 @@
 		(instances
 			(project "protos-r1"
 				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef"
-					(page "9")
+					(page "10")
 				)
 			)
 		)
@@ -1340,7 +1396,7 @@
 		(instances
 			(project "protos-r1"
 				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef"
-					(page "2")
+					(page "3")
 				)
 			)
 		)

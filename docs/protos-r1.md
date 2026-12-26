@@ -16,15 +16,16 @@ be a few cm bigger. `protos-r1` uses an external ESC, so it has no power stage.
 | Page | File | Content |
 | --- | --- | --- |
 | 1 | `protos-r1` | Block diagram |
-| 2 | `power-input` | Battery 2S-6S, buck, OR with USB |
-| 3 | `power-soc` | SoC rails, sequencing, 2.8 V LDOs |
-| 4 | `soc` | SG2002, crystal, straps, decoupling |
-| 5 | `storage` | microSD, its supply, pad voltage |
-| 6 | `usb-wifi` | USB-C, switch, Wi-Fi module |
-| 7 | `cameras` | Two MIPI cameras |
-| 8 | `sensors` | IMU, barometer, dToF |
-| 9 | `connectors` | ESC, receiver, GPS, servo outputs, debug |
-| 10 | `audio` | Microphone, speaker or beeper |
+| 2 | `power-tree` | Sources, converters, rails, loads (drawing only, no parts) |
+| 3 | `power-input` | Battery 2S-6S, buck, OR with USB |
+| 4 | `power-soc` | SoC rails, sequencing, 2.8 V LDOs |
+| 5 | `soc` | SG2002, crystal, straps, decoupling |
+| 6 | `storage` | microSD, its supply, pad voltage |
+| 7 | `usb-wifi` | USB-C, switch, Wi-Fi module |
+| 8 | `cameras` | Two MIPI cameras |
+| 9 | `sensors` | IMU, barometer, dToF |
+| 10 | `connectors` | ESC, receiver, GPS, servo outputs, debug |
+| 11 | `audio` | Microphone, speaker or beeper |
 
 Split Proposed.
 
@@ -319,9 +320,98 @@ Pinouts, checks and safeguards: [cameras.md](cameras.md).
 For the power page: the cameras need 2.8 V, 1.8 V and, for the OV9281 only, 1.2 V,
 switched and current-limited.
 
+### Wi-Fi
+
+**Direction (owner, 2026-12-26):** an RTL8733BU module on the board; it must be possible
+to solder a BL-M8812EU2 instead. The second one draws up to 1.8 A at 5 V.
+
+Read from LB-Link's data sheets (`datasheets/wifi/` in the workspace, not in git):
+
+| | BL-M8733BU1 (example) | BL-M8812EU2 |
+| --- | --- | --- |
+| Supply | 3.3 V +-0.2 V | 5.0 V +-0.25 V, ripple below 200 mV |
+| Maximum | 450 mA; dealers give 800 to 900 mA for the BU2 | 1800 mA |
+| Transmitting | 296 mA (5 GHz, 6 Mbit/s, 15 dBm) | 649 mA typical, 952 mA peak (one antenna, 29 dBm); 927 / 1510 mA (two, 27.5 dBm) |
+| Receiving, or link up | 85 to 98 mA | 208 mA typical |
+| Size | 13.0 x 12.2 x 1.6 mm, 22 pads | 32 x 32 x 3.5 mm, 18 pads, or an 11-contact flex connector |
+| Signals | 11 VDD33, 12 DM, 13 DP, 18 CHIP_EN, 1, 4, 14 GND, 3 Wi-Fi antenna | 2 DP, 3 DM, 5 RESET (low active, 3.3 V, 47 k up), 6, 7 VDD5.0, 1, 4, 8 to 18 GND |
+| Mounting | Reflow | **Not reflow** (its thermal pad suffers): solder by hand; needs a heat sink |
+
+Consequences, all Proposed:
+
+- **The M8812EU2 is fed from battery pads.** The owner has seen modules with a DC-DC
+  "backpack" that takes battery voltage (2026-12-26), so our board needs no converter for
+  it. To check before buying: input range up to 6S (25.2 V), 5.0 V +-0.25 V at 1.8 A or
+  more (OpenIPC reports above 2 A at high power settings). A USB port cannot be relied on for 1.8 A. Nothing is lost: the SoC has one USB port, so
+  with a data cable connected no Wi-Fi module works anyway (owner, 2026-12-26).
+- A supply on the USB connector without data (charger, power bank) can still run the
+  RTL8733BU, so VBUS alone must not force the switch to the connector; software decides.
+- 5 V budget (estimate; SoC rails at their full budget, 88 % conversion): SoC 0.65 A,
+  SD card 0.15 A, cameras 0.05 A, receiver and GPS 0.2 A, together about 1.1 A. Plus
+  RTL8733BU at 0.35 A: **1.4 A**. One converter for 2 A.
+- The brief's idea to set the battery rail above USB so that the battery wins is not
+  needed: a priority switch chooses the source, and the rail is set to 5.0 to 5.1 V.
+- Pads for the M8812EU2: battery, ground, D+, D-, and RESET (3.3 V level).
+- The RTL8733BU gets its own 3.3 V regulator for 1 A, apart from the SoC's 3.3 V.
+- One USB pair, two modules: resistor links next to the pads select one, so that the
+  other leaves no stub. Never both.
+- The M8812EU2 is as large as an AIO board, so it sits above or beside ours on short
+  wires or its flex, not on a footprint inside our outline.
+
+### USB connector and extension
+
+**Decided (owner, 2026-12-26):** besides the USB-C connector, four solder pads for an
+extension cable, `5V`, `D+`, `D-`, `G`, so that the connector can move out of the body to
+the back of the drone, as on the owner's Master 3X.
+
+Proposed:
+
+- The pads lie on the D+/D- traces between the USB-C connector and the USB switch, not on
+  a branch. Order as named, D+ and D- side by side, ground next to the pair.
+- `5V` is VBUS, on the connector side of the battery/USB source selection, so the pads can
+  never receive battery power.
+- The remote USB-C socket needs its own two 5.1 k pull-downs on CC1 and CC2 (no CC wire in
+  the cable); without them a C-to-C cable gives no power. A USB-C socket board that
+  already has them will do.
+- ESD protection on our board, after the pads; it then covers both connectors.
+- Only one of the two connectors may be used at a time: they are in parallel. With the
+  extension fitted, the on-board connector may stay unfitted.
+- Cable short, D+/D- twisted; the usable length at 480 Mbit/s is to be tested.
+
+### Microphone
+
+**Decided (owner, 2026-12-26):** ZTS6216, LCSC C481302, an analog MEMS microphone, with
+automatic level, because a drone is loud and a fixed gain overloads.
+
+Two separate limits, so two measures (Proposed):
+
+- **The microphone itself must stand the noise** (its acoustic overload point, AOP); no
+  automatic level behind it can repair clipping there. No MEMS part with a built-in
+  automatic level was found (one web search).
+- **The level is set after it, by the SoC.** Read: the codec's input amplifier spans 0 to
+  48 dB, and the vendor's audio library has automatic gain control. The amplifier's gain
+  must be allowed down to 0 dB; software gain alone comes after the converter and
+  cannot undo its clipping.
+- Read: pin 2 (`PAD_AUD_AINL_MIC`) takes at most 1.75 Vpp. Calculated: with a -38 dBV/Pa
+  microphone and 0 dB gain that is 128 dB SPL, so a 125 dB part fits without a divider.
+
+| Part | LCSC | Stock | USD | Sensitivity | SNR | AOP |
+| --- | --- | --- | --- | --- | --- | --- |
+| **ZTS6216** | C481302 | 31,784 | 0.74 | -38 dBV/Pa | 65 dB | 125 dB SPL (web summary of its data sheet, not read) |
+| IM68A130 | C6639389 | 552 | 2.4 | -38 dBV/Pa | 68 dB | 130 dB SPL (Infineon's page, web summary) |
+| MAX9814, amplifier with automatic gain, not a microphone | C41714 | 4645 | 2.5 | | | not needed |
+
+- ZTS6216: 2.8 x 1.9 mm, supply 1.5 to 3.6 V, 0.12 mA, analog. To check in its data
+  sheet: AOP at 1.8 V, pinout, and the side of the sound hole (it decides the board side
+  and a hole in the board).
+- Supply: filtered 1.8 V, as the codec's own. Coupling capacitor small, about 100 nF
+  into the 20 kOhm input (80 Hz), to cut wind and rumble before the amplifier.
+- Placement: away from the propellers' downwash, foam over the hole.
+
 ## Open decisions
 
 1. SD: switchable pad supply with translators, or a level-translator chip.
 2. Regulator for the SoC rails. It must allow the PWM0 feedback network.
 3. USB switch, I2C buffer for the external segment, control pin for the camera supplies.
+   Exact RTL8733BU module; which DC-DC backpack for the M8812EU2.
 4. Document number for the title block.
