@@ -4131,7 +4131,7 @@
 				)
 			)
 		)
-		(property "Value" "TF-027H300"
+		(property "Value" "TF-027H375"
 			(at 274.32 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4174,7 +4174,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C50380692"
+		(property "LCSC" "C50380694"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)

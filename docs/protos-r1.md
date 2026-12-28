@@ -13,8 +13,7 @@ be a few cm bigger. `protos-r1` uses an external ESC, so it has no power stage.
 
 **Decided (owner, 2026-12-26):**
 
-- `protos-r1`: 25.5 x 25.5 mm holes for M2. Outline: **first try about 35 x 35 mm (owner, 2026-12-28)**, changing parts for a better fit where
-  needed; at most about 40 x 50 mm.
+- `protos-r1`: 30.5 × 30.5 mm mounting pattern for M2. **38 × 48 mm, R3; absolute maximum 40 × 50 mm (owner, 2026-12-28)**. The extra 4 mm is at the front only. The mount centre is 2 mm aft of the outline centre. Four layers and through vias. The frame will be designed around the board.
 - Soft-mount grommets (owner, 2026-12-28), ideally in cut-outs open to the edge, as on tiny whoop controllers.
   Grommet, measured by the owner: outer diameter 4.0 to 4.2 mm, height 6.0 mm, neck 3.0 mm in diameter and 1.0 to 1.2 mm wide, 3 mm from one
   end and 2 mm from the other. **So the board is 1.0 mm thick; 1.2 mm is fine too.**
@@ -132,8 +131,9 @@ signalling. External connectors go through small buffers.
 - **Card socket (decided, owner, 2026-12-26):** the short-body kind (短体) used on the Duo 256M and the
   Avaota F2: it covers only the contacts, about 11.4 x 5.5 mm, and 9.7 mm of the card stays
   outside. Hot glue holds the card if vibration proves a problem.
-  - **With detect contacts (owner, 2026-12-26: cheaper):** LCKELEC TF-027H300, C50380692, 3.0 mm high,
-    2,570 in stock, 0.21 USD, to 85 C. HOAUC HYCW104-TF08-375B, C2962029, 3.75 mm, 12,934 in stock, 0.23 USD,
+  - **With detect contacts (owner, 2026-12-26: cheaper):** LCKELEC LCK-TF-027H37508-WLG, C50380694, 3.75 mm high,
+    1,043 in stock, 0.21 USD, to 85 C. Changed from the 3.0 mm version (C50380692, same pads) on 2026-12-28 (owner): the card lies over
+    parts, and its contact level is now 2.56 mm above the board instead of 1.86. HOAUC HYCW104-TF08-375B, C2962029, 3.75 mm, 12,934 in stock, 0.23 USD,
     has the same recommended pads (Read, both drawings), so it is the second source.
   - All of these are "extended" parts at JLCPCB; the stock index lists no microSD socket as basic or preferred.
   - **Detect switch:** POL and DET are its two ends; drawn with POL to ground and DET to pin 14. The drawings
@@ -1003,7 +1003,7 @@ stock, about 18.6 USD of parts per board without the SoC and the Wi-Fi module (j
 - No LCSC number: `DD1` (SG2002) and `A1`; both have to be supplied to the assembler.
 - Checked: every symbol pin has a pad of the same name; pad positions of all 28 chips, connectors, diodes and the crystal
   against LCSC's footprints, no mirrored one, and the pin names too. Not checked: LCSC's data for the SG2002 (it has none).
-- Low stock: NVT4858HKZ 2,550, microSD socket 2,570, TLV62569PDDCR 4,389.
+- Low stock: NVT4858HKZ 2,550, microSD socket 1,043 (second source 12,934), TLV62569PDDCR 4,389.
 
 | Parts | Choice |
 | --- | --- |
@@ -1028,6 +1028,27 @@ Own footprints, in `lib/odin.pretty`:
 - FH34SRJ-24S, from Hirose's catalogue. Which contact meets which pin: [cameras.md](cameras.md).
 - microSD socket, from its drawing; the pad `POL` is 0.6 mm instead of 0.7 mm high, for wider gaps to its neighbours.
 - ZTS6216, from its data sheet; the rows of wire pads.
+
+### Replacing parts
+
+**Rule (owner, 2026-12-28):** the BOM gets a column "may be replaced by", filled from this table, so that the assembler does not have to guess.
+Groups and limits: Proposed. Always the same footprint. A part that is not listed here: ask.
+
+| Column text | Parts | Limits |
+| --- | --- | --- |
+| **Any brand** | 100 n | 50 V, X7R: `C22` is on `VBAT` |
+| | 1 u, 2.2 u, 4.7 u in 0402; 10 n; 10 u and 22 u in 0805 | X5R or X7R, the rated voltage of the listed part or higher |
+| | Resistors in 0402 | 1 %. No 5 %: they set supplies, measure voltages and tell the board revision |
+| | `HL1`, `HL2` | Same colour, about 2 V |
+| **Within limits** | `C20`, `C21`, 4.7 u at `VBAT` | 50 V or more, X7R, known brand; soft termination welcome |
+| | `C26`, `C27`, 47 u under the SD card | 10 V or more, X5R or X7R, **at most 2.0 mm high** |
+| | `C31`, 100 u | 6.3 V or more, X5R or X7R |
+| | `C60`, `C61` 18 p; `C3`, `C9`, `C13`, `C17`, `C24`, `C74` | C0G (NP0) only |
+| | `C23`, 15 n | X7R or C0G |
+| | `L1` to `L4`, `L6`, 2.2 u | Shielded, saturation current 3 A or more, resistance not higher than the listed part |
+| | `L5`, 10 u | Shielded, saturation current 5.5 A or more, resistance and height not above the listed part |
+| | `XS1`, microSD socket | HOAUC HYCW104-TF08-375B, C2962029. **Only 3.75 mm high:** the 3.0 mm version fits the pads, but the card then touches `C26` and `C27` |
+| **Exact part, ask first** | All chips (`DA`, `DD`), `A1`, `VD1` to `VD6`, `VT1`, `VT2`, `ZQ1`, `XP1`, `XS2` to `XS4`, `SB1` | Another packing or reel suffix of the same part is fine |
 
 ## Open decisions
 
