@@ -54,7 +54,8 @@ connector gets 2.8 V and 1.2 V on its MIPI outputs. Mark both on the silkscreen 
 the sensor name and pin 1.
 
 **Placement (decided, owner, 2026-12-26; for the layout stage):** the down camera's connector
-is on the bottom of the board, the front camera's on the top. Each camera then points the
+is on the bottom of the board, the front camera's on the top. (Starting point;
+the owner decides side and place on the 3D model of the layout, 2026-12-28.) Each camera then points the
 right way by itself and the two are hard to mix up. Consequences:
 
 - Contact side, worked out from "contacts away from the lens", to be checked with a module in

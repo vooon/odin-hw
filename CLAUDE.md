@@ -4,8 +4,8 @@ Guidance for Claude Code in this repository. `README.md` lists what is here.
 
 - Follow `docs/drawing-style.md`. ЕСКД is deliberate: do not normalise
   designators, symbols or the title block to IEEE or KiCad defaults.
-- Current stage: schematic. Do not create a board file, footprints or layout
-  until the owner asks.
+- Current stage: board layout, asked for by the owner on 2026-12-28. The schematic is
+  finished: do not change it for the layout without asking.
 - Read `docs/protos-r1.md` before proposing pins, supplies or parts. It keeps
   owner's decisions, facts read from documents, and proposals apart; keep them
   apart when editing, and replace superseded statements.

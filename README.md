@@ -14,8 +14,8 @@ KiCad 10 to ЕСКД (GOST) schematic conventions.
 | `docs/sg2002-pins.md` | SG2002 QFN-88 pin table |
 | `docs/drawing-style.md` | Drawing rules: designators, symbols, text |
 
-**Stage: schematic.** Page 1 is the block diagram, and each block opens its
-page. The other pages are still empty. No board file yet.
+**Stage: board layout.** The schematic is finished: page 1 is the block diagram, and each block opens its
+page. No board file yet.
 
 ```sh
 mkdir -p out

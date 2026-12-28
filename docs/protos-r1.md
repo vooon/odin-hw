@@ -13,7 +13,11 @@ be a few cm bigger. `protos-r1` uses an external ESC, so it has no power stage.
 
 **Decided (owner, 2026-12-26):**
 
-- `protos-r1`: 25.5 x 25.5 mm holes for M2, board up to about 40 x 50 mm.
+- `protos-r1`: 25.5 x 25.5 mm holes for M2. Outline: **first try about 35 x 35 mm (owner, 2026-12-28)**, changing parts for a better fit where
+  needed; at most about 40 x 50 mm.
+- Soft-mount grommets (owner, 2026-12-28), ideally in cut-outs open to the edge, as on tiny whoop controllers.
+- Edges (owner, 2026-12-28), seen from the top: ESC connector up (front), as on the ESC; USB right; SD card left. Side and place of the
+  camera connectors: to be decided on the 3D model.
 - Battery 2S to 6S ("perhaps yes"). 1S would need a buck-boost converter and is an unlikely pair for an
   external ESC; it is a separate question for the AIO.
 
@@ -842,11 +846,10 @@ Consequences, all Proposed:
 
 ### Control receiver (ExpressLRS)
 
-**Decided (owner, 2026-12-26):** no receiver on the board, only four pads at 2.54 mm pitch
-and a free place of 10 x 12 mm, likely on the back, where a small ready-made module is
-glued and joined by short jumper wires. The owner finds the BETAFPV ELRS Lite
-on the bench a little worse because of its ceramic antenna, so a module with an external
-antenna, such as the HGLRC, is preferred.
+**Decided (owner, 2026-12-26):** no receiver on the board, only four pads at 2.54 mm pitch.
+**The BETAFPV ELRS Lite is used, and no area is kept free for it (owner, 2026-12-28):** it is glued on with double-sided foam tape or
+hangs on its wires. Its ceramic antenna is a little worse on the bench than a
+module with an external one (owner), such as the HGLRC, which fits the same pads.
 
 | | BETAFPV ELRS Lite, flat antenna (on hand, runs on the bench) | HGLRC ELRS 2.4G |
 | --- | --- | --- |
@@ -862,8 +865,6 @@ Proposed:
 - Pad order, seen from the side the module is glued to: `G`, `4V5`, `RX`, `TX`, named from
   the board's side as on any flight controller (T to RX, R to TX). It faces the HGLRC's
   G, V, T, R, so four straight jumpers fit and none cross.
-- The place: no components and no exposed vias or pads under the module, solder mask only.
-  Dealers give 11.2 x 12.5 mm for the HGLRC RX-T version: measure the module before layout.
 - UART0, pins 18 and 19, is at 1.8 V, so both lines go through buffers. `UART0_TX` (18) must be high at reset; the receiver on hand
   does not pull it low (Measured).
 - ELRS and the BL-M8731BU3 can both use 2.4 GHz. Run the Wi-Fi on 5 GHz in flight.
@@ -1007,8 +1008,9 @@ stock, about 18.6 USD of parts per board without the SoC and the Wi-Fi module (j
 Own footprints, in `lib/odin.pretty`:
 
 - **SG2002: 9 x 9 mm, 0.35 mm pitch, thermal pad 7.7 mm** (Read, data sheet p. 20 and 21). KiCad's only QFN-88 is 10 x 10 mm
-  with 0.4 mm and does not fit. The data sheet gives no land pattern: pad length, paste and vias are ours. Pads 0.18 mm wide,
-  0.17 mm apart: ask the board maker for the solder mask between them.
+  with 0.4 mm and does not fit. The data sheet gives no land pattern: pad length and paste are ours. Pads 0.18 mm wide,
+  0.17 mm apart: ask the board maker for the solder mask between them (JLCPCB: 0.10 mm for green, 0.13 mm for black; ours leaves 0.11).
+  No thermal vias and no bottom copper in the footprint: they are placed in the layout (owner, 2026-12-28).
 - FH34SRJ-24S, from Hirose's catalogue. Which contact meets which pin: [cameras.md](cameras.md).
 - microSD socket, from its drawing; the pad `POL` is 0.6 mm instead of 0.7 mm high, for wider gaps to its neighbours.
 - ZTS6216, from its data sheet; the rows of wire pads.
