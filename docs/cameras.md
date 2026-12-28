@@ -62,7 +62,15 @@ right way by itself and the two are hard to mix up. Consequences:
   bottom-contact connector. Front camera, lens forward: bottom-contact if the flex leaves the
   head upwards and bends back over the board, top-contact if it leaves downwards.
   Proposed for both: Hirose FH34SRJ-24S-0.5SH(50), C324726, contacts on both sides, 1 mm high,
-  gold, for 0.3 mm flex (catalogue line, data sheet not read). It fits every case.
+  gold, for 0.3 mm flex (Read, catalogue 2018). It fits every case, but see the next point.
+- **Which way up the flex goes in decides whether the numbers match (Read, Hirose's drawing, 2026-12-28).** Seen from above
+  the connector, cable coming from above, its contact 1 is on the left. So:
+  - DOWN, OV9281: **contacts towards the board**, contact n meets pin n.
+  - FPV, SC2336: **contacts away from the board**, contact n meets pin n. With the contacts towards the board the order is
+    reversed: 2.8 V would meet the unused contact 1, and 1.8 V `MDN0`.
+  - Footprint and nets of `XS4` are for contacts away from the board (Proposed): the flex leaves the head downwards and bends
+    back over the board. If it is to leave upwards, `XS4` needs a footprint numbered from the other end. The picture can be
+    turned by the sensor, so either is possible. To decide before the layout; then on the silkscreen.
 - **Order on the board, OV9281 (owner, 2026-12-26): 1 to 24 from left to right, contacts down to the
   board.** The drawings show 24 to 1 only because they look at the contacts. This is seen facing the
   side of the board that carries the connector, with the end of the flex pointing down, so the cable comes

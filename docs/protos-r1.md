@@ -253,8 +253,8 @@ the owner, 2026-12-26: looks correct.
     switches it off by a threshold of ours. Below about 5.5 V its output follows the battery.
   - The compensation does not count the 100 u behind the switch; that makes the loop slower.
     Check the load step on the first board.
-  - Diode symbols have pin 1 = anode. KiCad's stock footprints have pad 1 = cathode: mind this when
-    footprints are assigned.
+  - Diode and LED symbols have pin 1 = cathode, as KiCad's footprints and LCSC do (changed 2026-12-28; the
+    numbers are hidden, no wire moved).
 
 ## ESC connection
 
@@ -547,17 +547,19 @@ can always be taken out and written elsewhere. A boot button is reserved for lat
 so that the board tells its revision itself, readable in the first boot stage. No EEPROM and
 no straps shared with other functions. Values must work with 10 % resistors.
 
-| Level | To 1.8 V | To ground | Share of 1.8 V | Worst case | Use (proposed) |
-| --- | --- | --- | --- | --- | --- |
-| 0 | - | 4.7 k | 0 | 0 to 0.02 | Not valid: also reads so with no resistors |
-| 1 | 33 k | 3.9 k | 0.106 | 0.068 to 0.146 | r1 |
-| 2 | 6.8 k | 2.2 k | 0.244 | 0.189 to 0.303 | r2 |
-| 3 | 5.6 k | 3.9 k | 0.411 | 0.343 to 0.480 | r3 |
-| 4 | 3.9 k | 5.6 k | 0.589 | 0.520 to 0.657 | r4 |
-| 5 | 2.2 k | 6.8 k | 0.756 | 0.697 to 0.811 | r5 |
-| 6 | 4.7 k | 39 k | 0.892 | 0.852 to 0.930 | r6 |
-| 7 | 4.7 k | - | 1 | 0.98 to 1 | Reserved |
+| Level | `R32`, to 1.8 V | `R33`, to ground | Share of 1.8 V | At the pin | Worst case | Use (proposed) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | not fitted | 4.7 k | 0.000 | 0.00 V | 0 to 0.02 | Not valid: also reads so with no resistors |
+| 1 | 33 k | 3.9 k | 0.106 | 0.19 V | 0.068 to 0.146 | **r1** |
+| 2 | 6.8 k | 2.2 k | 0.244 | 0.44 V | 0.189 to 0.303 | r2 |
+| 3 | 5.6 k | 3.9 k | 0.411 | 0.74 V | 0.343 to 0.480 | r3 |
+| 4 | 3.9 k | 5.6 k | 0.589 | 1.06 V | 0.520 to 0.657 | r4 |
+| 5 | 2.2 k | 6.8 k | 0.756 | 1.36 V | 0.697 to 0.811 | r5 |
+| 6 | 4.7 k | 39 k | 0.892 | 1.61 V | 0.852 to 0.930 | r6 |
+| 7 | 4.7 k | not fitted | 1.000 | 1.80 V | 0.98 to 1 | Reserved |
 
+- LCSC, 0402, 1 % (stock checked 2026-12-28): 2.2 k C25879, 3.9 k C51721, 4.7 k C25900, 5.6 k C25908, 6.8 k C25917,
+  33 k C25779, 39 k C25783. For a new revision change `R32` and `R33`, value and LCSC number, and the text next to them.
 - Calculated for both resistors 10 % off in opposite directions plus 2 % of full scale for the
   ADC (assumed). Between neighbouring levels at least 4 % of full scale stays free. A reading
   in a gap means a fault, not the nearest revision.
@@ -959,7 +961,7 @@ No wiring error found. The layout and the footprints are not covered.
 - Corrected: the power tree sheet. It had the cameras' 1.8 V, the IMU regulator and the SD card on other rails than the
   circuit pages.
 - **Third review (another model, 2026-12-26), checked against the data sheet and the netlist.** No wrong pin found; not checked
-  by it: `A1`, `VT1`, `VT2`, `XS2`, `XP1`, `ZQ1`, so compare those with their drawings when footprints are assigned.
+  by it: `A1`, `VT1`, `VT2`, `XS2`, `XP1`, `ZQ1`; all but `A1` compared since, see "Footprints and part numbers".
   - Core voltage with `PWM0_BUCK` low: correct, R4 changed (see "1 GHz").
   - Power-off, core against 1.8 V: with 1.2 A assumed, the core is below 0.5 V in about 20 us, while 1.8 V is still up; the
     data sheet warns of eFuse errors in that case. The Duo's converters lose their input together too. Measure on r1.
@@ -967,7 +969,39 @@ No wiring error found. The layout and the footprints are not covered.
     reset (`RTC_PWR_DET_COMP`), its threshold is 1.20 V plus 0 to 31 steps of 12.5 mV. Firmware sets code 4, 1.25 V, which
     is 4.6 V on 4V5, before it selects the comparator. 22 k instead of 27 k would lower the automatic shutdown; not done.
   - Wi-Fi jumpers `XT26`, `XT27`: use KiCad's bridged solder jumper footprint; it is a net tie, so two nets are allowed.
-- To do: footprints for all parts; LCSC numbers for the crystal's capacitors, resistors, other capacitors and LEDs.
+
+## Footprints and part numbers
+
+**Assigned 2026-12-28 (Proposed, for the owner's review).** 293 of 294 parts have a footprint; 69 LCSC numbers, all in
+stock, about 18.6 USD of parts per board without the SoC and the Wi-Fi module (jlcsearch, 2026-12-28).
+
+- **Open: `A1`, BL-M8731BU3.** No drawing found; pad pitch, pad size and outline to be measured on the module.
+- No LCSC number: `DD1` (SG2002) and `A1`; both have to be supplied to the assembler.
+- Checked: every symbol pin has a pad of the same name; pad positions of all 28 chips, connectors, diodes and the crystal
+  against LCSC's footprints, no mirrored one, and the pin names too. Not checked: LCSC's data for the SG2002 (it has none).
+- Low stock: NVT4858HKZ 2,550, microSD socket 2,570, TLV62569PDDCR 4,389.
+
+| Parts | Choice |
+| --- | --- |
+| Resistors | 0402, 1 %, UNI-ROYAL |
+| Capacitors to 4.7 u | 0402; 100 n is one 50 V X7R part everywhere, `VBAT` included |
+| 10 u, 22 u | 0805, X5R, 25 V |
+| 47 u, 100 u | 1206, X5R, 10 V and 6.3 V. The 100 u loses a good part of its value at 5 V; TI's advice for the TPS2116 is about 100 u |
+| 4.7 u at `VBAT` | 1210, X7R, 50 V, Murata |
+| 2.2 u inductors | FTC252012S2R2MBCA, 2.5 x 2.0 mm, 3 A or more |
+| 10 u inductor | FXL0630-100-M, 7.0 x 6.6 mm, saturates at 5.5 A as the sheet asks; FXL0530 (5.4 x 5.2 mm, 3.5 A) would save space |
+| LEDs | Everlight 0603, yellow-green and red, both about 2 V |
+| Test points | 1.0 mm round; ground hole 2.0 mm with a 1.0 mm drill; USB extension pads 1.5 mm; battery pads 2.5 mm |
+| Wire pads | 1.5 x 2.2 mm at 2.0 mm pitch, names on the silkscreen; receiver 2.54 mm as decided |
+
+Own footprints, in `lib/odin.pretty`:
+
+- **SG2002: 9 x 9 mm, 0.35 mm pitch, thermal pad 7.7 mm** (Read, data sheet p. 20 and 21). KiCad's only QFN-88 is 10 x 10 mm
+  with 0.4 mm and does not fit. The data sheet gives no land pattern: pad length, paste and vias are ours. Pads 0.18 mm wide,
+  0.17 mm apart: ask the board maker for the solder mask between them.
+- FH34SRJ-24S, from Hirose's catalogue. Which contact meets which pin: [cameras.md](cameras.md).
+- microSD socket, from its drawing; the pad `POL` is 0.6 mm instead of 0.7 mm high, for wider gaps to its neighbours.
+- ZTS6216, from its data sheet; the rows of wire pads.
 
 ## Open decisions
 

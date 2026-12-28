@@ -4170,7 +4170,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 246.38 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -4195,6 +4195,18 @@
 			)
 		)
 		(property "Description" ""
+			(at 246.38 213.36 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "LCSC" "C52923"
 			(at 246.38 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -4331,7 +4343,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 368.3 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -4356,6 +4368,18 @@
 			)
 		)
 		(property "Description" ""
+			(at 368.3 213.36 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "LCSC" "C52923"
 			(at 368.3 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -4415,7 +4439,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 154.94 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -4440,6 +4464,18 @@
 			)
 		)
 		(property "Description" ""
+			(at 154.94 213.36 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "LCSC" "C307331"
 			(at 154.94 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -4574,7 +4610,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 292.1 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -4597,6 +4633,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 292.1 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17168"
 			(at 292.1 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -4732,7 +4779,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 172.72 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -4757,6 +4804,18 @@
 			)
 		)
 		(property "Description" ""
+			(at 172.72 213.36 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "LCSC" "C52923"
 			(at 172.72 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -4971,7 +5030,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 121.92 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -5130,7 +5189,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 106.68 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -5212,7 +5271,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 294.64 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -5448,7 +5507,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 106.68 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -5527,7 +5586,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
 			(at 218.44 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -5705,7 +5764,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 383.54 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -5730,6 +5789,18 @@
 			)
 		)
 		(property "Description" ""
+			(at 383.54 213.36 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "LCSC" "C307331"
 			(at 383.54 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -5789,7 +5860,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 139.7 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -5814,6 +5885,18 @@
 			)
 		)
 		(property "Description" ""
+			(at 139.7 213.36 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "LCSC" "C307331"
 			(at 139.7 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -5874,7 +5957,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 309.88 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -5955,7 +6038,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 160.02 81.28 90)
 			(hide yes)
 			(show_name no)
@@ -5980,6 +6063,18 @@
 			)
 		)
 		(property "Description" ""
+			(at 160.02 81.28 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "LCSC" "C25905"
 			(at 160.02 81.28 90)
 			(hide yes)
 			(show_name no)
@@ -6114,7 +6209,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 342.9 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -6137,6 +6232,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 342.9 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25076"
 			(at 342.9 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -6195,7 +6301,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 147.32 81.28 90)
 			(hide yes)
 			(show_name no)
@@ -6220,6 +6326,18 @@
 			)
 		)
 		(property "Description" ""
+			(at 147.32 81.28 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "LCSC" "C25905"
 			(at 147.32 81.28 90)
 			(hide yes)
 			(show_name no)
@@ -6280,7 +6398,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 121.92 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -6439,7 +6557,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 241.3 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -6518,7 +6636,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 154.94 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -6541,6 +6659,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 154.94 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25076"
 			(at 154.94 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -6600,7 +6729,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 121.92 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -6756,7 +6885,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
 			(at 340.36 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -7012,7 +7141,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 309.88 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -7094,7 +7223,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 294.64 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -7176,7 +7305,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 121.92 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -7255,7 +7384,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 309.88 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -7278,6 +7407,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 309.88 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17168"
 			(at 309.88 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -7334,7 +7474,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 292.1 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -7357,6 +7497,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 292.1 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17168"
 			(at 292.1 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -7415,7 +7566,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 294.64 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -7440,6 +7591,18 @@
 			)
 		)
 		(property "Description" ""
+			(at 294.64 213.36 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "LCSC" "C52923"
 			(at 294.64 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -7499,7 +7662,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 261.62 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -7524,6 +7687,18 @@
 			)
 		)
 		(property "Description" ""
+			(at 261.62 213.36 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "LCSC" "C307331"
 			(at 261.62 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -7581,7 +7756,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "odin:Hirose_FH34SRJ-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal"
 			(at 266.7 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -7743,7 +7918,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 106.68 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -7822,7 +7997,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 134.62 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -7845,6 +8020,17 @@
 			)
 		)
 		(property "Description" ""
+			(at 134.62 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25744"
 			(at 134.62 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -7903,7 +8089,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 124.46 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -7928,6 +8114,18 @@
 			)
 		)
 		(property "Description" ""
+			(at 124.46 213.36 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "LCSC" "C52923"
 			(at 124.46 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -8218,7 +8416,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 276.86 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -8243,6 +8441,18 @@
 			)
 		)
 		(property "Description" ""
+			(at 276.86 213.36 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "LCSC" "C307331"
 			(at 276.86 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -8303,7 +8513,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 309.88 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -8385,7 +8595,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 119.38 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -8467,7 +8677,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 309.88 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -8857,7 +9067,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 121.92 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -8939,7 +9149,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 106.68 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -9020,7 +9230,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 50.8 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -9045,6 +9255,18 @@
 			)
 		)
 		(property "Description" ""
+			(at 50.8 213.36 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "LCSC" "C52923"
 			(at 50.8 213.36 90)
 			(hide yes)
 			(show_name no)
@@ -9105,7 +9327,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 106.68 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -9492,7 +9714,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
 			(at 96.52 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -9591,7 +9813,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "odin:Hirose_FH34SRJ-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal"
 			(at 78.74 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9753,7 +9975,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 363.22 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -9835,7 +10057,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 121.92 134.62 0)
 			(hide yes)
 			(show_name no)
