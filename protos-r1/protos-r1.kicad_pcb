@@ -55806,7 +55806,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
 			(pts
-				(xy 0.25 0.3) (xy -0.25 0.3) (xy -0.25 -0.3) (xy 0.25 -0.3)
+				(xy 0.25 0.1) (xy -0.25 0.1) (xy -0.25 -0.1) (xy 0.25 -0.1)
 			)
 			(stroke
 				(width 0)
@@ -55817,8 +55817,8 @@
 			(uuid "e9a1ea1e-0c1e-4646-b7e8-41d366bb4bcc")
 		)
 		(fp_rect
-			(start -0.15 0.75)
-			(end 0.15 -0.75)
+			(start -0.15 0.5)
+			(end 0.15 -0.5)
 			(stroke
 				(width 0)
 				(type default)
@@ -55828,92 +55828,8 @@
 			(uuid "6831919b-1b3b-42df-9863-705b7eff7644")
 		)
 		(fp_line
-			(start -1.4 -0.3)
-			(end -1.4 0.3)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "e18eed7e-0a13-454c-a37d-625a57b89914")
-		)
-		(fp_line
-			(start -0.7 1)
-			(end 0.7 1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "972dbb13-85b9-47a8-b938-609b933a5ed4")
-		)
-		(fp_line
-			(start 0.7 -1)
-			(end -0.7 -1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "ea499ffd-d9f8-4a85-98d1-2772afd778fc")
-		)
-		(fp_line
-			(start 1.4 0.3)
-			(end 1.4 -0.3)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "217cfc1e-a89c-4966-8932-e8c2a902611f")
-		)
-		(fp_arc
-			(start -1.4 -0.3)
-			(mid -1.194975 -0.794975)
-			(end -0.7 -1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "699e04b1-a46f-48c9-8245-91229861d95d")
-		)
-		(fp_arc
-			(start -0.7 1)
-			(mid -1.194975 0.794975)
-			(end -1.4 0.3)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "66003e89-636f-45a2-b3ec-2c8cd83f86a7")
-		)
-		(fp_arc
-			(start 0.7 -1)
-			(mid 1.194975 -0.794975)
-			(end 1.4 -0.3)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "3dc29fc0-0454-4440-a47d-436722cfde5f")
-		)
-		(fp_arc
-			(start 1.4 0.3)
-			(mid 1.194975 0.794975)
-			(end 0.7 1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "395aa7e6-d0d6-4f6b-9862-fec7a2b12d78")
-		)
-		(fp_line
-			(start -1.65 1.25)
-			(end -1.65 -1.25)
+			(start -1.65 1.0)
+			(end -1.65 -1.0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -55922,8 +55838,8 @@
 			(uuid "4b24915e-c8bf-4ab0-8bcb-c2aff8a81e64")
 		)
 		(fp_line
-			(start -1.65 1.25)
-			(end 1.65 1.25)
+			(start -1.65 1.0)
+			(end 1.65 1.0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -55932,8 +55848,8 @@
 			(uuid "b1f7f738-add0-4d4c-801c-24c140af72f4")
 		)
 		(fp_line
-			(start 1.65 -1.25)
-			(end -1.65 -1.25)
+			(start 1.65 -1.0)
+			(end -1.65 -1.0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -55942,8 +55858,8 @@
 			(uuid "f2f122b2-2f87-42cb-8e90-686913fe74da")
 		)
 		(fp_line
-			(start 1.65 -1.25)
-			(end 1.65 1.25)
+			(start 1.65 -1.0)
+			(end 1.65 1.0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -55951,76 +55867,28 @@
 			(layer "B.CrtYd")
 			(uuid "877fa163-556d-4b6b-b42c-f609016de4a7")
 		)
-		(pad "1" smd custom
+		(pad "1" smd roundrect
 			(at -0.65 0)
-			(size 1 0.5)
+			(size 1 1)
 			(layers "B.Cu" "B.Mask")
+			(roundrect_rratio 0.2)
 			(net "/USB and Wi-Fi/WIFI_D_P")
 			(pinfunction "1_1")
 			(pintype "passive")
 			(zone_connect 2)
 			(thermal_bridge_angle 45)
-			(options
-				(clearance outline)
-				(anchor rect)
-			)
-			(primitives
-				(gr_circle
-					(center 0 -0.25)
-					(end 0.5 -0.25)
-					(width 0)
-					(fill yes)
-				)
-				(gr_circle
-					(center 0 0.25)
-					(end 0.5 0.25)
-					(width 0)
-					(fill yes)
-				)
-				(gr_poly
-					(pts
-						(xy 0.5 -0.75) (xy 0 -0.75) (xy 0 0.75) (xy 0.5 0.75)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
 			(uuid "636dc685-89e5-4f88-b262-c16f00847768")
 		)
-		(pad "2" smd custom
+		(pad "2" smd roundrect
 			(at 0.65 0)
-			(size 1 0.5)
+			(size 1 1)
 			(layers "B.Cu" "B.Mask")
+			(roundrect_rratio 0.2)
 			(net "Net-(A1-D+)")
 			(pinfunction "2_2")
 			(pintype "passive")
 			(zone_connect 2)
 			(thermal_bridge_angle 45)
-			(options
-				(clearance outline)
-				(anchor rect)
-			)
-			(primitives
-				(gr_circle
-					(center 0 -0.25)
-					(end 0.5 -0.25)
-					(width 0)
-					(fill yes)
-				)
-				(gr_circle
-					(center 0 0.25)
-					(end 0.5 0.25)
-					(width 0)
-					(fill yes)
-				)
-				(gr_poly
-					(pts
-						(xy 0 -0.75) (xy -0.5 -0.75) (xy -0.5 0.75) (xy 0 0.75)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
 			(uuid "0bed5759-fadb-415d-acc3-c95acbf6340f")
 		)
 		(embedded_fonts no)
@@ -56098,7 +55966,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
 			(pts
-				(xy 0.25 0.3) (xy -0.25 0.3) (xy -0.25 -0.3) (xy 0.25 -0.3)
+				(xy 0.25 0.1) (xy -0.25 0.1) (xy -0.25 -0.1) (xy 0.25 -0.1)
 			)
 			(stroke
 				(width 0)
@@ -56109,8 +55977,8 @@
 			(uuid "c17fc2d6-be49-4a19-8c33-bfaa606fc6d5")
 		)
 		(fp_rect
-			(start -0.15 0.75)
-			(end 0.15 -0.75)
+			(start -0.15 0.5)
+			(end 0.15 -0.5)
 			(stroke
 				(width 0)
 				(type default)
@@ -56120,92 +55988,8 @@
 			(uuid "7cbcb48d-f50a-4109-92cc-e02842882fd6")
 		)
 		(fp_line
-			(start -1.4 -0.3)
-			(end -1.4 0.3)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "491017e0-faf5-4353-ab15-acc8c250ebfd")
-		)
-		(fp_line
-			(start -0.7 1)
-			(end 0.7 1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "6a465c4b-c1bb-4013-8b00-12efabbf060b")
-		)
-		(fp_line
-			(start 0.7 -1)
-			(end -0.7 -1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "5fa46a25-3074-42bb-9258-8bc88caefb6b")
-		)
-		(fp_line
-			(start 1.4 0.3)
-			(end 1.4 -0.3)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "95ce897e-7267-486c-9ec7-70be8adda3b6")
-		)
-		(fp_arc
-			(start -1.4 -0.3)
-			(mid -1.194975 -0.794975)
-			(end -0.7 -1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "b725a705-4b96-4e09-9be5-f05202799b1c")
-		)
-		(fp_arc
-			(start -0.7 1)
-			(mid -1.194975 0.794975)
-			(end -1.4 0.3)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "e5b2822a-ac9f-4b03-a056-b613569c69de")
-		)
-		(fp_arc
-			(start 0.7 -1)
-			(mid 1.194975 -0.794975)
-			(end 1.4 -0.3)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "79947c9a-9b29-4d38-9f5e-d38957d2ff21")
-		)
-		(fp_arc
-			(start 1.4 0.3)
-			(mid 1.194975 0.794975)
-			(end 0.7 1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "f675794a-46c6-4696-ab12-a72ff58a399e")
-		)
-		(fp_line
-			(start -1.65 1.25)
-			(end -1.65 -1.25)
+			(start -1.65 1.0)
+			(end -1.65 -1.0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -56214,8 +55998,8 @@
 			(uuid "ac14f7cc-8be0-4ac5-8daf-e4cee8c40155")
 		)
 		(fp_line
-			(start -1.65 1.25)
-			(end 1.65 1.25)
+			(start -1.65 1.0)
+			(end 1.65 1.0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -56224,8 +56008,8 @@
 			(uuid "3717f9b6-5210-41b9-b5b4-5c46aed61cb7")
 		)
 		(fp_line
-			(start 1.65 -1.25)
-			(end -1.65 -1.25)
+			(start 1.65 -1.0)
+			(end -1.65 -1.0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -56234,8 +56018,8 @@
 			(uuid "454d77ba-67e8-4cba-8934-ca879a27ea48")
 		)
 		(fp_line
-			(start 1.65 -1.25)
-			(end 1.65 1.25)
+			(start 1.65 -1.0)
+			(end 1.65 1.0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -56243,76 +56027,28 @@
 			(layer "B.CrtYd")
 			(uuid "7a4f87a7-dbf8-43c5-b159-1d5aa575aad1")
 		)
-		(pad "1" smd custom
+		(pad "1" smd roundrect
 			(at -0.65 0)
-			(size 1 0.5)
+			(size 1 1)
 			(layers "B.Cu" "B.Mask")
+			(roundrect_rratio 0.2)
 			(net "/USB and Wi-Fi/WIFI_D_N")
 			(pinfunction "1_1")
 			(pintype "passive")
 			(zone_connect 2)
 			(thermal_bridge_angle 45)
-			(options
-				(clearance outline)
-				(anchor rect)
-			)
-			(primitives
-				(gr_circle
-					(center 0 -0.25)
-					(end 0.5 -0.25)
-					(width 0)
-					(fill yes)
-				)
-				(gr_circle
-					(center 0 0.25)
-					(end 0.5 0.25)
-					(width 0)
-					(fill yes)
-				)
-				(gr_poly
-					(pts
-						(xy 0.5 -0.75) (xy 0 -0.75) (xy 0 0.75) (xy 0.5 0.75)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
 			(uuid "acf2215c-585b-4e0a-accf-ffe2ab2aec5c")
 		)
-		(pad "2" smd custom
+		(pad "2" smd roundrect
 			(at 0.65 0)
-			(size 1 0.5)
+			(size 1 1)
 			(layers "B.Cu" "B.Mask")
+			(roundrect_rratio 0.2)
 			(net "Net-(A1-D-)")
 			(pinfunction "2_2")
 			(pintype "passive")
 			(zone_connect 2)
 			(thermal_bridge_angle 45)
-			(options
-				(clearance outline)
-				(anchor rect)
-			)
-			(primitives
-				(gr_circle
-					(center 0 -0.25)
-					(end 0.5 -0.25)
-					(width 0)
-					(fill yes)
-				)
-				(gr_circle
-					(center 0 0.25)
-					(end 0.5 0.25)
-					(width 0)
-					(fill yes)
-				)
-				(gr_poly
-					(pts
-						(xy 0 -0.75) (xy -0.5 -0.75) (xy -0.5 0.75) (xy 0 0.75)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
 			(uuid "f5246bcf-b24e-4da0-96b4-24669d307a3e")
 		)
 		(embedded_fonts no)
