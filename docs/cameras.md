@@ -14,9 +14,9 @@ after the first boards are ordered.
 | Port | 2-lane | 1-lane, lane 0 only |
 | Mode | 1280x800 | 1080p30 (Sophgo driver `sms_sc2336_1L`, not tried) |
 | Driver for our SoC | None, to be ported | Exists |
-| Flex | 24 contacts, 0.5 mm, 12.5 mm wide, 0.3 mm thick, 50 mm long | Same |
+| Flex | 24 contacts, 0.5 mm, 12.5 mm wide, 0.3 mm thick, 50 mm long | Same contacts, 100 mm long with the head, 8.5 mm wide between head and contacts |
 | Contact side | Away from the lens | Away from the lens |
-| Head | 8 x 8 mm | 10 x 10 mm, about 8 to 9 mm high |
+| Head | 8 x 8 mm | 10 x 10 mm, **15 mm high** with the lens |
 | Supplies | 2.8 V, 1.8 V, **1.2 V** | 2.8 V, 1.8 V |
 
 ## Pinouts
@@ -68,7 +68,7 @@ right way by itself and the two are hard to mix up. Consequences:
   side of the board that carries the connector, with the end of the flex pointing down, so the cable comes
   from above. With the cable coming from below it is 24 to 1. KiCad shows the bottom side through the board, mirrored.
   Before ordering, compare with the connector's own numbering: print the footprint 1:1 and lay the flex on it.
-- **The SC2336's order is the other way round (both SC2336 drawings, 72 and 93 degrees; seen by the owner too, 2026-12-26):** contacts towards you, flex end
+- **The SC2336's order is the other way round (all SC2336 drawings, the one of the ordered module included; seen by the owner too, 2026-12-26):** contacts towards you, flex end
   down, 1 is on the left and 24 on the right; the OV9281 has 24 on the left. So with contacts down to the board and
   the cable from above, the SC2336 is 24 to 1 from left to right. Check with the module in hand.
 - The price of contacts on both sides: a flex put in upside down also connects, with the order
@@ -211,9 +211,18 @@ a separate reset line per camera, which the pin tables above have.
 ## SC2336 notes
 
 - **Ordered (owner, 2026-12-26):** two pieces, listed as "1080P SC2336 Camera Module 2Lane
-  MIPI for Esp32-P4 100MM Length 2MP". Flex length 100 mm by the title. Not recorded: whether
-  the listing shows the 24-contact order below, and the lens angle. Two lanes in the title
+  MIPI for Esp32-P4 100MM Length 2MP". Two lanes in the title
   is no problem: the sensor also runs on one, and lane 1 stays open.
+- **Drawing of the ordered module, sent by its seller (Read, 2026-12-28; dated 2025-02-07): all 24 contacts are as in the
+  table above,** so the FPV connector fits it. Contacts on the back, 1 on the left (contacts towards you, flex end down).
+  - It names the sensor SC2336 and gives 2.8 V on both 23 and 24, DVDD not connected: not the OV2710 variant.
+  - Lens: 120 degrees (which angle is not said), focal length 3.0 mm, F2.4, distortion under 30 %, 650 nm IR filter.
+    Computed from the focal length and the 5.2 x 2.9 mm picture: about 80 degrees horizontal without distortion, about
+    100 with an evenly spaced wide lens. So 120 can only be the diagonal, if that.
+  - Head 10 x 10 mm and 15 mm high, lens included; the 72 degree module is about 8 to 9 mm high. For the frame.
+  - Steel plate on the back of the head and shielding film on both sides of the flex, all grounded: keep the
+    back of the head off bare metal and carbon.
+  - Still a drawing, not a measurement: the checks on arrival stay.
 - Same order in every listing the owner found with a drawing, among them
   `datasheets/sc2336/aliexpress-SC2336-24pin-dfov72-drawing.webp` (72 degrees diagonal, 65
   horizontal) and `datasheets/sc2336/aliexpress-SC2336-24pin-fov93-drawing.avif` (93 degrees), and
@@ -225,7 +234,8 @@ a separate reset line per camera, which the pin tables above have.
   drawing as above, so all 24 contacts match the FPV connector, but it does not confirm that drawing independently.
 - **Pin 23.** OSPTEK: the SC2336 flex joins 23 and 24; the OV2710 module of the same
   order takes 1.5 V on 23. The 93 degree drawing gives the OV2710's voltages (1.5 V and
-  3.3 V) under an SC2336 title, so the wrong sensor may arrive. Hence 2.8 V on 24 only.
+  3.3 V) under an SC2336 title, so the wrong sensor may arrive. Hence 2.8 V on 24 only. The seller's drawing
+  of the ordered module makes this unlikely; the 0 ohm option stays.
 - **Not the ESP32-P4-EYE order,** whatever the listing title says. Espressif's own module
   (`HDF2710-47-MIPI`) has every signal elsewhere; here it would short 1.8 V (16) and
   2.8 V (24) to ground.
@@ -234,8 +244,8 @@ a separate reset line per camera, which the pin tables above have.
   lanes); 1 or 2 lanes, at most 1.0 Gbit/s recommended (taken as per lane).
 - 720p60 on one lane (idea, not tried): Espressif's 2-lane table gives 1800 x 750 x 60 x
   10 bit = 810 Mbit/s, inside that limit, but needs its own register table. It crops to
-  1312 of 1920 columns: 65 degrees becomes about 47; the 93 degree lens, if that is the
-  diagonal, goes from about 85 horizontal to 64.
+  1312 of 1920 columns: 65 degrees becomes about 47; the ordered 120 degree
+  lens goes from about 80 to 100 horizontal to about 60 to 70 (computed).
 - On arrival: (1) unpowered, check that 23 and 24 are joined; (2) with clock and reset on,
   read 0x3107 and 0x3108 at I2C 0x30: an SC2336 gives 0xCB, 0x3A.
 
