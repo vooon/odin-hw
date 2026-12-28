@@ -6489,29 +6489,6 @@
 		)
 		(uuid "9319b2c8-d559-5d25-b021-cca049509f7c")
 	)
-	(global_label "PWR_RSTN"
-		(shape input)
-		(at 137.16 213.36 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "46f8cff0-53c0-5c2d-82ad-0a3662217375")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 137.16 213.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(label "AUD_VREF"
 		(at 198.12 137.16 0)
 		(effects
@@ -6531,6 +6508,16 @@
 			(justify left bottom)
 		)
 		(uuid "ae5b6454-1796-57f8-b5ae-2fc7fb7b0768")
+	)
+	(label "AUD_VREF"
+		(at 287.02 102.87 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ed9f3824-f5ce-5fc8-a70c-7a9fd32f6fbe")
 	)
 	(global_label "PWR_RSTN"
 		(shape input)
@@ -6554,16 +6541,6 @@
 				)
 			)
 		)
-	)
-	(label "AUD_VREF"
-		(at 287.02 102.87 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ed9f3824-f5ce-5fc8-a70c-7a9fd32f6fbe")
 	)
 	(global_label "ESC_TLM"
 		(shape input)
@@ -7038,6 +7015,29 @@
 		(uuid "43b047d6-66e4-5f0d-b341-0f894c0c2389")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 132.08 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "PWR_RSTN"
+		(shape input)
+		(at 137.16 213.36 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "46f8cff0-53c0-5c2d-82ad-0a3662217375")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 137.16 213.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

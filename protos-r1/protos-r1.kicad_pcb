@@ -541,6 +541,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "Inductor_SMD:L_Changjiang_FXL0630"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "0487db3d-2682-44a8-a301-fc5eda439b24")
 		(at 104.6 88.5)
@@ -862,6 +863,7 @@
 		)
 	)
 	(footprint "odin:ZillTek_ZTS6216"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "06175b7f-9906-44db-b4ff-756a9f52d8db")
 		(at 115.5 107 180)
@@ -4042,6 +4044,7 @@
 		)
 	)
 	(footprint "Package_LGA:Bosch_LGA-8_2x2.5mm_P0.65mm_ClockwisePinNumbering"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "176a9d74-d414-4de6-97a1-ff5e08e6d74e")
 		(at 112.75 107 -90)
@@ -5219,7 +5222,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/SoC/PWR_RSTN")
+			(net "PWR_RSTN")
 			(pinfunction "1_1")
 			(pintype "passive")
 			(uuid "16a5bc39-7c44-44ae-9832-68af4837b652")
@@ -5248,6 +5251,7 @@
 		)
 	)
 	(footprint "Sensor_Motion:InvenSense_QFN-24_3x3mm_P0.4mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "198532f0-4849-4c00-859d-bfc17345b6c1")
 		(at 107.5 100)
@@ -13372,6 +13376,7 @@
 		)
 	)
 	(footprint "Button_Switch_SMD:SW_SPST_TS-1088-xR020"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "44a7a1bf-bcfe-4705-bb7b-2662b450fa87")
 		(at 114.6 81.5)
@@ -13626,7 +13631,7 @@
 			(size 1.05 2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.2380952381)
-			(net "/SoC/PWR_RSTN")
+			(net "PWR_RSTN")
 			(pinfunction "2_2")
 			(pintype "passive")
 			(uuid "3d34a6bb-94a8-43af-a5f1-5383d8b0d5d9")
@@ -15754,6 +15759,7 @@
 		)
 	)
 	(footprint "odin:LCK_TF-027H300_microSD"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "50b340cf-e5f3-4ac4-8e19-68406a2680c7")
 		(at 84.9 98.35 -90)
@@ -17712,11 +17718,12 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "odin:Pads_DBG_1x06_P2.00mm"
+	(footprint "odin:Pads_DBG_1x07_P2.00mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "5847e10d-c275-4788-a35c-4d642aa13439")
 		(at 89 80.25)
-		(descr "Solder pads for wires: 1V8 G TMS TCK TDI TDO; 2 mm pitch, pads 1.5x2.2 mm. Traces may run through the pads")
+		(descr "Solder pads for wires: RST 1V8 G TMS TCK TX RX; 2 mm pitch, pads 1.5x1.8 mm. Traces may run through the pads")
 		(tags "solder pads")
 		(property "Reference" "XT46"
 			(at 0 4.4 0)
@@ -17768,14 +17775,24 @@
 		(units
 			(unit
 				(name "A")
-				(pins "1" "2" "3" "4" "5" "6")
+				(pins "1" "2" "3" "4" "5" "6" "7")
 			)
 		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -6 -1.35)
-			(end 6 -1.35)
+			(start -7 -1.35)
+			(end 7 -1.35)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "dab2f8fd-b814-4304-8509-a9d5c3227879")
+		)
+		(fp_line
+			(start -7 1.35)
+			(end -7 -1.35)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -17784,18 +17801,8 @@
 			(uuid "0bf21eed-d287-4b1a-b198-7e0ede96b040")
 		)
 		(fp_line
-			(start -6 1.35)
-			(end -6 -1.35)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "40325530-6bd7-4c89-8120-7fad0187885a")
-		)
-		(fp_line
-			(start 6 -1.35)
-			(end 6 1.35)
+			(start 7 -1.35)
+			(end 7 1.35)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -17804,17 +17811,28 @@
 			(uuid "e721c78d-3119-4471-9f66-0f9c7352d8ba")
 		)
 		(fp_line
-			(start 6 1.35)
-			(end -6 1.35)
+			(start 7 1.35)
+			(end -7 1.35)
 			(stroke
 				(width 0.05)
 				(type solid)
 			)
 			(layer "F.CrtYd")
-			(uuid "dab2f8fd-b814-4304-8509-a9d5c3227879")
+			(uuid "40325530-6bd7-4c89-8120-7fad0187885a")
+		)
+		(fp_text user "RST"
+			(at -6 2.71 90)
+			(layer "F.SilkS")
+			(uuid "1ce8e859-ccbe-4b54-bf1c-137c1d0693c7")
+			(effects
+				(font
+					(size 0.9 0.9)
+					(thickness 0.13)
+				)
+			)
 		)
 		(fp_text user "1V8"
-			(at -5 2.71 90)
+			(at -4 2.71 90)
 			(layer "F.SilkS")
 			(uuid "981fe80a-033c-49ce-a0cb-ef9e06855530")
 			(effects
@@ -17825,7 +17843,7 @@
 			)
 		)
 		(fp_text user "G"
-			(at -3 1.95 0)
+			(at -2 1.95 0)
 			(layer "F.SilkS")
 			(uuid "07142e85-2c7e-4f51-96b4-9e1a05adf981")
 			(effects
@@ -17836,7 +17854,7 @@
 			)
 		)
 		(fp_text user "TMS"
-			(at -1 2.71 90)
+			(at 0 2.71 90)
 			(layer "F.SilkS")
 			(uuid "3c7a4a2a-5634-41db-bcc1-317854df44d9")
 			(effects
@@ -17847,7 +17865,7 @@
 			)
 		)
 		(fp_text user "TCK"
-			(at 1 2.71 90)
+			(at 2 2.71 90)
 			(layer "F.SilkS")
 			(uuid "3e45cfb3-6ddf-4d9d-8795-f69215f39730")
 			(effects
@@ -17857,8 +17875,8 @@
 				)
 			)
 		)
-		(fp_text user "TDI"
-			(at 3 2.71 90)
+		(fp_text user "TX"
+			(at 4 2.31 90)
 			(layer "F.SilkS")
 			(uuid "66144c08-8e3d-4b2f-bb59-f0f474605210")
 			(effects
@@ -17868,8 +17886,8 @@
 				)
 			)
 		)
-		(fp_text user "TDO"
-			(at 5 2.71 90)
+		(fp_text user "RX"
+			(at 6 2.31 90)
 			(layer "F.SilkS")
 			(uuid "094c5a5a-18ce-4443-ba57-998d753d92ad")
 			(effects
@@ -17880,64 +17898,74 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -5 0)
+			(at -6 0)
 			(size 1.5 1.8)
 			(layers "F.Cu" "F.Mask")
-			(roundrect_rratio 0.12)
-			(net "1V8")
-			(pinfunction "1V8_1")
+			(roundrect_rratio 0.25)
+			(net "PWR_RSTN")
+			(pinfunction "RST_1")
 			(pintype "passive")
 			(uuid "261096e0-70fa-43a2-8182-f8877d882fc1")
 		)
 		(pad "2" smd roundrect
-			(at -3 0)
+			(at -4 0)
 			(size 1.5 1.8)
 			(layers "F.Cu" "F.Mask")
-			(roundrect_rratio 0.12)
-			(net "GND")
-			(pinfunction "G_2")
+			(roundrect_rratio 0.25)
+			(net "1V8")
+			(pinfunction "1V8_2")
 			(pintype "passive")
 			(uuid "064fb852-9aa6-4719-9b15-6f31bb532dd2")
 		)
 		(pad "3" smd roundrect
-			(at -1 0)
+			(at -2 0)
 			(size 1.5 1.8)
 			(layers "F.Cu" "F.Mask")
-			(roundrect_rratio 0.12)
-			(net "GPS_TX_TMS")
-			(pinfunction "TMS_3")
+			(roundrect_rratio 0.25)
+			(net "GND")
+			(pinfunction "G_3")
 			(pintype "passive")
 			(uuid "453ced96-5731-4510-9d77-e01b15056fbc")
 		)
 		(pad "4" smd roundrect
-			(at 1 0)
+			(at 0 0)
 			(size 1.5 1.8)
 			(layers "F.Cu" "F.Mask")
-			(roundrect_rratio 0.12)
-			(net "GPS_RX_TCK")
-			(pinfunction "TCK_4")
+			(roundrect_rratio 0.25)
+			(net "GPS_TX_TMS")
+			(pinfunction "TMS_4")
 			(pintype "passive")
 			(uuid "ce0f1156-2df3-4e3a-b8dd-3ce29e1b33e0")
 		)
 		(pad "5" smd roundrect
-			(at 3 0)
+			(at 2 0)
 			(size 1.5 1.8)
 			(layers "F.Cu" "F.Mask")
-			(roundrect_rratio 0.12)
-			(net "DBG_TX_TDI")
-			(pinfunction "TDI_5")
+			(roundrect_rratio 0.25)
+			(net "GPS_RX_TCK")
+			(pinfunction "TCK_5")
 			(pintype "passive")
 			(uuid "2a06ee21-87be-4ee7-bf81-3a3b8e459420")
 		)
 		(pad "6" smd roundrect
-			(at 5 0)
+			(at 4 0)
 			(size 1.5 1.8)
 			(layers "F.Cu" "F.Mask")
-			(roundrect_rratio 0.12)
-			(net "DBG_RX_TDO")
-			(pinfunction "TDO_6")
+			(roundrect_rratio 0.25)
+			(net "DBG_TX_TDI")
+			(pinfunction "TDI_6")
 			(pintype "passive")
 			(uuid "30b33f9b-6915-46b4-b764-8f3576c4e60d")
+		)
+		(pad "7" smd roundrect
+			(at 6 0)
+			(size 1.5 1.8)
+			(layers "F.Cu" "F.Mask")
+			(roundrect_rratio 0.25)
+			(net "DBG_RX_TDO")
+			(pinfunction "TDO_7")
+			(pintype "passive")
+			(uuid "4b312e0d-1b92-4c3b-8354-e8656cd77ba8")
 		)
 		(embedded_fonts no)
 	)
@@ -19044,6 +19072,7 @@
 		)
 	)
 	(footprint "odin:Pads_RX_1x04_P2.54mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "60ee9f7c-f575-4c86-acb9-d8ff2448c98e")
 		(at 87.25 120)
@@ -21769,7 +21798,7 @@
 				)
 			)
 		)
-		(property "Value" "100"
+		(property "Value" "1k"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(uuid "1aa4e3b3-f844-4baa-9f0a-15f34f7cd9f1")
@@ -21814,7 +21843,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25076"
+		(property "LCSC" "C11702"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21906,7 +21935,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(XT45-6)")
+			(net "Net-(XT45-RX)")
 			(pinfunction "2_2")
 			(pintype "passive")
 			(uuid "e715cd2e-6b62-4304-b28c-6086212399da")
@@ -23282,7 +23311,7 @@
 			(size 0.54 0.64)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "Net-(XT45-5)")
+			(net "Net-(XT45-TX)")
 			(pinfunction "2_2")
 			(pintype "passive")
 			(uuid "c11e509e-bc40-4dbc-a570-b6ea71bec834")
@@ -25141,6 +25170,7 @@
 		)
 	)
 	(footprint "odin:Mount_Grommet_D3.0_Pad4.2"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "81a3974a-be69-4f65-a2f0-e3dd2a67afda")
 		(at 87.25 112.75)
@@ -29739,115 +29769,6 @@
 	)
 	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "F.Cu")
-		(uuid "901339f2-e7f3-45df-8468-f4edb6946ebc")
-		(at 340.735 76.715)
-		(descr "SMD pad as test Point, diameter 1.0mm")
-		(tags "test point SMD pad")
-		(property "Reference" "XT15"
-			(at 0 -1.448 0)
-			(layer "F.SilkS")
-			(uuid "ac77418b-db3c-4266-8366-82589aca659e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "PWR_RSTN"
-			(at 0 1.55 0)
-			(layer "F.Fab")
-			(uuid "e2fd1f31-1f4e-4121-af1f-a070efba1c1c")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "6d11d06f-1e6d-4501-b6e9-6cbed62f7cae")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "40607e28-352d-4884-87d1-e09e9df3b030")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-			)
-		)
-		(path "/1a113906-d9e1-5953-a65a-ba812a96a150/82bce174-db1b-53a0-9cbf-a137afcac45c")
-		(sheetname "/SoC/")
-		(sheetfile "soc.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1")
-			)
-		)
-		(attr exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.7)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "2d556de0-660b-40f3-bdef-137cb04ef12d")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "34674429-2822-4f78-857c-cfb848192922")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.45 0)
-			(layer "F.Fab")
-			(uuid "60f8a49e-4fb5-4e8d-9494-3f4b7d923d44")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(net "/SoC/PWR_RSTN")
-			(pinfunction "1_1")
-			(pintype "passive")
-			(uuid "c85d5ad8-0f2e-415c-a02d-be7c166bf8b8")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
-		(layer "F.Cu")
 		(uuid "90f99952-9f4d-4015-be6d-620c82cae5b6")
 		(at 345.145 103.385)
 		(descr "SMD pad as test Point, diameter 1.0mm")
@@ -32280,6 +32201,7 @@
 		)
 	)
 	(footprint "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "9cac0d42-b7bd-4cc3-9004-8a533612a84e")
 		(at 95.4 88.5)
@@ -36937,6 +36859,7 @@
 		)
 	)
 	(footprint "odin:Mount_Grommet_D3.0_Pad4.2"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "b176d916-4d25-4f35-ad9f-f7cfbc66be05")
 		(at 112.75 112.75)
@@ -38237,6 +38160,7 @@
 		)
 	)
 	(footprint "odin:Pads_GPS_1x06_P2.00mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "b46aded7-68bc-4073-8db6-9b77a6134c11")
 		(at 82.6 111 90)
@@ -39779,6 +39703,7 @@
 		)
 	)
 	(footprint "odin:Pads_SPK_1x02_P2.00mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "ba286ac7-cf8f-42a6-9623-3c01d13d54ba")
 		(at 82.6 87.25 90)
@@ -43617,6 +43542,7 @@
 		)
 	)
 	(footprint "odin:Mount_Grommet_D3.0_Pad4.2"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "ca13c7dc-dc78-4292-b6e1-dd98887e63bf")
 		(at 87.25 87.25)
@@ -47567,6 +47493,7 @@
 		)
 	)
 	(footprint "odin:Mount_Grommet_D3.0_Pad4.2"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "e07dffe0-141d-4455-a750-774326245e11")
 		(at 112.75 87.25)
@@ -48150,7 +48077,7 @@
 			(size 0.56 0.62)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/SoC/PWR_RSTN")
+			(net "PWR_RSTN")
 			(pinfunction "2_2")
 			(pintype "passive")
 			(uuid "f9c168e5-ffb5-4b16-89a1-9dba2858c4ed")
@@ -48385,6 +48312,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "odin:Pads_I2C_1x04_P2.00mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "e5fc45b3-e9e2-42cc-9e52-73d181c9b0d5")
 		(at 112.75 120)
@@ -54350,7 +54278,7 @@
 			(size 0.18 0.72)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/SoC/PWR_RSTN")
+			(net "PWR_RSTN")
 			(pinfunction "PWR_RSTN_39")
 			(pintype "input")
 			(uuid "9aa9e8aa-e3f7-4094-a0c3-6375e745c0c5")
@@ -54480,7 +54408,7 @@
 			(size 0.72 0.18)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "M2")
+			(net "M5")
 			(pinfunction "SD1_D2_52")
 			(pintype "bidirectional")
 			(uuid "27ae4331-e6d2-415f-bcc5-36145e43d522")
@@ -54490,7 +54418,7 @@
 			(size 0.72 0.18)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "M3")
+			(net "M6")
 			(pinfunction "SD1_D1_53")
 			(pintype "bidirectional")
 			(uuid "ee902f13-1f69-4944-bdce-c1f195811c31")
@@ -54500,7 +54428,7 @@
 			(size 0.72 0.18)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "M4")
+			(net "M2")
 			(pinfunction "SD1_D0_54")
 			(pintype "bidirectional")
 			(uuid "579fcae1-89f8-4923-945a-8fcfcbca51d6")
@@ -54510,7 +54438,7 @@
 			(size 0.72 0.18)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "M5")
+			(net "M3")
 			(pinfunction "SD1_CMD_55")
 			(pintype "bidirectional")
 			(uuid "d864928e-8bd5-4fab-be3c-2fae2955c062")
@@ -54520,7 +54448,7 @@
 			(size 0.72 0.18)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "M6")
+			(net "M4")
 			(pinfunction "SD1_CLK_56")
 			(pintype "bidirectional")
 			(uuid "eeeac1f2-6210-4c78-99d5-c16283868584")
@@ -55149,6 +55077,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "TestPoint:TestPoint_Pad_1.5x1.5mm"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "0df369bd-f5dd-4d94-b491-c4176b483951")
 		(at 114.65 96.2)
@@ -55251,11 +55180,12 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "odin:Pads_OUT_1x03_P2.00mm"
+	(footprint "odin:Pads_UART_1x04_P2.00mm"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "1e881205-9c5f-4e16-95fc-3098a798c180")
-		(at 95.35 80.25 180)
-		(descr "Solder pads for wires: 5 6 G; 2 mm pitch, pads 1.5x2.2 mm. Traces may run through the pads")
+		(at 94 80.25 180)
+		(descr "Solder pads for wires: G 4V5 RX TX; 2 mm pitch, pads 1.5x1.8 mm. Traces may run through the pads")
 		(tags "solder pads")
 		(property "Reference" "XT45"
 			(at 0 -4.4 0)
@@ -55269,7 +55199,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "XT_OUT"
+		(property "Value" "XT_UART"
 			(at 0 -6.1 0)
 			(layer "B.Fab")
 			(uuid "3002efef-3975-4315-81f1-892b1204998b")
@@ -55311,24 +55241,14 @@
 		(units
 			(unit
 				(name "A")
-				(pins "1" "2" "3")
+				(pins "1" "2" "3" "4")
 			)
 		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 3 1.35)
-			(end 3 -1.35)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(layer "B.CrtYd")
-			(uuid "f719156d-65e0-4311-a1ff-8c9323eb3c50")
-		)
-		(fp_line
-			(start 3 -1.35)
-			(end -3 -1.35)
+			(start 4 1.35)
+			(end 4 -1.35)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -55337,8 +55257,8 @@
 			(uuid "bf1d5209-584a-484e-925d-c46e547b0f13")
 		)
 		(fp_line
-			(start -3 1.35)
-			(end 3 1.35)
+			(start 4 -1.35)
+			(end -4 -1.35)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -55347,8 +55267,18 @@
 			(uuid "7e6ae622-c12d-49f7-bcf1-b0174f266168")
 		)
 		(fp_line
-			(start -3 -1.35)
-			(end -3 1.35)
+			(start -4 1.35)
+			(end 4 1.35)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "f719156d-65e0-4311-a1ff-8c9323eb3c50")
+		)
+		(fp_line
+			(start -4 -1.35)
+			(end -4 1.35)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -55356,8 +55286,44 @@
 			(layer "B.CrtYd")
 			(uuid "b2a58efd-1ee5-43a5-b93a-38fb427946b9")
 		)
+		(fp_text user "TX"
+			(at 3 -1.95 0)
+			(layer "B.SilkS")
+			(uuid "0e7ed54e-edb6-4d81-952f-4d7ae7910f01")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(fp_text user "RX"
+			(at 1 -1.95 0)
+			(layer "B.SilkS")
+			(uuid "721d3561-ddf9-4dcf-bee9-939e802ff88d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(fp_text user "4V5"
+			(at -1 -2.71 90)
+			(layer "B.SilkS")
+			(uuid "a9517c2d-ff89-49a9-8dcc-21616cfbf525")
+			(effects
+				(font
+					(size 0.9 0.9)
+					(thickness 0.13)
+				)
+				(justify mirror)
+			)
+		)
 		(fp_text user "G"
-			(at 2 -1.95 0)
+			(at -3 -1.95 0)
 			(layer "B.SilkS")
 			(uuid "9b233bec-077b-413a-b77b-09d1112d8c85")
 			(effects
@@ -55368,63 +55334,50 @@
 				(justify mirror)
 			)
 		)
-		(fp_text user "6"
-			(at 0 -1.95 0)
-			(layer "B.SilkS")
-			(uuid "25642252-6f4a-43a3-a48b-f6519d8c6b0d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(fp_text user "5"
-			(at -2 -1.95 0)
-			(layer "B.SilkS")
-			(uuid "a9517c2d-ff89-49a9-8dcc-21616cfbf525")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
 		(pad "1" smd roundrect
-			(at -2 0 180)
-			(size 1.5 1.8)
-			(layers "B.Cu" "B.Mask")
-			(roundrect_rratio 0.12)
-			(net "Net-(XT45-5)")
-			(pinfunction "5_1")
-			(pintype "passive")
-			(uuid "50fda1d1-db91-4985-9ee4-f483b8993bdc")
-		)
-		(pad "2" smd roundrect
-			(at 0 0 180)
-			(size 1.5 1.8)
-			(layers "B.Cu" "B.Mask")
-			(roundrect_rratio 0.12)
-			(net "Net-(XT45-6)")
-			(pinfunction "6_2")
-			(pintype "passive")
-			(uuid "c911d008-1ec0-4f3b-819b-f7c0d82a83eb")
-		)
-		(pad "3" smd roundrect
-			(at 2 0 180)
+			(at -3 0 180)
 			(size 1.5 1.8)
 			(layers "B.Cu" "B.Mask")
 			(roundrect_rratio 0.12)
 			(net "GND")
-			(pinfunction "G_3")
+			(pinfunction "G_1")
+			(pintype "passive")
+			(uuid "50fda1d1-db91-4985-9ee4-f483b8993bdc")
+		)
+		(pad "2" smd roundrect
+			(at -1 0 180)
+			(size 1.5 1.8)
+			(layers "B.Cu" "B.Mask")
+			(roundrect_rratio 0.12)
+			(net "4V5")
+			(pinfunction "4V5_2")
+			(pintype "passive")
+			(uuid "c911d008-1ec0-4f3b-819b-f7c0d82a83eb")
+		)
+		(pad "3" smd roundrect
+			(at 1 0 180)
+			(size 1.5 1.8)
+			(layers "B.Cu" "B.Mask")
+			(roundrect_rratio 0.12)
+			(net "Net-(XT45-RX)")
+			(pinfunction "RX_3")
 			(pintype "passive")
 			(uuid "4f0220cf-7e57-41bc-b089-e1b04da3efe1")
+		)
+		(pad "4" smd roundrect
+			(at 3 0 180)
+			(size 1.5 1.8)
+			(layers "B.Cu" "B.Mask")
+			(roundrect_rratio 0.12)
+			(net "Net-(XT45-TX)")
+			(pinfunction "TX_4")
+			(pintype "passive")
+			(uuid "97e7bbb5-9c08-4f24-979c-af7c89ae1761")
 		)
 		(embedded_fonts no)
 	)
 	(footprint "TestPoint:TestPoint_Pad_2.5x2.5mm"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "33841e48-7854-4ccf-a080-b3ace2c0eb2a")
 		(at 92.55 114.06)
@@ -55528,6 +55481,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "TestPoint:TestPoint_Pad_1.5x1.5mm"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "387a84f1-535a-4246-abd2-4049fd962cbe")
 		(at 114.65 94.6)
@@ -55631,6 +55585,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "TestPoint:TestPoint_Pad_2.5x2.5mm"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "3cb9a84f-338f-4b5b-8646-e3299487cec5")
 		(at 92.55 105)
@@ -55734,9 +55689,10 @@
 		(embedded_fonts no)
 	)
 	(footprint "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "4eb5691f-42ff-4498-9815-095417ae264c")
-		(at 92.85 107.78)
+		(at 93 107.78)
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "XT26"
@@ -55828,8 +55784,8 @@
 			(uuid "6831919b-1b3b-42df-9863-705b7eff7644")
 		)
 		(fp_line
-			(start -1.65 1.0)
-			(end -1.65 -1.0)
+			(start -1.65 1)
+			(end -1.65 -1)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -55838,8 +55794,8 @@
 			(uuid "4b24915e-c8bf-4ab0-8bcb-c2aff8a81e64")
 		)
 		(fp_line
-			(start -1.65 1.0)
-			(end 1.65 1.0)
+			(start -1.65 1)
+			(end 1.65 1)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -55848,8 +55804,8 @@
 			(uuid "b1f7f738-add0-4d4c-801c-24c140af72f4")
 		)
 		(fp_line
-			(start 1.65 -1.0)
-			(end -1.65 -1.0)
+			(start 1.65 -1)
+			(end -1.65 -1)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -55858,8 +55814,8 @@
 			(uuid "f2f122b2-2f87-42cb-8e90-686913fe74da")
 		)
 		(fp_line
-			(start 1.65 -1.0)
-			(end 1.65 1.0)
+			(start 1.65 -1)
+			(end 1.65 1)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -55894,9 +55850,10 @@
 		(embedded_fonts no)
 	)
 	(footprint "Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "5008ea89-7e35-4493-81df-12c25a169bc5")
-		(at 92.85 111.28)
+		(at 93 111.28)
 		(descr "SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip")
 		(tags "net tie solder jumper bridged")
 		(property "Reference" "XT27"
@@ -55988,8 +55945,8 @@
 			(uuid "7cbcb48d-f50a-4109-92cc-e02842882fd6")
 		)
 		(fp_line
-			(start -1.65 1.0)
-			(end -1.65 -1.0)
+			(start -1.65 1)
+			(end -1.65 -1)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -55998,8 +55955,8 @@
 			(uuid "ac14f7cc-8be0-4ac5-8daf-e4cee8c40155")
 		)
 		(fp_line
-			(start -1.65 1.0)
-			(end 1.65 1.0)
+			(start -1.65 1)
+			(end 1.65 1)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -56008,8 +55965,8 @@
 			(uuid "3717f9b6-5210-41b9-b5b4-5c46aed61cb7")
 		)
 		(fp_line
-			(start 1.65 -1.0)
-			(end -1.65 -1.0)
+			(start 1.65 -1)
+			(end -1.65 -1)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -56018,8 +55975,8 @@
 			(uuid "454d77ba-67e8-4cba-8934-ca879a27ea48")
 		)
 		(fp_line
-			(start 1.65 -1.0)
-			(end 1.65 1.0)
+			(start 1.65 -1)
+			(end 1.65 1)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -56628,6 +56585,7 @@
 		)
 	)
 	(footprint "TestPoint:TestPoint_Pad_1.5x1.5mm"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "6eb4f68c-9c5e-43fc-8025-4d8e0810562f")
 		(at 114.65 99.4)
@@ -56731,6 +56689,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "odin:LB-LINK_BL-M8731BU3"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "718f4909-5f32-4dfb-a638-62384f66e13e")
 		(at 102 108.9 180)
@@ -57135,6 +57094,7 @@
 		)
 	)
 	(footprint "odin:Pads_ESC_1x08_P2.00mm"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "87429f8c-3b36-428f-8b15-af1ae8693634")
 		(at 106.5 80.25 180)
@@ -57418,6 +57378,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "TestPoint:TestPoint_Pad_1.5x1.5mm"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "8829f265-ff90-487a-bd18-d0e90785c331")
 		(at 114.65 97.8)
@@ -57521,9 +57482,10 @@
 		(embedded_fonts no)
 	)
 	(footprint "TestPoint:TestPoint_Pad_1.5x1.5mm"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "965d3c64-2a69-4f4a-bf3f-4461ee56ed53")
-		(at 89.95 110)
+		(at 90 110)
 		(descr "SMD rectangular pad as test Point, square 1.5mm side length")
 		(tags "test point SMD pad rectangle square")
 		(property "Reference" "XT29"
@@ -57624,9 +57586,10 @@
 		(embedded_fonts no)
 	)
 	(footprint "TestPoint:TestPoint_Pad_1.5x1.5mm"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "e0d28b39-480a-4ed6-b1e7-db2b484efd1b")
-		(at 89.95 108)
+		(at 90 108)
 		(descr "SMD rectangular pad as test Point, square 1.5mm side length")
 		(tags "test point SMD pad rectangle square")
 		(property "Reference" "XT28"
@@ -57733,6 +57696,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "fccbdfc0-a3f5-433f-9afe-f331e2b1bd05")
 	)
@@ -57744,6 +57708,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "04ae1ef2-31d7-4cce-9d87-820616e0f2dd")
 	)
@@ -57754,6 +57719,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "39a60b67-37ac-4385-b6e5-17a5355a515d")
 	)
@@ -57765,6 +57731,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "bf80a00d-f3d4-43cc-9082-4666843fe772")
 	)
@@ -57775,6 +57742,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "fe191bff-fec6-4857-9140-0e5d9bd31574")
 	)
@@ -57786,6 +57754,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "002dae3f-7127-4cb5-9c64-fe3c264e575b")
 	)
@@ -57796,6 +57765,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "cc51bda6-6c67-4e71-8d32-c1ef2e10f6f5")
 	)
@@ -57807,6 +57777,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "dcac99b6-e33c-4a41-917e-bb9ca47f44ff")
 	)
