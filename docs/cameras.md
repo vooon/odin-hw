@@ -68,9 +68,12 @@ right way by itself and the two are hard to mix up. Consequences:
   - DOWN, OV9281: **contacts towards the board**, contact n meets pin n.
   - FPV, SC2336: **contacts away from the board**, contact n meets pin n. With the contacts towards the board the order is
     reversed: 2.8 V would meet the unused contact 1, and 1.8 V `MDN0`.
-  - Footprint and nets of `XS4` are for contacts away from the board (Proposed): the flex leaves the head downwards and bends
-    back over the board. If it is to leave upwards, `XS4` needs a footprint numbered from the other end. The picture can be
-    turned by the sensor, so either is possible. To decide before the layout; then on the silkscreen.
+  - **Rule for `XS4` (owner, 2026-12-28): the contacts face up, away from the board, whichever way the flex runs,** and are counted
+    as seen from above: cable coming from above, 1 on the left. The route is chosen after the first placement, and the connector
+    is turned to suit: flex leaving the head at the top, over and down: opening to the rear; leaving at the bottom, in a C from
+    the canopy: opening to the front. Silkscreen: "contacts up".
+  - A picture that is upside down is flipped in software (owner): the SC2336 has mirror and flip, register 0x3221, and
+    Sophgo's one-lane driver sets it (Read, not tried).
 - **Order on the board, OV9281 (owner, 2026-12-26): 1 to 24 from left to right, contacts down to the
   board.** The drawings show 24 to 1 only because they look at the contacts. This is seen facing the
   side of the board that carries the connector, with the end of the flex pointing down, so the cable comes
