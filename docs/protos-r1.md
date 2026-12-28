@@ -19,7 +19,7 @@ be a few cm bigger. `protos-r1` uses an external ESC, so it has no power stage.
   Grommet, measured by the owner: outer diameter 4.0 to 4.2 mm, height 6.0 mm, neck 3.0 mm in diameter and 1.0 to 1.2 mm wide, 3 mm from one
   end and 2 mm from the other. **So the board is 1.0 mm thick; 1.2 mm is fine too.**
 - Edges (owner, 2026-12-28), seen from the top: up is the front, the direction of flight, and the silkscreen must
-  have an arrow for it. ESC connector up, as on the ESC; USB right; SD card left. Side and place of the
+  have an arrow for it. ESC connector up, as on the ESC; USB left; SD card right. DD1 and DD4 rotated 180° to bring the MIPI pins towards the rear cameras while keeping SPI short. Account for DD4 orientation in firmware. Side and place of the
   camera connectors: to be decided on the 3D model.
 - Battery 2S to 6S ("perhaps yes"). 1S would need a buck-boost converter and is an unlikely pair for an
   external ESC; it is a separate question for the AIO.
