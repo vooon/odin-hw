@@ -543,7 +543,7 @@
 	(footprint "Inductor_SMD:L_Changjiang_FXL0630"
 		(layer "F.Cu")
 		(uuid "0487db3d-2682-44a8-a301-fc5eda439b24")
-		(at 104.5 88.3)
+		(at 104.6 88.5)
 		(descr "Inductor, Changjiang, FXL0630, 6.45x6.6x2.8mm, (https://www.lcsc.com/datasheet/lcsc_datasheet_2404260921_cjiang--Changjiang-Microelectronics-Tech-FXL0420-2R2-M_C167206.pdf)")
 		(tags "power shielded cjiang fxl")
 		(property "Reference" "L5"
@@ -2119,9 +2119,10 @@
 		)
 	)
 	(footprint "odin:Hirose_FH34SRJ-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "0d97fe32-2ef4-441b-bfa0-8f7b3a863ecb")
-		(at 100 118.8 180)
+		(at 100 119.8 180)
 		(descr "Hirose FH34SRJ-24S-0.5SH(50), 24 contacts, 0.5 mm, contacts on both sides, 1 mm high. Component side view, flex enters from the top of this drawing. Pin n meets flex contact n when contact 1 of the flex is on the left. Catalogue Nov. 2018 p. 3-4")
 		(tags "FFC FPC Hirose")
 		(property "Reference" "XS4"
@@ -4043,7 +4044,7 @@
 	(footprint "Package_LGA:Bosch_LGA-8_2x2.5mm_P0.65mm_ClockwisePinNumbering"
 		(layer "F.Cu")
 		(uuid "176a9d74-d414-4de6-97a1-ff5e08e6d74e")
-		(at 112.8 107.025 -90)
+		(at 112.75 107 -90)
 		(descr "LGA-8, https://ae-bst.resource.bosch.com/media/_tech/media/datasheets/BST-BMP280-DS001-18.pdf")
 		(tags "lga land grid array")
 		(property "Reference" "DD5"
@@ -5249,7 +5250,7 @@
 	(footprint "Sensor_Motion:InvenSense_QFN-24_3x3mm_P0.4mm"
 		(layer "F.Cu")
 		(uuid "198532f0-4849-4c00-859d-bfc17345b6c1")
-		(at 107.5 100.5)
+		(at 107.5 100)
 		(descr "24-Lead Plastic QFN (3mm x 3mm); Pitch 0.4mm; EP 1.7x1.54mm; for InvenSense motion sensors; keepout area marked (Package see: https://store.invensense.com/datasheets/invensense/MPU9250REV1.0.pdf; See also https://www.invensense.com/wp-content/uploads/2015/02/InvenSense-MEMS-Handling.pdf)")
 		(tags "QFN 0.4")
 		(property "Reference" "DD4"
@@ -5809,7 +5810,7 @@
 			)
 			(polygon
 				(pts
-					(xy 106.625 99.705) (xy 108.375 99.705) (xy 108.375 101.295) (xy 106.625 101.295)
+					(xy 106.625 99.205) (xy 108.375 99.205) (xy 108.375 100.795) (xy 106.625 100.795)
 				)
 			)
 		)
@@ -13373,7 +13374,7 @@
 	(footprint "Button_Switch_SMD:SW_SPST_TS-1088-xR020"
 		(layer "F.Cu")
 		(uuid "44a7a1bf-bcfe-4705-bb7b-2662b450fa87")
-		(at 114.6 81)
+		(at 114.6 81.5)
 		(descr "SMD Tactile Switch, 3.9x3x2 mm, https://lcsc.com/datasheet/lcsc_datasheet_2504101957_XUNPU-TS-1088-AR02016_C720477.pdf")
 		(tags "Tactile Switch")
 		(property "Reference" "SB1"
@@ -17714,7 +17715,7 @@
 	(footprint "odin:Pads_DBG_1x06_P2.00mm"
 		(layer "F.Cu")
 		(uuid "5847e10d-c275-4788-a35c-4d642aa13439")
-		(at 89 79.5)
+		(at 89 80.25)
 		(descr "Solder pads for wires: 1V8 G TMS TCK TDI TDO; 2 mm pitch, pads 1.5x2.2 mm. Traces may run through the pads")
 		(tags "solder pads")
 		(property "Reference" "XT46"
@@ -19045,7 +19046,7 @@
 	(footprint "odin:Pads_RX_1x04_P2.54mm"
 		(layer "F.Cu")
 		(uuid "60ee9f7c-f575-4c86-acb9-d8ff2448c98e")
-		(at 87 119)
+		(at 87.25 120)
 		(descr "Solder pads for wires: G 4V5 RX TX; 2.54 mm pitch, pads 1.7x2.2 mm. Traces may run through the pads")
 		(tags "solder pads")
 		(property "Reference" "XT42"
@@ -26204,6 +26205,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "85bc5e9b-393c-462f-a084-b22aa1e5e6c6")
 		(at 115.45 97 90)
@@ -32280,7 +32282,7 @@
 	(footprint "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias"
 		(layer "F.Cu")
 		(uuid "9cac0d42-b7bd-4cc3-9004-8a533612a84e")
-		(at 95.3 88.3)
+		(at 95.4 88.5)
 		(descr "Texas Instruments HSOP 9, 1.27mm pitch, 3.9x4.9mm body, exposed pad, thermal vias, DDA0008J (http://www.ti.com/lit/ds/symlink/tps5430.pdf)")
 		(tags "HSOP 1.27")
 		(property "Reference" "DA5"
@@ -38237,7 +38239,7 @@
 	(footprint "odin:Pads_GPS_1x06_P2.00mm"
 		(layer "F.Cu")
 		(uuid "b46aded7-68bc-4073-8db6-9b77a6134c11")
-		(at 82.5 111 90)
+		(at 82.6 111 90)
 		(descr "Solder pads for wires: G 4V5 RX TX SDA SCL; 2 mm pitch, pads 1.5x2.2 mm. Traces may run through the pads")
 		(tags "solder pads")
 		(property "Reference" "XT43"
@@ -39779,7 +39781,7 @@
 	(footprint "odin:Pads_SPK_1x02_P2.00mm"
 		(layer "F.Cu")
 		(uuid "ba286ac7-cf8f-42a6-9623-3c01d13d54ba")
-		(at 82.7 87.5 90)
+		(at 82.6 87.25 90)
 		(descr "Solder pads for wires: + -; 2 mm pitch, pads 1.5x2.2 mm. Traces may run through the pads")
 		(tags "solder pads")
 		(property "Reference" "XT49"
@@ -48385,7 +48387,7 @@
 	(footprint "odin:Pads_I2C_1x04_P2.00mm"
 		(layer "F.Cu")
 		(uuid "e5fc45b3-e9e2-42cc-9e52-73d181c9b0d5")
-		(at 113 119)
+		(at 112.75 120)
 		(descr "Solder pads for wires: G 3V3 SDA SCL; 2 mm pitch, pads 1.5x2.2 mm. Traces may run through the pads")
 		(tags "solder pads")
 		(property "Reference" "XT44"
@@ -50851,9 +50853,10 @@
 		)
 	)
 	(footprint "Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "ef60b65e-c91f-4f01-a1b5-1d3569745401")
-		(at 104.5 80.8 180)
+		(at 104.5 81.5 180)
 		(descr "JST SH series connector, SM08B-SRSS-TB (http://www.jst-mfg.com/product/pdf/eng/eSH.pdf)")
 		(tags "connector JST SH horizontal")
 		(property "Reference" "XP1"
@@ -53513,9 +53516,10 @@
 		)
 	)
 	(footprint "odin:Sophgo_QFN-88-1EP_9x9mm_P0.35mm_EP6x6mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "fe0aad19-4dae-4964-a843-545e8ea22a20")
-		(at 100 99)
+		(at 100 100)
 		(descr "Sophgo SG2002, QFN-88, 9x9 mm, 0.35 mm pitch, SG2002 Preliminary Datasheet V1.0-alpha p. 20-21; package pad 7.7 mm, soldered area 6 mm as on Sophgo's board WDMB-0006A; land pattern our own")
 		(tags "QFN 0.35 SG2002")
 		(property "Reference" "DD1"
@@ -55250,7 +55254,7 @@
 	(footprint "odin:Pads_OUT_1x03_P2.00mm"
 		(layer "B.Cu")
 		(uuid "1e881205-9c5f-4e16-95fc-3098a798c180")
-		(at 95.35 79.6 180)
+		(at 95.35 80.25 180)
 		(descr "Solder pads for wires: 5 6 G; 2 mm pitch, pads 1.5x2.2 mm. Traces may run through the pads")
 		(tags "solder pads")
 		(property "Reference" "XT45"
@@ -56314,9 +56318,10 @@
 		(embedded_fonts no)
 	)
 	(footprint "odin:Hirose_FH34SRJ-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "6dddd9bc-26bb-40af-84f0-d2075b6cdb74")
-		(at 100 118.8)
+		(at 100 119.8)
 		(descr "Hirose FH34SRJ-24S-0.5SH(50), 24 contacts, 0.5 mm, contacts on both sides, 1 mm high. Component side view, flex enters from the top of this drawing. Pin n meets flex contact n when contact 1 of the flex is on the left. Catalogue Nov. 2018 p. 3-4")
 		(tags "FFC FPC Hirose")
 		(property "Reference" "XS3"
@@ -57396,7 +57401,7 @@
 	(footprint "odin:Pads_ESC_1x08_P2.00mm"
 		(layer "B.Cu")
 		(uuid "87429f8c-3b36-428f-8b15-af1ae8693634")
-		(at 106.5 79.6 180)
+		(at 106.5 80.25 180)
 		(descr "Solder pads for wires: G V 1 2 3 4 C T; 2 mm pitch, pads 1.5x2.2 mm. Traces may run through the pads")
 		(tags "solder pads")
 		(property "Reference" "XT41"
@@ -57986,8 +57991,8 @@
 		(embedded_fonts no)
 	)
 	(gr_line
-		(start 81 80.3)
-		(end 81 118)
+		(start 81 81)
+		(end 81 119)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -57996,9 +58001,9 @@
 		(uuid "fccbdfc0-a3f5-433f-9afe-f331e2b1bd05")
 	)
 	(gr_arc
-		(start 81 80.3)
-		(mid 81.87868 78.17868)
-		(end 84 77.3)
+		(start 81 81)
+		(mid 81.87868 78.87868)
+		(end 84 78)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -58007,8 +58012,8 @@
 		(uuid "04ae1ef2-31d7-4cce-9d87-820616e0f2dd")
 	)
 	(gr_line
-		(start 84 77.3)
-		(end 116 77.3)
+		(start 84 78)
+		(end 116 78)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -58017,9 +58022,9 @@
 		(uuid "39a60b67-37ac-4385-b6e5-17a5355a515d")
 	)
 	(gr_arc
-		(start 84 121)
-		(mid 81.87868 120.12132)
-		(end 81 118)
+		(start 84 122)
+		(mid 81.87868 121.12132)
+		(end 81 119)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -58028,8 +58033,8 @@
 		(uuid "bf80a00d-f3d4-43cc-9082-4666843fe772")
 	)
 	(gr_line
-		(start 84 121)
-		(end 116 121)
+		(start 84 122)
+		(end 116 122)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -58038,9 +58043,9 @@
 		(uuid "fe191bff-fec6-4857-9140-0e5d9bd31574")
 	)
 	(gr_arc
-		(start 116 77.3)
-		(mid 118.12132 78.17868)
-		(end 119 80.3)
+		(start 116 78)
+		(mid 118.12132 78.87868)
+		(end 119 81)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -58049,8 +58054,8 @@
 		(uuid "002dae3f-7127-4cb5-9c64-fe3c264e575b")
 	)
 	(gr_line
-		(start 119 80.3)
-		(end 119 118)
+		(start 119 81)
+		(end 119 119)
 		(stroke
 			(width 0.05)
 			(type default)
@@ -58059,9 +58064,9 @@
 		(uuid "cc51bda6-6c67-4e71-8d32-c1ef2e10f6f5")
 	)
 	(gr_arc
-		(start 119 118)
-		(mid 118.12132 120.12132)
-		(end 116 121)
+		(start 119 119)
+		(mid 118.12132 121.12132)
+		(end 116 122)
 		(stroke
 			(width 0.05)
 			(type default)
