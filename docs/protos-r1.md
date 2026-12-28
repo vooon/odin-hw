@@ -295,7 +295,8 @@ JTAG is attachable.
 
 | Function | Pins | Pad function | Level |
 | --- | --- | --- | --- |
-| Motors 1-4; outputs 5-6 (motor or servo) | 51-56 | `PWR_GPIO_18..23`; servo: `PWM_8`, `PWM_9` | 3.3 V (`VDDIO_SD1`) |
+| Motors 1-4 | 51, 54, 55, 56 | `PWR_GPIO_18`, `_21`, `_22`, `_23` | 3.3 V (`VDDIO_SD1`) |
+| UART3 for a sensor board, or outputs 5-6 (motor or servo) | 52, 53 | `UART3_TX`, `UART3_RX`; `PWR_GPIO_19`, `_20`; servo: `PWM_5`, `PWM_6` | 3.3 V (`VDDIO_SD1`) |
 | CRSF | 18, 19 | `UART0_TX`, `UART0_RX` | 1.8 V |
 | GPS (proposed); debug connector: TMS, TCK | 26, 27 | `UART1_TX`, `UART1_RX`; JTAG | 1.8 V |
 | Debug connector: TDI / console TX, TDO / console RX | 28, 29 | JTAG or `UART2_TX`, `UART2_RX` | 1.8 V |
@@ -323,11 +324,13 @@ JTAG is attachable.
   the throttle values and reads the replies. At every frame the 8051 writes whole 32-bit words
   to the port's data and direction registers, so it must be the only one with outputs on
   `PWR_GPIO`. Inputs and pins switched to another function are not affected.
-- **Outputs 5 and 6 (decided, owner, 2026-12-26):** DShot or servo PWM, on solder pads; not to be
-  used for anything else. Pins 55 and 56 also have hardware PWM (`PWM_8`, `PWM_9`; read, not
-  tested): a pin used for a servo is switched to that function and taken out of the 8051's
-  set of lines, which is chosen at run time. Proposed: a ground pad
-  beside them; servos get their power from outside, not from 4V5.
+- **UART3 or outputs 5 and 6 (decided, owner, 2026-12-28; replaces the decision of 2026-12-26 to use them for motors or servos only):**
+  a fourth UART for a sensor board is worth more. UART3 is only on pins 52 and 53 here, the other pins that carry it are taken, so motors 2 to 4
+  moved to 54 to 56. Net names stay `M5` (52, TX) and `M6` (53, RX). Software picks the use; for DShot or a servo (`PWM_5`, `PWM_6`; read, not tested)
+  the pads work as before. A pin switched to another function is out of the 8051's set of lines, whose pin map has to follow this change.
+  - UART3 has no interrupt on the small core (Read): poll it there, or read it from Linux. Not tested.
+  - Read, pin list: both pins are driven high at reset, against the TX of a sensor on pin 53. 100 ohm in series; proposed: 1 k at `R63`.
+  - A ground pad beside them; power for a servo or sensor from outside, 3.3 V is on the external I2C pads.
 - **Differs from the Duo's camera wiring in one signal:** the reset leaves pin
   84 for a GPIO, because 84 is needed for the sensor I2C. Data, clock pair, I2C
   and `CAM_MCLK0` are the same. Resets are 1.8 V, as the
@@ -380,8 +383,8 @@ JTAG is attachable.
 - **Two plain status LEDs, both kept (owner, 2026-12-26);** no addressable RGB LED: no pin left for it.
 - LEDs from 3.3 V through PDTC143ZT (C426852), transistors with built-in resistors. Those resistors
   also hold the core-select strap (67) low. LED types not chosen; forward voltage 2.2 V or less.
-- M1 to M4 on pins 51 to 54 in that order; may be reordered for the layout, the order
-  is set in software.
+- M1 to M4 on pins 51, 54, 55, 56 in that order; may be reordered among these for the layout, the order
+  is set in software. Pins 52 and 53 are UART3.
 
 ### Test points
 
@@ -462,7 +465,7 @@ JTAG is attachable.
 
 - ESC: JST SH 1.0 mm, SM08B-SRSS-TB (C160407), and a row of eight pads.
 - **Motor lines (owner, 2026-12-26): 100 ohm in series, no ESD protection,** as on common flight controllers.
-- Outputs 5 and 6: pads `5`, `6`, `G`, no connector (owner), 100 ohm in series.
+- UART3, or outputs 5 and 6: pads `TX`, `RX`, `G`, no connector (owner), 100 ohm in series.
 - **No ESD protection on this page (owner, 2026-12-26):** only USB has it.
 - 100 k to 3.3 V on the receiver and GPS inputs of the buffer: they must not float when nothing is connected
   (Read, TI).
@@ -474,7 +477,7 @@ JTAG is attachable.
   The Schmitt buffer used for the inputs does not fit here: at 3 V supply it needs up to 1.87 V (Read).
 - External I2C: four pads, no connector (owner, 2026-12-26), in the Qwiic order `G 3V3 SDA SCL`, for a distance
   sensor on a breakout. The same bus as on the GPS pads, which have no 3.3 V.
-- Debug: six pads `1V8 G TMS TCK TDI TDO`, no connector (Proposed).
+- Debug: six pads `1V8 G TMS TCK TX RX`, no connector (Proposed). `TX` and `RX` are the console (UART2) and also TDI and TDO; 1.8 V, straight from the SoC.
 
 ### Cameras page
 
@@ -950,7 +953,7 @@ Proposed:
 - Neither speaker wire is ground: mark the pads `SPK+` and `SPK-`.
 - For finding a lost drone: the ESC runs AM32, which can beep with the motors, but not as loudly
   as a dedicated beeper (owner).
-- No beeper output: every pin is used, and motor outputs 5 and 6 keep their function (owner). A
+- No beeper output: every pin is used, and pads 5 and 6 are for UART3 or outputs (owner). A
   beeper with its own battery, sounding when the pack is lost, needs only 5 V and ground.
 
 ## Review of the whole schematic
@@ -958,7 +961,7 @@ Proposed:
 **2026-12-26, all pages, from the exported netlist (assistant).** ERC: no violations. All 89 SoC pins agree with the pin plan.
 No wiring error found. The layout and the footprints are not covered.
 
-- **Motor lines at reset (Read, pin list):** pins 51 to 53 (motors 1 to 3) are driven high. Read, AM32's bootloader: an ESC
+- **Motor lines at reset (Read, pin list):** pins 51 to 53 (motor 1, `M5`, `M6`) are driven high. Read, AM32's bootloader: an ESC
   that starts with its line high stays in the bootloader, until the line is low for 20 ms. So our firmware holds all
   motor lines low for at least 50 ms before the first frame (Proposed). No part needed.
 - **Power-off when the battery is pulled:** the data sheet wants 3.3 V below 2 V before 1.8 V has dropped by 10 %. Estimated:

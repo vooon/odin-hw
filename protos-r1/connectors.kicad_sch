@@ -1344,7 +1344,7 @@
 						)
 					)
 				)
-				(text "TDI"
+				(text "TX/TDI"
 					(at 0 -18.22 0)
 					(effects
 						(font
@@ -1352,7 +1352,7 @@
 						)
 					)
 				)
-				(text "TDO"
+				(text "RX/TDO"
 					(at 0 -23.3 0)
 					(effects
 						(font
@@ -2447,7 +2447,7 @@
 						(type none)
 					)
 				)
-				(text "5"
+				(text "TX/5"
 					(at 0 2.1 0)
 					(effects
 						(font
@@ -2455,7 +2455,7 @@
 						)
 					)
 				)
-				(text "6"
+				(text "RX/6"
 					(at 0 -5.52 0)
 					(effects
 						(font
@@ -2771,7 +2771,7 @@
 		)
 		(uuid "2496b379-8445-5b84-b7ed-0c9f252ae1bf")
 	)
-	(text "1. ESC order G V 1 2 3 4 C T as on the Flywoo G45M; other makers differ. Traces run through the pads to the connector.\n   Before the first use compare the cable with the ESC: V is battery voltage.\n2. 100 k: the inputs must not float when nothing is connected. 10 k on ESC_T: four ESCs share the wire, some only pull it low.\n3. RX and TX of the pads are named from this board. Receiver: BOOT pad reachable, no copper under the module.\n4. Outputs 5, 6: DShot or servo signal. Servo power from outside.\n5. External I2C, for a distance sensor: Qwiic order, 3.3 V. The same bus as on the GPS pads.\n6. Debug: probe and adapter for 1.8 V only. The GPS does not work during a JTAG session."
+	(text "1. ESC order G V 1 2 3 4 C T as on the Flywoo G45M; other makers differ. Traces run through the pads to the connector.\n   Before the first use compare the cable with the ESC: V is battery voltage.\n2. 100 k: the inputs must not float when nothing is connected. 10 k on ESC_T: four ESCs share the wire, some only pull it low.\n3. RX and TX of the pads are named from this board. Receiver: BOOT pad reachable, no copper under the module.\n4. UART3, 3.3 V, for a sensor board; or outputs 5, 6 for DShot or servos. Power from outside.\n5. External I2C, for a distance sensor: Qwiic order, 3.3 V. The same bus as on the GPS pads.\n6. Debug: probe and serial adapter for 1.8 V only. TX, RX: the console, UART2; also TDI, TDO of a 4-wire probe. The GPS does not work during a JTAG session."
 		(exclude_from_sim no)
 		(at 53.34 248.92 0)
 		(effects
@@ -2782,7 +2782,7 @@
 		)
 		(uuid "4dd4d034-7524-55d0-83cb-290e753470d7")
 	)
-	(text "Outputs 5, 6"
+	(text "UART3, or outputs 5, 6"
 		(exclude_from_sim no)
 		(at 279.4 193.04 0)
 		(effects
