@@ -10480,7 +10480,7 @@
 				)
 			)
 		)
-		(property "Footprint" "odin:Sophgo_QFN-88-1EP_9x9mm_P0.35mm_EP7.7x7.7mm"
+		(property "Footprint" "odin:Sophgo_QFN-88-1EP_9x9mm_P0.35mm_EP6x6mm"
 			(at 213.36 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -11166,7 +11166,7 @@
 				)
 			)
 		)
-		(property "Footprint" "odin:Sophgo_QFN-88-1EP_9x9mm_P0.35mm_EP7.7x7.7mm"
+		(property "Footprint" "odin:Sophgo_QFN-88-1EP_9x9mm_P0.35mm_EP6x6mm"
 			(at 96.52 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -12614,7 +12614,7 @@
 				)
 			)
 		)
-		(property "Footprint" "odin:Sophgo_QFN-88-1EP_9x9mm_P0.35mm_EP7.7x7.7mm"
+		(property "Footprint" "odin:Sophgo_QFN-88-1EP_9x9mm_P0.35mm_EP6x6mm"
 			(at 335.28 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -13539,7 +13539,7 @@
 				)
 			)
 		)
-		(property "Footprint" "odin:Sophgo_QFN-88-1EP_9x9mm_P0.35mm_EP7.7x7.7mm"
+		(property "Footprint" "odin:Sophgo_QFN-88-1EP_9x9mm_P0.35mm_EP6x6mm"
 			(at 335.28 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -14601,7 +14601,7 @@
 				)
 			)
 		)
-		(property "Footprint" "odin:Sophgo_QFN-88-1EP_9x9mm_P0.35mm_EP7.7x7.7mm"
+		(property "Footprint" "odin:Sophgo_QFN-88-1EP_9x9mm_P0.35mm_EP6x6mm"
 			(at 213.36 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -14941,7 +14941,7 @@
 				)
 			)
 		)
-		(property "Footprint" "odin:Sophgo_QFN-88-1EP_9x9mm_P0.35mm_EP7.7x7.7mm"
+		(property "Footprint" "odin:Sophgo_QFN-88-1EP_9x9mm_P0.35mm_EP6x6mm"
 			(at 96.52 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -15612,7 +15612,7 @@
 				)
 			)
 		)
-		(property "Footprint" "odin:Sophgo_QFN-88-1EP_9x9mm_P0.35mm_EP7.7x7.7mm"
+		(property "Footprint" "odin:Sophgo_QFN-88-1EP_9x9mm_P0.35mm_EP6x6mm"
 			(at 335.28 102.87 0)
 			(hide yes)
 			(show_name no)

@@ -141,6 +141,9 @@ signalling. External connectors go through small buffers.
     opens for a moment from vibration would otherwise tell Linux that the card with its root file system is gone.
   - The "Card Detection" field at LCSC is not reliable: it says "No" for Hanbo TF-027-H300 (C5310495), whose
     drawing has the switch.
+- **No soldered SD NAND (owner, 2026-12-28):** small and expensive (512 MB about 13 USD, 4 GB about 46 USD, stock index). Users can buy
+  128 to 256 GB cards cheaply and record video on board; the card can also be taken out for recovery. UHS-II cards run at UHS-I speed at most:
+  the socket has one row of contacts.
 - **No card detect (owner, 2026-12-26):** the board cannot run without its card. Pin 14 must read
   low, which means "card present" (Read: vendor device tree, active low; the Duo pulls it low
   through a transistor when a card is in; the pin has a pull-up inside). Whether the boot ROM
@@ -1010,7 +1013,8 @@ stock, about 18.6 USD of parts per board without the SoC and the Wi-Fi module (j
 
 Own footprints, in `lib/odin.pretty`:
 
-- **SG2002: 9 x 9 mm, 0.35 mm pitch, thermal pad 7.7 mm** (Read, data sheet p. 20 and 21). KiCad's only QFN-88 is 10 x 10 mm
+- **SG2002: 9 x 9 mm, 0.35 mm pitch, thermal pad 7.7 mm** (Read, data sheet p. 20 and 21). **Our soldered pad is 6 x 6 mm (2026-12-28), as on Sophgo's
+  reference board:** the ring around it takes the supply vias; they lie under the chip's grounded metal and must be covered or plugged. KiCad's only QFN-88 is 10 x 10 mm
   with 0.4 mm and does not fit. The data sheet gives no land pattern: pad length and paste are ours. Pads 0.18 mm wide,
   0.17 mm apart: ask the board maker for the solder mask between them (JLCPCB: 0.10 mm for green, 0.13 mm for black; ours leaves 0.11).
   No thermal vias and no bottom copper in the footprint: they are placed in the layout (owner, 2026-12-28).
