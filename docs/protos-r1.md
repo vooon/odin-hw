@@ -29,6 +29,8 @@ be a few cm bigger. `protos-r1` uses an external ESC, so it has no power stage.
 **Decided (owner, 2026-12-26), for all our boards:** test points must be comfortable to probe
 by hand: at least 1.27 mm apart, with readable silkscreen.
 
+**Exception for protos-r1 (owner, 2026-12-28):** Only where space runs out, rarely checked points may use Ø0.6 mm pads with at least 0.3 mm between pad edges (0.9 mm pitch for two such pads). Retain normal spacing for repeated checks, sustained scope probing and simultaneous probing of neighbouring points.
+
 Proposed values, for the layout stage:
 
 - 1.27 mm between centres is the minimum, with 0.8 mm pads; 2.54 mm with 1.5 mm pads or
