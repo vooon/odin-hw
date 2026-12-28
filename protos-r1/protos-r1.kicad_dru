@@ -4,6 +4,9 @@
  (constraint via_diameter (min 0.5mm))
  (constraint hole_size (min 0.3mm))
  (condition "A.Type == 'Via' || A.Type == 'Track' || A.Type == 'Arc'"))
+(rule "MIPI controlled impedance"
+ (condition "A.hasNetclass('MIPI')")
+ (constraint track_width (min 0.1mm) (opt 0.1mm)))
 (rule "DD1 escape"
  (condition "A.intersectsCourtyard('DD1')")
  (constraint track_width (min 0.1mm))

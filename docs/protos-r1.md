@@ -98,6 +98,10 @@ The owner named both limits on 2026-12-25. Each is a circuit the Duo omits.
   the core gets 0.97 V, too little for the overdrive profile. The table above is for 40.2 k.
 - Proposed: fit it, and size the core buck above the 1.2 A budget, which is
   not stated for overdrive.
+- **Current at 1 GHz (estimated, 2026-12-29):** about 1.6 A, from the 1.2 A budget scaled by clock and voltage. The TLV62569P is rated 2 A with a 3 A
+  switch limit (Read, TI); about 1.75 A peak with ripple, about 30 K rise (Calculated). The Duo S plans a 2 A buck for the same
+  1.22 A budget (Read, its power tree). The data sheet recommends at most 0.99 V for `VDDC`; the loader's 1.00 V is just above that.
+  Hence: wide copper for `VDDC`, and the feedback taken at the SoC.
 - Caution: the datasheet's maximum for `VDDC` is 0.99 V. Overdrive at 1.00 V
   is Sophgo's own setting, but outside that table.
 
