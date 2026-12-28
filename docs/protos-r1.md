@@ -16,7 +16,10 @@ be a few cm bigger. `protos-r1` uses an external ESC, so it has no power stage.
 - `protos-r1`: 25.5 x 25.5 mm holes for M2. Outline: **first try about 35 x 35 mm (owner, 2026-12-28)**, changing parts for a better fit where
   needed; at most about 40 x 50 mm.
 - Soft-mount grommets (owner, 2026-12-28), ideally in cut-outs open to the edge, as on tiny whoop controllers.
-- Edges (owner, 2026-12-28), seen from the top: ESC connector up (front), as on the ESC; USB right; SD card left. Side and place of the
+  Grommet, measured by the owner: outer diameter 4.0 to 4.2 mm, height 6.0 mm, neck 3.0 mm in diameter and 1.0 to 1.2 mm wide, 3 mm from one
+  end and 2 mm from the other. **So the board is 1.0 mm thick; 1.2 mm is fine too.**
+- Edges (owner, 2026-12-28), seen from the top: up is the front, the direction of flight, and the silkscreen must
+  have an arrow for it. ESC connector up, as on the ESC; USB right; SD card left. Side and place of the
   camera connectors: to be decided on the 3D model.
 - Battery 2S to 6S ("perhaps yes"). 1S would need a buck-boost converter and is an unlikely pair for an
   external ESC; it is a separate question for the AIO.
