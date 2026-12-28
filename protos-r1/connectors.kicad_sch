@@ -2347,184 +2347,28 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "odin:XT_OUT"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "XT"
-				(at 0 6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "XT_OUT"
-				(at 0 4.445 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Solder pads of outputs 5 and 6"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "XT_OUT_1_1"
-				(circle
-					(center 0 0)
-					(radius 1.1)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 -7.62)
-					(radius 1.1)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 -15.24)
-					(radius 1.1)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(text "TX/5"
-					(at 0 2.1 0)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(text "RX/6"
-					(at 0 -5.52 0)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(text "G"
-					(at 0 -13.14 0)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 0 0)
-					(length 0)
-					(name "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -7.62 0)
-					(length 0)
-					(name "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -15.24 0)
-					(length 0)
-					(name "G"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
+		(symbol "odin:XT_UART"
+			(pin_numbers (hide yes))
+			(pin_names (offset 0) (hide yes))
+			(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "XT" (at 0 6.35 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+			(property "Value" "XT_UART" (at 0 4.445 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+			(property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "Description" "Solder pads of UART3, or outputs 5 and 6" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(symbol "XT_UART_1_1"
+				(circle (center 0 0) (radius 1.1) (stroke (width 0.254) (type default)) (fill (type none)))
+				(text "G" (at 0 2.1 0) (effects (font (size 1.27 1.27))))
+				(pin passive line (at 0 0 0) (length 0) (name "G" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+				(circle (center 0 -5.08) (radius 1.1) (stroke (width 0.254) (type default)) (fill (type none)))
+				(text "4V5" (at 0 -2.98 0) (effects (font (size 1.27 1.27))))
+				(pin passive line (at 0 -5.08 0) (length 0) (name "4V5" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+				(circle (center 0 -12.7) (radius 1.1) (stroke (width 0.254) (type default)) (fill (type none)))
+				(text "RX/6" (at 0 -10.6 0) (effects (font (size 1.27 1.27))))
+				(pin passive line (at 0 -12.7 0) (length 0) (name "RX" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+				(circle (center 0 -20.32) (radius 1.1) (stroke (width 0.254) (type default)) (fill (type none)))
+				(text "TX/5" (at 0 -18.22 0) (effects (font (size 1.27 1.27))))
+				(pin passive line (at 0 -20.32 0) (length 0) (name "TX" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
 			)
 			(embedded_fonts no)
 		)
@@ -2771,7 +2615,7 @@
 		)
 		(uuid "2496b379-8445-5b84-b7ed-0c9f252ae1bf")
 	)
-	(text "1. ESC order G V 1 2 3 4 C T as on the Flywoo G45M; other makers differ. Traces run through the pads to the connector.\n   Before the first use compare the cable with the ESC: V is battery voltage.\n2. 100 k: the inputs must not float when nothing is connected. 10 k on ESC_T: four ESCs share the wire, some only pull it low.\n3. RX and TX of the pads are named from this board. Receiver: BOOT pad reachable, no copper under the module.\n4. UART3, 3.3 V, for a sensor board; or outputs 5, 6 for DShot or servos. Power from outside.\n5. External I2C, for a distance sensor: Qwiic order, 3.3 V. The same bus as on the GPS pads.\n6. Debug: probe and serial adapter for 1.8 V only. TX, RX: the console, UART2; also TDI, TDO of a 4-wire probe. The GPS does not work during a JTAG session."
+	(text "1. ESC order G V 1 2 3 4 C T as on the Flywoo G45M; other makers differ. Traces run through the pads to the connector.\n   Before the first use compare the cable with the ESC: V is battery voltage.\n2. 100 k: the inputs must not float when nothing is connected. 10 k on ESC_T: four ESCs share the wire, some only pull it low.\n3. RX and TX of the pads are named from this board. Receiver: BOOT pad reachable, no copper under the module.\n4. UART3, 3.3 V, for a sensor board; or outputs 5, 6 for DShot or servos. 4V5 is for the sensor; servo power from outside.\n5. External I2C, for a distance sensor: Qwiic order, 3.3 V. The same bus as on the GPS pads.\n6. Debug: probe and serial adapter for 1.8 V only. TX, RX: the console, UART2; also TDI, TDO of a 4-wire probe. The GPS does not work during a JTAG session."
 		(exclude_from_sim no)
 		(at 53.34 248.92 0)
 		(effects
@@ -3014,7 +2858,7 @@
 	)
 	(wire
 		(pts
-			(xy 302.26 223.52) (xy 307.34 223.52)
+			(xy 302.26 208.28) (xy 307.34 208.28)
 		)
 		(stroke
 			(width 0)
@@ -3154,7 +2998,7 @@
 	)
 	(wire
 		(pts
-			(xy 307.34 223.52) (xy 307.34 238.76)
+			(xy 307.34 208.28) (xy 307.34 238.76)
 		)
 		(stroke
 			(width 0)
@@ -3184,7 +3028,7 @@
 	)
 	(wire
 		(pts
-			(xy 297.18 215.9) (xy 302.26 215.9)
+			(xy 297.18 220.98) (xy 302.26 220.98)
 		)
 		(stroke
 			(width 0)
@@ -3254,7 +3098,7 @@
 	)
 	(wire
 		(pts
-			(xy 279.4 215.9) (xy 281.94 215.9)
+			(xy 279.4 220.98) (xy 281.94 220.98)
 		)
 		(stroke
 			(width 0)
@@ -3514,7 +3358,7 @@
 	)
 	(wire
 		(pts
-			(xy 297.18 208.28) (xy 302.26 208.28)
+			(xy 297.18 228.6) (xy 302.26 228.6)
 		)
 		(stroke
 			(width 0)
@@ -3524,7 +3368,7 @@
 	)
 	(wire
 		(pts
-			(xy 279.4 208.28) (xy 281.94 208.28)
+			(xy 279.4 228.6) (xy 281.94 228.6)
 		)
 		(stroke
 			(width 0)
@@ -4073,7 +3917,7 @@
 	)
 	(global_label "M5"
 		(shape bidirectional)
-		(at 279.4 208.28 180)
+		(at 279.4 228.6 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4083,7 +3927,7 @@
 		)
 		(uuid "29448811-e53e-5547-abe9-ad32a3210f47")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 279.4 208.28 0)
+			(at 279.4 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4303,7 +4147,7 @@
 	)
 	(global_label "M6"
 		(shape bidirectional)
-		(at 279.4 215.9 180)
+		(at 279.4 220.98 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4313,7 +4157,7 @@
 		)
 		(uuid "b989fea7-27f2-5211-9305-9ced494533bb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 279.4 215.9 0)
+			(at 279.4 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5264,7 +5108,7 @@
 	)
 	(symbol
 		(lib_id "odin:R")
-		(at 289.56 208.28 0)
+		(at 289.56 228.6 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5274,7 +5118,7 @@
 		(dnp no)
 		(uuid "393a330b-7e96-5734-9a17-1a06ec54e6de")
 		(property "Reference" "R62"
-			(at 286.258 204.978 0)
+			(at 286.258 225.298 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5284,7 +5128,7 @@
 			)
 		)
 		(property "Value" "100"
-			(at 292.862 204.978 0)
+			(at 292.862 225.298 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5294,7 +5138,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 289.56 208.28 0)
+			(at 289.56 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5305,7 +5149,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 289.56 208.28 0)
+			(at 289.56 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5316,7 +5160,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 289.56 208.28 0)
+			(at 289.56 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5327,7 +5171,7 @@
 			)
 		)
 		(property "LCSC" "C25076"
-			(at 289.56 208.28 0)
+			(at 289.56 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6705,7 +6549,7 @@
 		)
 	)
 	(symbol
-		(lib_id "odin:XT_OUT")
+		(lib_id "odin:XT_UART")
 		(at 302.26 208.28 0)
 		(unit 1)
 		(body_style 1)
@@ -6725,7 +6569,7 @@
 				)
 			)
 		)
-		(property "Value" "XT_OUT"
+		(property "Value" "XT_UART"
 			(at 302.26 203.835 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6735,7 +6579,7 @@
 				)
 			)
 		)
-		(property "Footprint" "odin:Pads_OUT_1x03_P2.00mm"
+		(property "Footprint" "odin:Pads_UART_1x04_P2.00mm"
 			(at 302.26 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -6776,6 +6620,9 @@
 		)
 		(pin "3"
 			(uuid "30714968-4120-5b56-add3-b0a32785bbd8")
+		)
+		(pin "4"
+			(uuid "54bfbccd-4a45-5043-be84-a31e621f14f1")
 		)
 		(instances
 			(project "protos-r1"
@@ -6961,7 +6808,7 @@
 	)
 	(symbol
 		(lib_id "odin:R")
-		(at 289.56 215.9 0)
+		(at 289.56 220.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6971,7 +6818,7 @@
 		(dnp no)
 		(uuid "b9755e64-a13d-5f72-91c9-726b95b2f53f")
 		(property "Reference" "R63"
-			(at 286.258 212.598 0)
+			(at 286.258 217.678 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6980,8 +6827,8 @@
 				)
 			)
 		)
-		(property "Value" "100"
-			(at 292.862 212.598 0)
+		(property "Value" "1k"
+			(at 292.862 217.678 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6991,7 +6838,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 289.56 215.9 0)
+			(at 289.56 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7002,7 +6849,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 289.56 215.9 0)
+			(at 289.56 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7013,7 +6860,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 289.56 215.9 0)
+			(at 289.56 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7023,8 +6870,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C25076"
-			(at 289.56 215.9 0)
+		(property "LCSC" "C11702"
+			(at 289.56 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8286,6 +8133,103 @@
 			(project "protos-r1"
 				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/c91c562e-3c67-5c09-8085-5d7dbd7b8ce0"
 					(reference "R61")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 302.26 213.36) (xy 294.64 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4a9a295e-14c2-558a-ab20-4280bd3fae7c")
+	)
+	(wire
+		(pts
+			(xy 294.64 213.36) (xy 294.64 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80acc50c-390c-5b4c-90c3-64a870ce02ed")
+	)
+	(symbol
+		(lib_id "odin:PWR")
+		(at 294.64 203.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "987d22c2-870c-5ba0-bf9c-974f82a469d7")
+		(property "Reference" "#PWR924"
+			(at 294.64 207.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4V5"
+			(at 294.64 198.755 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 294.64 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 294.64 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 294.64 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6438d36d-3021-53bc-8b8e-0c4285e0fb0a")
+		)
+		(instances
+			(project "protos-r1"
+				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/c91c562e-3c67-5c09-8085-5d7dbd7b8ce0"
+					(reference "#PWR924")
 					(unit 1)
 				)
 			)

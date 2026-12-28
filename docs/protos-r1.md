@@ -329,8 +329,9 @@ JTAG is attachable.
   moved to 54 to 56. Net names stay `M5` (52, TX) and `M6` (53, RX). Software picks the use; for DShot or a servo (`PWM_5`, `PWM_6`; read, not tested)
   the pads work as before. A pin switched to another function is out of the 8051's set of lines, whose pin map has to follow this change.
   - UART3 has no interrupt on the small core (Read): poll it there, or read it from Linux. Not tested.
-  - Read, pin list: both pins are driven high at reset, against the TX of a sensor on pin 53. 100 ohm in series; proposed: 1 k at `R63`.
-  - A ground pad beside them; power for a servo or sensor from outside, 3.3 V is on the external I2C pads.
+  - Read, pin list: both pins are driven high at reset, against the TX of a sensor on pin 53. So `R63` is 1 k (owner), `R62` 100 ohm.
+  - Pads `G 4V5 RX TX`, the order of the GPS and receiver pads (owner, 2026-12-28): many sensor boards (optical flow, lidar) have their own
+    processor, take 5 V and send on a UART. The line is 3.3 V: no 5 V signal on RX. Their current adds to the 4V5 load. Servo power from outside.
 - **Differs from the Duo's camera wiring in one signal:** the reset leaves pin
   84 for a GPIO, because 84 is needed for the sensor I2C. Data, clock pair, I2C
   and `CAM_MCLK0` are the same. Resets are 1.8 V, as the
@@ -465,7 +466,7 @@ JTAG is attachable.
 
 - ESC: JST SH 1.0 mm, SM08B-SRSS-TB (C160407), and a row of eight pads.
 - **Motor lines (owner, 2026-12-26): 100 ohm in series, no ESD protection,** as on common flight controllers.
-- UART3, or outputs 5 and 6: pads `TX`, `RX`, `G`, no connector (owner), 100 ohm in series.
+- UART3, or outputs 5 and 6: pads `G 4V5 RX TX`, no connector (owner); 1 k in series on RX, 100 ohm on TX.
 - **No ESD protection on this page (owner, 2026-12-26):** only USB has it.
 - 100 k to 3.3 V on the receiver and GPS inputs of the buffer: they must not float when nothing is connected
   (Read, TI).
