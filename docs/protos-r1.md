@@ -806,7 +806,7 @@ among them):
 | Size | 13 x 12.3 x 1.9 mm (seller) | 32 x 32 x 3.5 mm, 18 pads, or an 11-contact flex connector |
 | Signals | 1 GND, 2 NC, 3 VDD 3.3 V, 4 D-, 5 D+, 6 GND (OpenIPC) | 2 DP, 3 DM, 5 RESET (low active, 3.3 V, 47 k up), 6, 7 VDD5.0, 1, 4, 8 to 18 GND |
 | Antenna | IPEX connector on the module (OpenIPC) | Two IPEX connectors |
-| Mounting | Pad pitch and size to be measured on a module | **Not reflow** (its thermal pad suffers): solder by hand; needs a heat sink |
+| Mounting | 6 half holes, see "Footprints and part numbers" | **Not reflow** (its thermal pad suffers): solder by hand; needs a heat sink |
 
 - The BL-M8731BU2 and BL-M8733BU1 have 22 pads: their footprint does not fit the BU3.
 - **BU3 pin numbers confirmed (owner, 2026-12-26):** the module on the bench is soldered by
@@ -961,7 +961,7 @@ No wiring error found. The layout and the footprints are not covered.
 - Corrected: the power tree sheet. It had the cameras' 1.8 V, the IMU regulator and the SD card on other rails than the
   circuit pages.
 - **Third review (another model, 2026-12-26), checked against the data sheet and the netlist.** No wrong pin found; not checked
-  by it: `A1`, `VT1`, `VT2`, `XS2`, `XP1`, `ZQ1`; all but `A1` compared since, see "Footprints and part numbers".
+  by it: `A1`, `VT1`, `VT2`, `XS2`, `XP1`, `ZQ1`; compared since, see "Footprints and part numbers".
   - Core voltage with `PWM0_BUCK` low: correct, R4 changed (see "1 GHz").
   - Power-off, core against 1.8 V: with 1.2 A assumed, the core is below 0.5 V in about 20 us, while 1.8 V is still up; the
     data sheet warns of eFuse errors in that case. The Duo's converters lose their input together too. Measure on r1.
@@ -972,10 +972,20 @@ No wiring error found. The layout and the footprints are not covered.
 
 ## Footprints and part numbers
 
-**Assigned 2026-12-28 (Proposed, for the owner's review).** 293 of 294 parts have a footprint; 69 LCSC numbers, all in
+**Assigned 2026-12-28 (Proposed, for the owner's review).** All 294 parts have a footprint; 69 LCSC numbers, all in
 stock, about 18.6 USD of parts per board without the SoC and the Wi-Fi module (jlcsearch, 2026-12-28).
 
-- **Open: `A1`, BL-M8731BU3.** No drawing found; pad pitch, pad size and outline to be measured on the module.
+- **`A1`, BL-M8731BU3: no drawing by the maker found.** Positions are scaled from the pinout drawing on OpenIPC's page
+  (its width comes out at 12.28 mm for 12.3) and agree with their photo within 0.15 mm. Centre distances:
+
+  | Pins | Drawing | Photo | By ruler (to 0.5 mm) or pin header (owner, 2026-12-28) | Used |
+  | --- | --- | --- | --- | --- |
+  | 1 to 2 | 2.00 | 2.06 | about 2.0 | 2.00 |
+  | 5 to 6 | 2.48 | 2.59 | 2.54 | 2.48 |
+  | 4 to 5 | 3.50 | 3.58 | about 3.5 | 3.50 |
+  | 3 to 4 | 2.78 | 2.86 | closer to 3.0 | **2.89** |
+
+  Pads 1.6 to 1.7 mm tall cover the difference. No copper on any layer around pin 2. **Before ordering, lay the module on a 1:1 print.**
 - No LCSC number: `DD1` (SG2002) and `A1`; both have to be supplied to the assembler.
 - Checked: every symbol pin has a pad of the same name; pad positions of all 28 chips, connectors, diodes and the crystal
   against LCSC's footprints, no mirrored one, and the pin names too. Not checked: LCSC's data for the SG2002 (it has none).

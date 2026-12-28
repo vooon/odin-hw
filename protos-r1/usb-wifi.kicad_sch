@@ -7287,7 +7287,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "odin:LB-LINK_BL-M8731BU3"
 			(at 335.28 185.42 0)
 			(hide yes)
 			(show_name no)
