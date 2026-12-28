@@ -1180,294 +1180,36 @@
 			(embedded_fonts no)
 		)
 		(symbol "odin:XT_DBG"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "XT"
-				(at 0 6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "XT_DBG"
-				(at 0 4.445 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Debug pads, 1.8 V"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
+			(pin_numbers (hide yes))
+			(pin_names (offset 0) (hide yes))
+			(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "XT" (at 0 6.35 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+			(property "Value" "XT_DBG" (at 0 4.445 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+			(property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "Description" "Debug pads, 1.8 V" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 			(symbol "XT_DBG_1_1"
-				(circle
-					(center 0 0)
-					(radius 1.1)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 -5.08)
-					(radius 1.1)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 -10.16)
-					(radius 1.1)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 -15.24)
-					(radius 1.1)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 -20.32)
-					(radius 1.1)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 -25.4)
-					(radius 1.1)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(text "1V8"
-					(at 0 2.1 0)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(text "G"
-					(at 0 -2.98 0)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(text "TMS"
-					(at 0 -8.06 0)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(text "TCK"
-					(at 0 -13.14 0)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(text "TX/TDI"
-					(at 0 -18.22 0)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(text "RX/TDO"
-					(at 0 -23.3 0)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 0 0)
-					(length 0)
-					(name "1V8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -5.08 0)
-					(length 0)
-					(name "G"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -10.16 0)
-					(length 0)
-					(name "TMS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -15.24 0)
-					(length 0)
-					(name "TCK"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -20.32 0)
-					(length 0)
-					(name "TDI"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -25.4 0)
-					(length 0)
-					(name "TDO"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
+				(circle (center 0 -0.0) (radius 1.1) (stroke (width 0.254) (type default)) (fill (type none)))
+				(text "RST" (at 0 2.1 0) (effects (font (size 1.27 1.27))))
+				(pin passive line (at 0 -0.0 0) (length 0) (name "RST" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+				(circle (center 0 -5.08) (radius 1.1) (stroke (width 0.254) (type default)) (fill (type none)))
+				(text "1V8" (at 0 -2.98 0) (effects (font (size 1.27 1.27))))
+				(pin passive line (at 0 -5.08 0) (length 0) (name "1V8" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+				(circle (center 0 -10.16) (radius 1.1) (stroke (width 0.254) (type default)) (fill (type none)))
+				(text "G" (at 0 -8.06 0) (effects (font (size 1.27 1.27))))
+				(pin passive line (at 0 -10.16 0) (length 0) (name "G" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+				(circle (center 0 -15.24) (radius 1.1) (stroke (width 0.254) (type default)) (fill (type none)))
+				(text "TMS" (at 0 -13.14 0) (effects (font (size 1.27 1.27))))
+				(pin passive line (at 0 -15.24 0) (length 0) (name "TMS" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+				(circle (center 0 -20.32) (radius 1.1) (stroke (width 0.254) (type default)) (fill (type none)))
+				(text "TCK" (at 0 -18.22 0) (effects (font (size 1.27 1.27))))
+				(pin passive line (at 0 -20.32 0) (length 0) (name "TCK" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+				(circle (center 0 -25.4) (radius 1.1) (stroke (width 0.254) (type default)) (fill (type none)))
+				(text "TX/TDI" (at 0 -23.3 0) (effects (font (size 1.27 1.27))))
+				(pin passive line (at 0 -25.4 0) (length 0) (name "TDI" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+				(circle (center 0 -30.48) (radius 1.1) (stroke (width 0.254) (type default)) (fill (type none)))
+				(text "RX/TDO" (at 0 -28.38 0) (effects (font (size 1.27 1.27))))
+				(pin passive line (at 0 -30.48 0) (length 0) (name "TDO" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
 			)
 			(embedded_fonts no)
 		)
@@ -2615,7 +2357,7 @@
 		)
 		(uuid "2496b379-8445-5b84-b7ed-0c9f252ae1bf")
 	)
-	(text "1. ESC order G V 1 2 3 4 C T as on the Flywoo G45M; other makers differ. Traces run through the pads to the connector.\n   Before the first use compare the cable with the ESC: V is battery voltage.\n2. 100 k: the inputs must not float when nothing is connected. 10 k on ESC_T: four ESCs share the wire, some only pull it low.\n3. RX and TX of the pads are named from this board. Receiver: BOOT pad reachable, no copper under the module.\n4. UART3, 3.3 V, for a sensor board; or outputs 5, 6 for DShot or servos. 4V5 is for the sensor; servo power from outside.\n5. External I2C, for a distance sensor: Qwiic order, 3.3 V. The same bus as on the GPS pads.\n6. Debug: probe and serial adapter for 1.8 V only. TX, RX: the console, UART2; also TDI, TDO of a 4-wire probe. The GPS does not work during a JTAG session."
+	(text "1. ESC order G V 1 2 3 4 C T as on the Flywoo G45M; other makers differ. Traces run through the pads to the connector.\n   Before the first use compare the cable with the ESC: V is battery voltage.\n2. 100 k: the inputs must not float when nothing is connected. 10 k on ESC_T: four ESCs share the wire, some only pull it low.\n3. RX and TX of the pads are named from this board. Receiver: BOOT pad reachable, no copper under the module.\n4. UART3, 3.3 V, for a sensor board; or outputs 5, 6 for DShot or servos. 4V5 is for the sensor; servo power from outside.\n5. External I2C, for a distance sensor: Qwiic order, 3.3 V. The same bus as on the GPS pads.\n6. Debug: probe and serial adapter for 1.8 V only. TX, RX: the console, UART2; also TDI, TDO of a 4-wire probe. RST: only pull it low. The GPS does not work during a JTAG session."
 		(exclude_from_sim no)
 		(at 53.34 248.92 0)
 		(effects
@@ -2798,7 +2540,7 @@
 	)
 	(wire
 		(pts
-			(xy 353.06 233.68) (xy 365.76 233.68)
+			(xy 353.06 238.76) (xy 365.76 238.76)
 		)
 		(stroke
 			(width 0)
@@ -2808,7 +2550,7 @@
 	)
 	(wire
 		(pts
-			(xy 345.44 213.36) (xy 353.06 213.36)
+			(xy 345.44 218.44) (xy 353.06 218.44)
 		)
 		(stroke
 			(width 0)
@@ -2888,7 +2630,7 @@
 	)
 	(wire
 		(pts
-			(xy 353.06 228.6) (xy 365.76 228.6)
+			(xy 353.06 233.68) (xy 365.76 233.68)
 		)
 		(stroke
 			(width 0)
@@ -2948,7 +2690,7 @@
 	)
 	(wire
 		(pts
-			(xy 360.68 205.74) (xy 360.68 208.28)
+			(xy 360.68 205.74) (xy 360.68 213.36)
 		)
 		(stroke
 			(width 0)
@@ -3298,7 +3040,7 @@
 	)
 	(wire
 		(pts
-			(xy 345.44 213.36) (xy 345.44 238.76)
+			(xy 345.44 218.44) (xy 345.44 238.76)
 		)
 		(stroke
 			(width 0)
@@ -3308,7 +3050,7 @@
 	)
 	(wire
 		(pts
-			(xy 353.06 208.28) (xy 360.68 208.28)
+			(xy 353.06 213.36) (xy 360.68 213.36)
 		)
 		(stroke
 			(width 0)
@@ -3398,7 +3140,7 @@
 	)
 	(wire
 		(pts
-			(xy 353.06 223.52) (xy 365.76 223.52)
+			(xy 353.06 228.6) (xy 365.76 228.6)
 		)
 		(stroke
 			(width 0)
@@ -3568,7 +3310,7 @@
 	)
 	(wire
 		(pts
-			(xy 353.06 218.44) (xy 365.76 218.44)
+			(xy 353.06 223.52) (xy 365.76 223.52)
 		)
 		(stroke
 			(width 0)
@@ -3848,7 +3590,7 @@
 	)
 	(global_label "GPS_RX_TCK"
 		(shape bidirectional)
-		(at 365.76 223.52 0)
+		(at 365.76 228.6 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3858,7 +3600,7 @@
 		)
 		(uuid "099e8dd0-7650-5bc8-8ac4-02c7ee4547f6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 365.76 223.52 0)
+			(at 365.76 228.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3963,7 +3705,7 @@
 	)
 	(global_label "DBG_TX_TDI"
 		(shape bidirectional)
-		(at 365.76 228.6 0)
+		(at 365.76 233.68 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3973,7 +3715,7 @@
 		)
 		(uuid "5bb09a9c-9e15-5af0-b45b-1adaed30dbdd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 365.76 228.6 0)
+			(at 365.76 233.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4101,7 +3843,7 @@
 	)
 	(global_label "DBG_RX_TDO"
 		(shape bidirectional)
-		(at 365.76 233.68 0)
+		(at 365.76 238.76 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4111,7 +3853,7 @@
 		)
 		(uuid "b729e183-97c2-50b2-aa28-62599dd9c759")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 365.76 233.68 0)
+			(at 365.76 238.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4285,7 +4027,7 @@
 	)
 	(global_label "GPS_TX_TMS"
 		(shape bidirectional)
-		(at 365.76 218.44 0)
+		(at 365.76 223.52 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4295,7 +4037,7 @@
 		)
 		(uuid "f871a3ea-b9f3-50ba-9dda-ab3755026c80")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 365.76 218.44 0)
+			(at 365.76 223.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5548,7 +5290,7 @@
 				)
 			)
 		)
-		(property "Footprint" "odin:Pads_DBG_1x06_P2.00mm"
+		(property "Footprint" "odin:Pads_DBG_1x07_P2.00mm"
 			(at 353.06 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -5598,6 +5340,9 @@
 		)
 		(pin "6"
 			(uuid "4eb0f9b5-9578-5e95-99df-d603721f5830")
+		)
+		(pin "7"
+			(uuid "2d9ba0db-8079-5382-b534-94003fffee73")
 		)
 		(instances
 			(project "protos-r1"
@@ -8231,6 +7976,39 @@
 				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/c91c562e-3c67-5c09-8085-5d7dbd7b8ce0"
 					(reference "#PWR924")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 350.52 208.28) (xy 353.06 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3b90e77-72fd-5ed5-ae4b-6ea4a41b1b2e")
+	)
+	(global_label "PWR_RSTN"
+		(shape bidirectional)
+		(at 350.52 208.28 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1c5d092c-9e12-59fe-b4ed-ca9755ebff57")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 350.52 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
 		)

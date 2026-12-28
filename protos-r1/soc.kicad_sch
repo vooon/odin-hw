@@ -4024,12 +4024,6 @@
 		(uuid "71119dce-ee88-5957-bcf1-f5b1cb5a3deb")
 	)
 	(junction
-		(at 158.75 213.36)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "73016472-63d2-5a8d-b9f0-1ec6a85b2503")
-	)
-	(junction
 		(at 213.36 137.16)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4244,16 +4238,6 @@
 			(type default)
 		)
 		(uuid "07a6183c-4448-5ac7-8652-f353dc7efaf0")
-	)
-	(wire
-		(pts
-			(xy 158.75 210.82) (xy 158.75 213.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "083cf907-091a-458a-b95c-6018ae4eb1e8")
 	)
 	(wire
 		(pts
@@ -5577,7 +5561,7 @@
 	)
 	(wire
 		(pts
-			(xy 33.02 125.73) (xy 63.5 125.73)
+			(xy 60.96 125.73) (xy 63.5 125.73)
 		)
 		(stroke
 			(width 0)
@@ -6287,7 +6271,7 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 213.36) (xy 158.75 213.36)
+			(xy 149.86 213.36) (xy 167.64 213.36)
 		)
 		(stroke
 			(width 0)
@@ -6407,16 +6391,6 @@
 	)
 	(wire
 		(pts
-			(xy 158.75 213.36) (xy 167.64 213.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f47f2b07-a6b0-52ae-8f28-560c79742f91")
-	)
-	(wire
-		(pts
 			(xy 129.54 60.96) (xy 132.08 60.96)
 		)
 		(stroke
@@ -6515,15 +6489,28 @@
 		)
 		(uuid "9319b2c8-d559-5d25-b021-cca049509f7c")
 	)
-	(label "PWR_RSTN"
-		(at 137.16 213.36 0)
+	(global_label "PWR_RSTN"
+		(shape input)
+		(at 137.16 213.36 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right)
 		)
-		(uuid "a722ff72-6231-5388-ba14-7fc12bf7e32c")
+		(uuid "46f8cff0-53c0-5c2d-82ad-0a3662217375")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 137.16 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(label "AUD_VREF"
 		(at 198.12 137.16 0)
@@ -6545,15 +6532,28 @@
 		)
 		(uuid "ae5b6454-1796-57f8-b5ae-2fc7fb7b0768")
 	)
-	(label "PWR_RSTN"
-		(at 33.02 125.73 0)
+	(global_label "PWR_RSTN"
+		(shape input)
+		(at 60.96 125.73 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right)
 		)
-		(uuid "c65365a1-c15f-534b-928d-32da24bf2ed3")
+		(uuid "02482798-13df-5282-ac36-395ef0bc359c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 60.96 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(label "AUD_VREF"
 		(at 287.02 102.87 0)
@@ -13920,87 +13920,6 @@
 			(project "protos-r1"
 				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/1a113906-d9e1-5953-a65a-ba812a96a150"
 					(reference "#PWR520")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "odin:XT_Pad")
-		(at 158.75 210.82 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "82bce174-db1b-53a0-9cbf-a137afcac45c")
-		(property "Reference" "XT15"
-			(at 161.29 206.375 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "PWR_RSTN"
-			(at 161.29 208.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 158.75 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" ""
-			(at 158.75 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Description" ""
-			(at 158.75 210.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "1"
-			(uuid "49791a0c-7602-5bc3-877c-177e2af76171")
-		)
-		(instances
-			(project "protos-r1"
-				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/1a113906-d9e1-5953-a65a-ba812a96a150"
-					(reference "XT15")
 					(unit 1)
 				)
 			)

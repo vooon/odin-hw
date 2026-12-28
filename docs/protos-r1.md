@@ -393,7 +393,7 @@ JTAG is attachable.
 
 - Power input: `VBAT`, `5V`, `4V5`, and a ground hole for a scope clip.
 - SoC power: `VDDC`, `1V8`, `1V35`, `3V3`, `CORE_PG`, `PWR_SEQ2`, `PWM0_BUCK`, ground.
-- SoC: `PWR_SEQ1`, `BOOT`, `PWR_RSTN`, `WIFI_PWR_EN`, `USB_SEL`, ground.
+- SoC: `PWR_SEQ1`, `BOOT`, `WIFI_PWR_EN`, `USB_SEL`, ground.
 - Proposed for the pages to come: the IMU's five signals, `SDA` and `SCL` of the sensor and camera
   buses, the card supply and the card signal supply. In-line pads on the camera pairs.
 - None on the SD card data lines, the crystal and the regulators' feedback pins.
@@ -478,7 +478,7 @@ JTAG is attachable.
   The Schmitt buffer used for the inputs does not fit here: at 3 V supply it needs up to 1.87 V (Read).
 - External I2C: four pads, no connector (owner, 2026-12-26), in the Qwiic order `G 3V3 SDA SCL`, for a distance
   sensor on a breakout. The same bus as on the GPS pads, which have no 3.3 V.
-- Debug: six pads `1V8 G TMS TCK TX RX`, no connector (Proposed). `TX` and `RX` are the console (UART2) and also TDI and TDO; 1.8 V, straight from the SoC.
+- Debug: seven pads `RST 1V8 G TMS TCK TX RX`, no connector; 2.0 mm pitch, for a 7-pin spring clip (owner, 2026-12-28). `TX` and `RX` are the console (UART2) and also TDI and TDO; 1.8 V, straight from the SoC.
 
 ### Cameras page
 
@@ -633,8 +633,9 @@ The IMU is on SPI and has no address here.
   default of pins 26 to 29, so a probe can attach before any software runs.
 - The A53's 2-wire port leaves pins 28 and 29 for the console, so both work
   together. A 4-wire session takes the console's pins; SSH remains.
-- Bring out: 1.8 V reference (`VDDIO_SD0_EMMC`), ground, the four signals. No
-  chip reset pin is planned: both reference boards tie `PWR_RSTN` to 1.8 V.
+- Brought out: 1.8 V reference (`VDDIO_SD0_EMMC`), ground, the four signals and reset (owner, 2026-12-28): `PWR_RSTN`, the net of
+  the reset button. A probe or a serial adapter can restart a stuck board; pull it low only. It resets the whole chip (Read), so whether a
+  probe stays connected during reset is not known. Test point `XT15` is gone, the pad replaces it.
 - The signals are 1.8 V: the probe and the USB serial adapter must be 1.8 V types.
 - **Not known:** whether the small C906 can be reached while the A53 is the
   main core, whether "2W" is ARM's SWD, and whether the chip's debug firewall
