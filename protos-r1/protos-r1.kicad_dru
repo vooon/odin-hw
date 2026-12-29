@@ -19,3 +19,7 @@
 (rule "Continuous ground plane"
  (layer "In1.Cu")
  (constraint disallow track))
+
+(rule "VBAT copper separation"
+ (condition "A.NetName == 'VBAT' || B.NetName == 'VBAT'")
+ (constraint clearance (min 0.25mm)))
