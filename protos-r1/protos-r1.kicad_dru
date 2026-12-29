@@ -23,3 +23,7 @@
 (rule "VBAT copper separation"
  (condition "A.NetName == 'VBAT' || B.NetName == 'VBAT'")
  (constraint clearance (min 0.25mm)))
+
+(rule "VBAT to outer ground pours"
+ (condition "A.NetName == 'VBAT' && B.Type == 'Zone' && B.NetName == 'GND' && (B.Layer == 'F.Cu' || B.Layer == 'B.Cu')")
+ (constraint clearance (min 0.35mm)))

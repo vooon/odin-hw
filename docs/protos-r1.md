@@ -388,8 +388,7 @@ JTAG is attachable.
 - Reset: TS-1088 button (C720477), 10 k to 1.8 V and 100 nF, about 1 ms at power-up. Both
   reference boards tie the pin straight to 1.8 V. Not tested.
 - **Two plain status LEDs, both kept (owner, 2026-12-26);** no addressable RGB LED: no pin left for it.
-- LEDs from 3.3 V through PDTC143ZT (C426852), transistors with built-in resistors. Those resistors
-  also hold the core-select strap (67) low. LED types not chosen; forward voltage 2.2 V or less.
+- LEDs from 3.3 V through HL1/2, R30/31 (1 k) and the collectors of VT1.1/VT1.2, one Nexperia PUMH13,115 (C426875, SOT-363; owner, 2026-12-29). Its 4.7 k input and 47 k base-emitter resistors retain the pull-down on core-select strap 67. Linux: B2, E1, C6; RT: B5, E4, C3. [NXP data sheet, rev. 4, tables 1–2](https://www.datasheetarchive.com/datasheet/PUMH13/NXP-Semiconductors?term=pumh13&version=1). LED types not chosen; forward voltage 2.2 V or less.
 - M1 to M4 on pins 51, 54, 55, 56 in that order; may be reordered among these for the layout, the order
   is set in software. Pins 52 and 53 are UART3.
 
@@ -1052,7 +1051,7 @@ Groups and limits: Proposed. Always the same footprint. A part that is not liste
 | | `L1` to `L4`, `L6`, 2.2 u | Shielded, saturation current 3 A or more, resistance not higher than the listed part |
 | | `L5`, 10 u | Shielded, saturation current 5.5 A or more, resistance and height not above the listed part |
 | | `XS1`, microSD socket | HOAUC HYCW104-TF08-375B, C2962029. **Only 3.75 mm high:** the 3.0 mm version fits the pads, but the card then touches `C26` and `C27` |
-| **Exact part, ask first** | All chips (`DA`, `DD`), `A1`, `VD1` to `VD6`, `VT1`, `VT2`, `ZQ1`, `XP1`, `XS2` to `XS4`, `SB1` | Another packing or reel suffix of the same part is fine |
+| **Exact part, ask first** | All chips (`DA`, `DD`), `A1`, `VD1` to `VD6`, `VT1`, `ZQ1`, `XP1`, `XS2` to `XS4`, `SB1` | Another packing or reel suffix of the same part is fine |
 
 ## Open decisions
 
