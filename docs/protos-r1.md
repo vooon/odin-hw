@@ -561,6 +561,10 @@ input goes to pin 35. Nothing is left over on port A after this.
 | VBUS detect, input | 35 | Pulled down | Divider from VBUS; read by polling |
 | Small core status LED | 67 | Pulled down | Off; through a transistor, so it does not disturb the core-select strap |
 
+- **Idea for a later revision, not r1 (owner, 2026-12-30):** move slow signals to an I2C expander on the Linux bus. Pins 20 to
+  25 are the complete 4-bit eMMC port (Read, pin list), so this would make room for soldered storage or a boot flash. To check then:
+  the straps on 22 and 23, and safe levels until Linux sets the expander. It does not free the second SDIO port (51 to
+  56): motors and UART3 are there.
 - **Pins 22 and 23 are the boot device straps** (see the reference designs table) and must both
   read high at reset. So they drive only high-impedance inputs (regulator enable, switch
   select), with no pull-down and nothing that can hold them low. Corrected after the
