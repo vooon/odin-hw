@@ -28,7 +28,9 @@ be a few cm bigger. `protos-r1` uses an external ESC, so it has no power stage.
 **Decided (owner, 2026-12-26), for all our boards:** test points must be comfortable to probe
 by hand: at least 1.27 mm apart, with readable silkscreen.
 
-**Exception for protos-r1 (owner, 2026-12-28):** Only where space runs out, rarely checked points may use Ø0.6 mm pads with at least 0.3 mm between pad edges (0.9 mm pitch for two such pads). Retain normal spacing for repeated checks, sustained scope probing and simultaneous probing of neighbouring points.
+**Never closer than 1.27 mm between centres (owner, 2026-12-30):** otherwise no fixture PCB with spring
+pins can be made. Where space runs out on protos-r1, the pads get smaller, not closer: Ø0.6 mm for rarely
+checked points, Ø0.5 mm in the camera pairs.
 
 Proposed values, for the layout stage:
 
@@ -1021,7 +1023,7 @@ stock, about 18.6 USD of parts per board without the SoC and the Wi-Fi module (j
 | 2.2 u inductors | FTC252012S2R2MBCA, 2.5 x 2.0 mm, 3 A or more |
 | 10 u inductor | FXL0630-100-M, 7.0 x 6.6 mm, saturates at 5.5 A as the sheet asks; FXL0530 (5.4 x 5.2 mm, 3.5 A) would save space |
 | LEDs | Everlight 0603, yellow-green and red, both about 2 V |
-| Test points | 1.0 mm round; ground hole 2.0 mm with a 1.0 mm drill; USB extension pads 1.5 mm; battery pads 2.5 mm |
+| Test points | 1.0 mm round; 0.5 mm in the camera pairs; ground hole 2.0 mm with a 1.0 mm drill; USB extension pads 1.5 mm; battery pads 2.5 mm |
 | Wire pads | 1.5 x 2.2 mm at 2.0 mm pitch, names on the silkscreen; receiver 2.54 mm as decided |
 
 Own footprints, in `lib/odin.pretty`:

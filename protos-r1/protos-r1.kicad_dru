@@ -27,3 +27,13 @@
 (rule "VBAT to outer ground pours"
  (condition "A.NetName == 'VBAT' && B.Type == 'Zone' && B.NetName == 'GND' && (B.Layer == 'F.Cu' || B.Layer == 'B.Cu')")
  (constraint clearance (min 0.35mm)))
+
+(rule "MIPI pairs"
+ (condition "A.hasNetclass('MIPI') && A.inDiffPair('*')")
+ (constraint diff_pair_gap (min 0.15mm) (opt 0.16mm))
+ (constraint diff_pair_uncoupled (max 6mm))
+ (constraint skew (max 0.5mm) (within_diff_pairs)))
+(rule "USB pairs"
+ (condition "A.hasNetclass('USB') && A.inDiffPair('*')")
+ (constraint diff_pair_gap (min 0.14mm) (opt 0.15mm))
+ (constraint skew (max 0.5mm) (within_diff_pairs)))
