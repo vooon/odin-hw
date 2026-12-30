@@ -2011,6 +2011,16 @@
 	)
 	(wire
 		(pts
+			(xy 243.84 91.44) (xy 261.62 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09be475d-11ed-4d18-afde-55b366a43ba8")
+	)
+	(wire
+		(pts
 			(xy 119.38 200.66) (xy 124.46 200.66)
 		)
 		(stroke
@@ -2091,6 +2101,16 @@
 	)
 	(wire
 		(pts
+			(xy 243.84 96.52) (xy 261.62 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ef11bf5-a623-46ab-b899-55a8bbc03e67")
+	)
+	(wire
+		(pts
 			(xy 114.3 78.74) (xy 121.92 78.74)
 		)
 		(stroke
@@ -2148,16 +2168,6 @@
 			(type default)
 		)
 		(uuid "4532e7e9-63ce-5893-87f7-d11e022a7600")
-	)
-	(wire
-		(pts
-			(xy 243.84 96.52) (xy 261.62 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2ef11bf5-a623-46ab-b899-55a8bbc03e67")
 	)
 	(wire
 		(pts
@@ -2311,16 +2321,6 @@
 	)
 	(wire
 		(pts
-			(xy 243.84 86.36) (xy 261.62 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "866eb205-15d9-4488-a8f5-6a4a304ab91f")
-	)
-	(wire
-		(pts
 			(xy 309.88 187.96) (xy 314.96 187.96)
 		)
 		(stroke
@@ -2348,16 +2348,6 @@
 			(type default)
 		)
 		(uuid "72cc0d89-e330-57ef-ac1a-18bccefbc6cf")
-	)
-	(wire
-		(pts
-			(xy 243.84 91.44) (xy 261.62 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "09be475d-11ed-4d18-afde-55b366a43ba8")
 	)
 	(wire
 		(pts
@@ -2488,6 +2478,16 @@
 			(type default)
 		)
 		(uuid "8484d631-ed83-5f59-a4c5-de72d7e6962c")
+	)
+	(wire
+		(pts
+			(xy 243.84 86.36) (xy 261.62 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "866eb205-15d9-4488-a8f5-6a4a304ab91f")
 	)
 	(wire
 		(pts
@@ -2910,16 +2910,6 @@
 		(uuid "1562dc96-31d1-52a9-b61f-996d4f45d86a")
 	)
 	(label "CARD_CMD"
-		(at 243.84 86.36 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4153cdc2-0ee7-4497-8417-2163cb835f3c")
-	)
-	(label "CARD_CMD"
 		(at 218.44 91.44 180)
 		(effects
 			(font
@@ -2929,15 +2919,25 @@
 		)
 		(uuid "17404299-5151-5392-bc4f-aa438c4f70fb")
 	)
-	(label "CARD_D1"
-		(at 243.84 91.44 0)
+	(label "CARD_D3"
+		(at 243.84 96.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "651ac38d-d345-4a69-8183-0daf8ad6ab52")
+		(uuid "3f33c35c-72d3-4617-9e2f-ab9c4f7ce9d7")
+	)
+	(label "CARD_CMD"
+		(at 243.84 86.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4153cdc2-0ee7-4497-8417-2163cb835f3c")
 	)
 	(label "CARD_D2"
 		(at 205.74 93.98 0)
@@ -2960,6 +2960,16 @@
 		(uuid "59a770c2-363b-5c52-8bb3-98b9fdddffe1")
 	)
 	(label "CARD_D1"
+		(at 243.84 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "651ac38d-d345-4a69-8183-0daf8ad6ab52")
+	)
+	(label "CARD_D1"
 		(at 218.44 96.52 180)
 		(effects
 			(font
@@ -2968,16 +2978,6 @@
 			(justify right bottom)
 		)
 		(uuid "a0e86685-6646-51a1-9eca-b4dec2126810")
-	)
-	(label "CARD_D3"
-		(at 243.84 96.52 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3f33c35c-72d3-4617-9e2f-ab9c4f7ce9d7")
 	)
 	(label "CARD_CLK"
 		(at 205.74 83.82 0)
