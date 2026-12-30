@@ -165,7 +165,7 @@ One direction per buffer. Drawn on the sheet `connectors`.
 | --- | --- |
 | Receiver, GPS: into the SoC; ESC telemetry | One SN74LVC3G17DCU (C68245) fed from 1.8 V; Schmitt trigger, inputs take 5 V |
 | Receiver, GPS: out of the SoC | SN74LV1T34 (C78541) fed from 3.3 V |
-| External I2C | PCA9306 level translator, C123752 |
+| External I2C | PCA9306DCU level translator, C33196 |
 | Motors 1-4 | **None:** bidirectional DShot answers on the same wire. `VDDIO_SD1` stays at a fixed 3.3 V; 100 ohm in series |
 | Debug connector | None: 1.8 V signals with a 1.8 V reference pin |
 
@@ -463,7 +463,7 @@ JTAG is attachable.
 - The internal bus is `INT_SCL` and `INT_SDA`, the external one `EXT_SCL` and `EXT_SDA`.
 - Pull-ups: 5.1 k on both 1.8 V buses, 2.2 k on the external 3.3 V side (estimated 190 ns at 100 pF). A compass or distance sensor
   module usually has its own as well.
-- PCA9306DCT, C123752, wired as TI shows: VREF2 and EN joined, 200 k to 3.3 V, 100 n.
+- PCA9306DCU (VSSOP-8), C33196, wired as TI shows: VREF2 and EN joined, 200 k to 3.3 V, 100 n.
 
 ### Connectors page
 
@@ -608,7 +608,7 @@ reference one step is 0.44 mV.
     the battery. The ratio 1:15 first planned would give 2.6 V at 42 V.
   - Current: 10 k / 10 k, so 3.3 V gives 1.65 V. With the battery on this contact by mistake, the
     10 k limits the current to about 2.3 mA.
-  - Both: a low-leakage diode pair (BAV199) to 1.8 V and ground behind the divider, then 1 k in
+  - Both: a low-leakage diode pair (BAV199W, SOT-323, C260860) to 1.8 V and ground behind the divider, then 1 k in
     series and 100 nF at the pin. The diodes alone hold only about 2.4 V, so they are the second
     line; the 1 k limits what reaches the chip.
 - Each input: 100 nF at the pin. Average in

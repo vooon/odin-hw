@@ -100,7 +100,7 @@ A current limiter does not prevent that. At 6 V the damage is unlikely.
 
 1. Control loop with the IMU while Linux streams video over Wi-Fi: loop timing, no missed samples.
 2. The same for 30 minutes, board in the open: temperature of the SoC, `DA5`, `VD2`; no freeze. The Duo 256M settled at 48 °C with video, without Wi-Fi.
-3. Ripple at `XT5`, `XT7`, `XT9` and `XT32`, with a short ground spring at `XT6`.
+3. Ripple at `XT5`, `XT7`, `XT9` and `XT32`, with a short ground spring at `XT6` (a plain pad).
 
 ## 7. Core voltage and 1 GHz
 

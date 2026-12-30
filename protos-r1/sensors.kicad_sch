@@ -7713,7 +7713,7 @@
 				)
 			)
 		)
-		(property "Value" "PCA9306DCT"
+		(property "Value" "PCA9306DCU"
 			(at 289.56 173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7723,7 +7723,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SO:SSOP-8_2.95x2.8mm_P0.65mm"
+		(property "Footprint" "Package_SO:VSSOP-8_2.3x2mm_P0.5mm"
 			(at 289.56 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -7756,7 +7756,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C123752"
+		(property "LCSC" "C33196"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)

@@ -7470,7 +7470,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BAV199"
+		(property "Value" "BAV199W"
 			(at 247.015 229.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7481,7 +7481,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-323_SC-70"
 			(at 243.84 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -7517,7 +7517,7 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C145516"
+		(property "LCSC" "C260860"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -8040,7 +8040,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "GND, hole"
+		(property "Value" "GND"
 			(at 337.82 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8051,7 +8051,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm"
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
 			(at 335.28 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -8537,7 +8537,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "BAV199"
+		(property "Value" "BAV199W"
 			(at 356.235 229.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8548,7 +8548,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-323_SC-70"
 			(at 353.06 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -8584,7 +8584,7 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C145516"
+		(property "LCSC" "C260860"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
