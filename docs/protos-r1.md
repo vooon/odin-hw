@@ -113,6 +113,13 @@ The owner named both limits on 2026-12-25. Each is a circuit the Duo omits.
 (13) stays at 1.8 V and a translator chip in the SD lines gives the card 3.3 V or 1.8 V
 signalling. External connectors go through small buffers.
 
+- **High Speed first, UHS optional (owner, 2026-12-30).** The card has to work when plugged in, without settings: the
+  kernel takes the fastest mode that both the card and the device tree allow. The device tree starts with High Speed
+  only; SDR50 (93.75 MHz) and SDR104 (187.5 MHz, both from the vendor's 375 MHz source, Computed) come later, if at all.
+  Video needs 2.5 MB/s at most. The chip stays: it costs little and protects the card contacts from static. If UHS proves useless, a
+  later revision may put the bank back to 3.3 V and save this chip and some buffers.
+- With UHS the kernel would need an automatic step down for a card that keeps failing; we found none in 7.3 (Read). It does
+  tune the sampling point and tunes again after a CRC error.
 - Why: at 3.3 V the card only reaches High Speed mode, 22.5 MB/s read (Measured). The
   SoC's modes above it, SDR50 and SDR104, are specified at 1.8 V only (Read, manual).
 - The bank is specified at 1.8 V as well as at 3 V (Read, data sheet 2.5.7 and 2.5.8).

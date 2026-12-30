@@ -80,6 +80,11 @@ A current limiter does not prevent that. At 6 V the damage is unlikely.
 4. Nothing at all: `XT2` (`BOOT`) must be high at power-up; card supply `XT19` 3.3 V; the same card content in the Duo with its own image, to
    rule out the card.
 5. Start at the normal speed of the card and 3.3 V signals. Higher speeds later.
+6. High Speed (46.9 MHz) through `DD2`: write a large file, read it back, compare checksums; no CRC errors in the kernel log. `DD2`
+   delays the signal by about 4 ns there and back, 10 ns at worst, of a 21 ns period, and nothing tunes it out. On errors: lower
+   the clock or set a fixed delay in the driver.
+7. Before UHS is switched on: compare the receiver's link quality with and without writing to the card. A harmonic of 93.75
+   and 187.5 MHz falls on 2437.5 MHz (Computed).
 
 ## 5. Parts one by one
 
