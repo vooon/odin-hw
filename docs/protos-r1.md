@@ -832,9 +832,11 @@ among them):
 - The BL-M8731BU2 and BL-M8733BU1 have 22 pads: their footprint does not fit the BU3.
 - **BU3 pin numbers confirmed (owner, 2026-12-26):** the module on the bench is soldered by
   [OpenIPC's pinout](https://docs.openipc.org/use-cases/fpv/net-cards/rtl8731bu/) and works.
-- **BU3 pin 2 is probably the antenna** for the version without the IPEX connector (owner). OpenIPC calls it
-  NC; on the sister BL-M8731BU2 pin 1 is GND and pin 2 is ANT (Read). So: a pad with no trace, and no copper
-  under or close to it. Not measured.
+- **BU3 pin 2 is not connected to the antenna on our version, the one with the IPEX connector** (Measured, owner, 2026-12-30:
+  multimeter, no connection between pin 2 and the connector's centre contact). OpenIPC calls it NC too. On the sister
+  BL-M8731BU2 pin 2 is ANT (Read), so on versions without IPEX it is probably the antenna output. A multimeter does not see a
+  small series capacitor. So: a pad with no trace; top and L2 are free there, the bottom and L3 stay without copper right
+  under the pad, because it costs nothing.
 - The BU3 has no reset or enable pin: only its supply can restart it. So its regulator's
   enable goes to a GPIO (Proposed), which also saves power with a USB cable connected.
 - 10 uF and 100 nF at its supply pin (Measured: without the 100 nF the board froze).

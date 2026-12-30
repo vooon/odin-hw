@@ -46,6 +46,6 @@
 	(fp_line (start 7.3 6.86) (end -7.3 6.86) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (uuid "f0a1d051-7be6-5234-ada6-696117c63ccc"))
 	(fp_line (start -7.3 6.86) (end -7.3 -6.86) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (uuid "10aa9ef1-f205-5348-bf27-f20a81aa5f24"))
 	(fp_text user "${REFERENCE}" (at 0 0 0) (layer "F.Fab") (uuid "51f7aaba-5ca2-587f-b864-9e249562f42e") (effects (font (size 1 1) (thickness 0.15))))
-	(zone (net 0) (net_name "") (layers "*.Cu") (uuid "a1fd7046-49b6-5acd-8dae-dbbfe31d66c9") (name "pin 2, antenna") (hatch edge 0.5) (connect_pads (clearance 0)) (min_thickness 0.25) (keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts (xy -7.4 -3.1) (xy -4.6 -3.1) (xy -4.6 -0.9) (xy -7.4 -0.9))))
+	(zone (net 0) (net_name "") (layers "F.Cu" "In1.Cu") (uuid "a1fd7046-49b6-5acd-8dae-dbbfe31d66c9") (name "pin 2, antenna") (hatch edge 0.5) (connect_pads (clearance 0)) (min_thickness 0.25) (keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts (xy -7.4 -3.1) (xy -4.6 -3.1) (xy -4.6 -0.9) (xy -7.4 -0.9))))
 	(embedded_fonts no)
 )
