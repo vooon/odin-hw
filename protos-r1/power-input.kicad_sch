@@ -6260,7 +6260,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "SMAJ26A"
+		(property "Value" "SMF26A"
 			(at 113.03 88.9 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6271,7 +6271,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SMA"
+		(property "Footprint" "Diode_SMD:D_SMF"
 			(at 109.22 87.63 90)
 			(hide yes)
 			(show_name no)
@@ -6307,7 +6307,7 @@
 				(justify right)
 			)
 		)
-		(property "LCSC" "C309879"
+		(property "LCSC" "C1973422"
 			(at 0 6.35 0)
 			(hide yes)
 			(show_name no)

@@ -244,8 +244,9 @@ the owner, 2026-12-26: looks correct.
 
 - Battery to 5 V: TPS54360B (C524806), rated to 60 V. The 32 to 40 V converters would sit at their
   limit: a TVS diode for 6S (26 V standoff) holds a spike only to about 42 V at full current.
-- TVS at the battery input: SMAJ26A, 400 W (C309879). The ESC's 470 u takes the switching spikes
-  and the converter stands 60 V, so a larger one is not needed.
+- TVS at the battery input: **SMF26A, 200 W, SMF package (C1973422; decided by the owner, 2026-12-30, instead of the
+  larger SMAJ26A).** Same 26 V standoff and 42.1 V clamp, at 4.8 A (Read: catalogue line, not the data sheet). The ESC's
+  470 u takes the switching spikes and the converter stands 60 V. It stays for plug-in without an ESC.
 - **Rule (owner, 2026-12-26): do not protect against every possible thing.** Board space and solder
   points count; look for the smaller part.
 - Design levels (owner, 2026-12-26: no continuous 60 V needed): 25.2 V continuous, about 42 V for
