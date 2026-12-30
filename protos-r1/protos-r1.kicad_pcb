@@ -59815,12 +59815,12 @@
 		(uuid "a8ee779b-b036-4353-877c-a51041eb50e8")
 	)
 	(segment
-		(start 94.92 95.49)
+		(start 94.92 95.9)
 		(end 94.4 95.49)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "/SoC/XTAL_IN")
-		(uuid "2fd599d5-a812-4d21-93b1-43a9cc230b15")
+		(uuid "54f59d0c-dff5-491a-8a16-39b2e4478979")
 	)
 	(segment
 		(start 94.39 94.43)
@@ -59864,11 +59864,11 @@
 	)
 	(segment
 		(start 94.92 96.325)
-		(end 94.92 95.49)
-		(width 0.2)
+		(end 94.92 95.9)
+		(width 0.18)
 		(layer "F.Cu")
 		(net "/SoC/XTAL_IN")
-		(uuid "e5b522b6-5ffa-4292-8769-789c832ffbf4")
+		(uuid "fbe012da-8997-4646-a4fd-3d820e8ab514")
 	)
 	(segment
 		(start 94.4 96.51)
