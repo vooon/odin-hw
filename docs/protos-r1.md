@@ -246,7 +246,20 @@ the owner, 2026-12-26: looks correct.
   limit: a TVS diode for 6S (26 V standoff) holds a spike only to about 42 V at full current.
 - TVS at the battery input: **SMF26A, 200 W, SMF package (C1973422; decided by the owner, 2026-12-30, instead of the
   larger SMAJ26A).** Same 26 V standoff and 42.1 V clamp, at 4.8 A (Read: catalogue line, not the data sheet). The ESC's
-  470 u takes the switching spikes and the converter stands 60 V. It stays for plug-in without an ESC.
+  470 u takes the switching spikes and the converter stands 60 V.
+- **Plugging in a full 6S pack without the ESC is not safe (Computed, 2026-12-30, ngspice and a separate integration agree):**
+  the ceramic input capacitors ring with the lead. Leads of 150 to 800 nH, 20 to 60 mOhm:
+
+  | At the board's input | Capacitors keep 72 % at 25 V | Keep 50 % |
+  | --- | --- | --- |
+  | No TVS | 41 to 59 V | 50 to 79 V |
+  | SMF26A | 41 to 54 V | 48 to 66 V |
+  | SMAJ26A | 40 to 51 V | 47 to 61 V |
+  | SMF26A and 47 u electrolytic, 0.3 Ohm | 27 to 35 V | 27 to 37 V |
+
+  Capacitors are rated 50 V, the converter 60 V. A larger TVS does not solve it, an electrolytic does. With the ESC's 470 u
+  connected: 27 V at most. **Decided (owner, 2026-12-30): on the bench a supply with
+  current limit and a 100 u / 50 V capacitor at the plug, mostly USB; no extra part on the board.**
 - **Rule (owner, 2026-12-26): do not protect against every possible thing.** Board space and solder
   points count; look for the smaller part.
 - Design levels (owner, 2026-12-26: no continuous 60 V needed): 25.2 V continuous, about 42 V for
