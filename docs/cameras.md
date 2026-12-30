@@ -121,6 +121,20 @@ camera the 2-lane port. What speaks for the switch and what is open:
   FPV camera to the flow camera.
 - No jumpers on the MIPI pairs: each camera has one fixed port.
 
+**Pairs on `protos-r1` (owner, 2026-12-30), chosen so that the tracks do not cross:**
+
+| SoC pins | Pair | Signal | + and - |
+| --- | --- | --- | --- |
+| 72, 73 | 4 | Front data 0 | Swapped |
+| 74, 75 | 3 | Front clock | Swapped |
+| 76, 77 | 2 | Down data 1 | Straight |
+| 78, 79 | 1 | Down clock | Straight |
+| 80, 81 | 0 | Down data 0 | Swapped |
+
+For Sophgo's receiver driver (Computed from its source, not tried): front `lane_id` `{3, 4, -1, -1, -1}`, `pn_swap` `{1, 1, 0, 0, 0}`;
+down `lane_id` `{1, 0, 2, -1, -1}`, `pn_swap` `{0, 1, 0, 0, 0}`. The order is clock, data 0, data 1. Read: the driver takes any
+pair of the port as the clock, and its GC05A2 driver uses pair 3.
+
 ## OV9281 notes
 
 - Drawings: `docs/ov9281-module.avif` (160 degree lens, names the MIPI lanes) and

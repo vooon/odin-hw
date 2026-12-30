@@ -342,7 +342,7 @@ JTAG is attachable.
 | Camera I2C, Linux: both cameras | 85, 86 | `IIC2_SDA`, `IIC2_SCL` | 1.8 V |
 | Camera clocks | 88, 87 | `CAM_MCLK0`, `CAM_MCLK1` | 1.8 V |
 | 2-lane camera | 76-81 | `MIPIRX0..2`, clock on pair 1 | |
-| 1-lane camera | 72-75 | `MIPIRX3..4` | |
+| 1-lane camera | 72-75 | `MIPIRX3..4`, clock on pair 3 | See `cameras.md` |
 | Current, battery voltage | 59, 60 | `ADC1`, `ADC2` | 1.8 V, dividers |
 | SD card signalling voltage | 30 | `XGPIOA_30` | 1.8 V |
 | Small core status LED | 67 | `XGPIOB_23` | 1.8 V |
