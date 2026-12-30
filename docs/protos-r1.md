@@ -13,10 +13,10 @@ be a few cm bigger. `protos-r1` uses an external ESC, so it has no power stage.
 
 **Decided (owner, 2026-12-26):**
 
-- `protos-r1`: 30.5 × 30.5 mm mounting pattern for M2. **38 × 48 mm, R3; absolute maximum 40 × 50 mm (owner, 2026-12-28)**. The extra 4 mm is at the front only. The mount centre is 2 mm aft of the outline centre. Four layers and through vias. The frame will be designed around the board.
+- `protos-r1`: 30.5 × 30.5 mm mounting pattern for M2. **38 × 48 mm, R3; absolute maximum 40 × 50 mm (owner, 2026-12-28)**. The extra 4 mm is at the front only. The mount centre is 2 mm aft of the outline centre. Six layers (owner, 2026-12-30; the board file still has four until the new routing is accepted) and through vias. The frame will be designed around the board.
 - Soft-mount grommets (owner, 2026-12-28), ideally in cut-outs open to the edge, as on tiny whoop controllers.
   Grommet, measured by the owner: outer diameter 4.0 to 4.2 mm, height 6.0 mm, neck 3.0 mm in diameter and 1.0 to 1.2 mm wide, 3 mm from one
-  end and 2 mm from the other. **So the board is 1.0 mm thick; 1.2 mm is fine too.**
+  end and 2 mm from the other. **So the board can be 1.0 or 1.2 mm thick;** with six layers 1.2 mm is proposed.
 - Edges (owner, 2026-12-28), seen from the top: up is the front, the direction of flight, and the silkscreen must
   have an arrow for it. ESC connector up, as on the ESC; USB left; SD card right. DD1 and DD4 rotated 180° to bring the MIPI pins towards the rear cameras while keeping SPI short. Account for DD4 orientation in firmware. Side and place of the
   camera connectors: to be decided on the 3D model.

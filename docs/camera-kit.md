@@ -9,6 +9,8 @@ sources in [cameras.md](cameras.md).
 - The kit connects Raspberry Pi cameras, the modules on hand, the Duo's camera and others to
   both 24-contact camera connectors of `protos-r1`.
 - It is ordered together with the first `protos-r1`. Nothing waits for it.
+- Two layers, on a panel of its own, not shared with the six-layer `protos-r1` (owner,
+  2026-12-30: cheaper).
 - Every piece carries both data lanes, so that a later switch of the camera ports needs no new
   boards.
 - Test points that are comfortable to probe, the pairs included:
@@ -97,6 +99,8 @@ schematic v1.01, `J9`; OV9281 and SC2336: sellers' drawings). Nothing built.
 - Test points on supplies, I2C, reset and clock 2.54 mm apart, with names and a ground point.
 - On each pair two round pads of about 1 mm, in line: the trace runs through the pad.
 - Pairs 100 ohm differential over an unbroken ground plane, equal length, as short as possible.
+  On two layers that needs a thin board, about 0.8 mm (Proposed), and ground beside the
+  pairs: to be computed first.
 - The two 24-contact pinouts fit each other mechanically and not electrically: print the
   camera name, pin 1 and every fifth contact at each connector.
 - Print at 1:1 and lay the real flexes on it before ordering.
