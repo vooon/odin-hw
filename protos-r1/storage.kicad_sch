@@ -1844,7 +1844,7 @@
 		)
 		(uuid "0a85c8c2-dcb9-58b7-b2f4-05e9e21ed559")
 	)
-	(text "1. SD_PWR_EN high = card on. The boot ROM drives it high while it reads the card; a reset cuts the card.\n2. Do not fit R38: SD_PWR_EN is a strap at reset. Pulled up, it makes the ROM drive low for \"card on\": no boot.\n3. SD_1V8_EN: low = 3.3 V, high = 1.8 V. The 1 k at SD_VIO discharges it on the way to 1.8 V.\n4. Second sources: NXS0506GU for the translator, HYCW104 for the socket.\n5. SD_CD low = card present. The 10 k holds it low, whatever the detect switch in the socket does."
+	(text "1. SD_PWR_EN high = card on. The boot ROM drives it high while it reads the card; a reset cuts the card.\n2. Do not fit R38: SD_PWR_EN is a strap at reset. Pulled up, it makes the ROM drive low for \"card on\": no boot.\n3. SD_1V8_EN: low = 3.3 V, high = 1.8 V. The 1 k at SD_VIO discharges it on the way to 1.8 V.\n4. Second sources: NXS0506GU for the translator, HYCW104 for the socket.\n5. SD_CD low = card present. The 10 k holds it low, whatever the detect switch in the socket does.\n6. The channels of DD2 are swapped on purpose, for the tracks. CMD and the data channels are alike; only CLK is fixed."
 		(exclude_from_sim no)
 		(at 83.82 218.44 0)
 		(effects
@@ -2141,13 +2141,23 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 96.52) (xy 261.62 96.52)
+			(xy 198.12 96.52) (xy 218.44 96.52)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "4532e7e9-63ce-5893-87f7-d11e022a7600")
+	)
+	(wire
+		(pts
+			(xy 243.84 96.52) (xy 261.62 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ef11bf5-a623-46ab-b899-55a8bbc03e67")
 	)
 	(wire
 		(pts
@@ -2291,13 +2301,23 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 86.36) (xy 261.62 86.36)
+			(xy 198.12 86.36) (xy 218.44 86.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "66682de3-9b28-599b-83ad-6fb4b38168c7")
+	)
+	(wire
+		(pts
+			(xy 243.84 86.36) (xy 261.62 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "866eb205-15d9-4488-a8f5-6a4a304ab91f")
 	)
 	(wire
 		(pts
@@ -2321,13 +2341,23 @@
 	)
 	(wire
 		(pts
-			(xy 198.12 91.44) (xy 261.62 91.44)
+			(xy 198.12 91.44) (xy 218.44 91.44)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "72cc0d89-e330-57ef-ac1a-18bccefbc6cf")
+	)
+	(wire
+		(pts
+			(xy 243.84 91.44) (xy 261.62 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09be475d-11ed-4d18-afde-55b366a43ba8")
 	)
 	(wire
 		(pts
@@ -2869,25 +2899,45 @@
 		)
 		(uuid "fad16515-3895-5a49-9a09-1139d6bbd6a9")
 	)
-	(label "CARD_CMD"
-		(at 205.74 86.36 0)
+	(label "CARD_D3"
+		(at 218.44 86.36 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "1562dc96-31d1-52a9-b61f-996d4f45d86a")
 	)
-	(label "CARD_D1"
-		(at 205.74 91.44 0)
+	(label "CARD_CMD"
+		(at 243.84 86.36 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
+		(uuid "4153cdc2-0ee7-4497-8417-2163cb835f3c")
+	)
+	(label "CARD_CMD"
+		(at 218.44 91.44 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
 		(uuid "17404299-5151-5392-bc4f-aa438c4f70fb")
+	)
+	(label "CARD_D1"
+		(at 243.84 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "651ac38d-d345-4a69-8183-0daf8ad6ab52")
 	)
 	(label "CARD_D2"
 		(at 205.74 93.98 0)
@@ -2909,15 +2959,25 @@
 		)
 		(uuid "59a770c2-363b-5c52-8bb3-98b9fdddffe1")
 	)
+	(label "CARD_D1"
+		(at 218.44 96.52 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a0e86685-6646-51a1-9eca-b4dec2126810")
+	)
 	(label "CARD_D3"
-		(at 205.74 96.52 0)
+		(at 243.84 96.52 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "a0e86685-6646-51a1-9eca-b4dec2126810")
+		(uuid "3f33c35c-72d3-4617-9e2f-ab9c4f7ce9d7")
 	)
 	(label "CARD_CLK"
 		(at 205.74 83.82 0)
@@ -2929,7 +2989,7 @@
 		)
 		(uuid "fe17393a-e6c6-505b-93d4-82d089d7a47e")
 	)
-	(global_label "SD_CMD"
+	(global_label "SD_D3"
 		(shape bidirectional)
 		(at 147.32 86.36 180)
 		(fields_autoplaced yes)
@@ -3067,7 +3127,7 @@
 			)
 		)
 	)
-	(global_label "SD_D1"
+	(global_label "SD_CMD"
 		(shape bidirectional)
 		(at 147.32 91.44 180)
 		(fields_autoplaced yes)
@@ -3113,7 +3173,7 @@
 			)
 		)
 	)
-	(global_label "SD_D3"
+	(global_label "SD_D1"
 		(shape bidirectional)
 		(at 147.32 96.52 180)
 		(fields_autoplaced yes)

@@ -119,6 +119,10 @@ signalling. External connectors go through small buffers.
 - Chip, proposed: NXP NVT4858HKZ, C3035811. Read: host side 1.08 to 1.98 V, card side 1.62
   to 3.6 V, SDR104, up to 208 MHz, 8 kV ESD protection on the card side. The TXS0206 takes
   3.3 V on the host side but stops at 60 Mbit/s per line, so it would gain nothing.
+- **Channels swapped for the tracks (owner, 2026-12-30):** `DD2` pins 16/13 carry `D3`, 2/11 `D1`, 4/9 `CMD`; `D0`,
+  `D2` and `CLK` stay. So the six lines from the SoC need no vias. The `CMD` and data channels are the same circuit
+  (Read, NXP data sheet rev. 2.1, figure 2 and tables); that they may be swapped is our conclusion, NXP does not say
+  it. Not checked for the second source. Between SoC and card nothing is swapped.
 - Second source with the same pinout: Nexperia NXS0506GU, C27795240 (Read, both data sheets).
 - Card-side supply of the chip: 3.3 V or 1.8 V, chosen by pin 30, low = 3.3 V, with a TPS2116 in
   manual mode. It takes its 3.3 V from the switched card supply, so it goes off with the card.
