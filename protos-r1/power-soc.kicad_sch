@@ -4476,7 +4476,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "SoC core supply"
 			(at 81.28 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -5014,7 +5014,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "3.3V supply"
 			(at 280.67 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -7742,7 +7742,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "SoC DRAM supply"
 			(at 81.28 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -9366,7 +9366,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "1.8V supply"
 			(at 280.67 67.31 0)
 			(hide yes)
 			(show_name no)

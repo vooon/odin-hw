@@ -5608,7 +5608,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Camera 1.8V supply"
 			(at 218.44 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -6907,7 +6907,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Camera 1.2V supply"
 			(at 340.36 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -9736,7 +9736,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Camera 2.8V supply"
 			(at 96.52 208.28 0)
 			(hide yes)
 			(show_name no)

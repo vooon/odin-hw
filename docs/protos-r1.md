@@ -602,7 +602,8 @@ reference one step is 0.44 mV.
 - The 4 to 19 mV measured on the bench were without propellers, so at very little current.
 - **Protection (owner, 2026-12-26: back EMF of the motors can be high).** The pins take 1.98 V at
   most (Read). Proposed:
-  - Battery: 220 k / 10 k, ratio 1:23. A full 6S gives 1.10 V, and the 42 V to which a 6S TVS diode
+  - Battery: 2 x 110 k in series / 10 k, ratio 1:23. Two resistors on the high side (owner, 2026-12-30): twice the creepage distance, half the voltage on each,
+    and one of them shorting does not put the battery on the pin. A full 6S gives 1.10 V, and the 42 V to which a 6S TVS diode
     limits a spike gives 1.83 V, so the divider alone keeps the pin safe. One step is 10 mV at
     the battery. The ratio 1:15 first planned would give 2.6 V at 42 V.
   - Current: 10 k / 10 k, so 3.3 V gives 1.65 V. With the battery on this contact by mistake, the

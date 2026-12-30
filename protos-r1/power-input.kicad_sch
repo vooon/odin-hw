@@ -3911,7 +3911,7 @@
 	)
 	(symbol
 		(lib_id "odin:PWR")
-		(at 226.06 218.44 0)
+		(at 210.82 218.44 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3921,7 +3921,7 @@
 		(dnp no)
 		(uuid "1f6f1902-0938-5d4e-90e9-8e13d0530d1e")
 		(property "Reference" "#PWR326"
-			(at 226.06 222.25 0)
+			(at 210.82 222.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3932,7 +3932,7 @@
 			)
 		)
 		(property "Value" "VBAT"
-			(at 226.06 213.995 0)
+			(at 210.82 213.995 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3942,7 +3942,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 226.06 218.44 0)
+			(at 210.82 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3953,7 +3953,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 226.06 218.44 0)
+			(at 210.82 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3964,7 +3964,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 226.06 218.44 0)
+			(at 210.82 218.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6528,7 +6528,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "220k"
+		(property "Value" "110k"
 			(at 228.6 227.33 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6575,7 +6575,7 @@
 				(justify right)
 			)
 		)
-		(property "LCSC" "C25767"
+		(property "LCSC" "C25745"
 			(at 226.06 226.06 90)
 			(hide yes)
 			(show_name no)
@@ -6905,7 +6905,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "5V supply"
 			(at 203.2 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -7963,7 +7963,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "4V5 bus switch"
 			(at 233.68 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -9384,6 +9384,96 @@
 			(project "protos-r1"
 				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/f797939d-3451-5d05-8fdc-d1b30f6c80ae"
 					(reference "#FLG301")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "odin:R")
+		(at 218.44 218.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f35bbc1d-f9da-4654-8b3a-bd0125298e19")
+		(property "Reference" "R75"
+			(at 218.44 214.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "110k"
+			(at 218.44 222.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 218.44 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 218.44 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 218.44 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25745"
+			(at 218.44 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b67a4951-2b5e-4699-8568-d8a81eb043ff")
+		)
+		(pin "2"
+			(uuid "a13e79a3-2fd3-4aab-a7a5-24f3e229118a")
+		)
+		(instances
+			(project "protos-r1"
+				(path "/5a085c3e-37f3-55ab-98e5-66ec4152f2ef/f797939d-3451-5d05-8fdc-d1b30f6c80ae"
+					(reference "R75")
 					(unit 1)
 				)
 			)

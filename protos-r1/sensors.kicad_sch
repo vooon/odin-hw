@@ -3754,7 +3754,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "IMU 2.8V supply"
 			(at 109.22 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -3934,7 +3934,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Baro sensor"
 			(at 139.7 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -6654,7 +6654,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "6 DoF IMU"
 			(at 223.52 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -7745,7 +7745,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "I2C voltage level translator"
 			(at 289.56 185.42 0)
 			(hide yes)
 			(show_name no)
