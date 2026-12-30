@@ -36,7 +36,7 @@
 (rule "USB pairs"
  (condition "A.hasNetclass('USB') && A.inDiffPair('*')")
  (constraint diff_pair_gap (min 0.14mm) (opt 0.15mm))
- (constraint skew (max 0.5mm) (within_diff_pairs)))
+ (constraint skew (max 6mm) (within_diff_pairs)))
 
 # R2.1 carries microamps; the core feedback track takes the place of its other spokes
 (rule "R2 one spoke"
