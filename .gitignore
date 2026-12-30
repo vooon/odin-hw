@@ -7,6 +7,8 @@ _autosave-*
 fp-info-cache
 # Generated output
 /out/
+# Check reports of the KiCad tools
+/*/output/
 # KiCad local history
 .history/
 # Agent configuration with local paths
