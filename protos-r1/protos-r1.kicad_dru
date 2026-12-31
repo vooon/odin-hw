@@ -1,8 +1,8 @@
 (version 1)
 (rule "General routing"
  (constraint track_width (min 0.127mm))
- (constraint via_diameter (min 0.5mm))
- (constraint hole_size (min 0.3mm))
+ (constraint via_diameter (min 0.35mm))
+ (constraint hole_size (min 0.2mm))
  (condition "A.Type == 'Via' || A.Type == 'Track' || A.Type == 'Arc'"))
 (rule "MIPI controlled impedance"
  (condition "A.hasNetclass('MIPI')")
@@ -11,13 +11,16 @@
  (condition "A.intersectsCourtyard('DD1')")
  (constraint track_width (min 0.1mm))
  (constraint clearance (min 0.1mm))
- (constraint via_diameter (min 0.45mm))
+ (constraint via_diameter (min 0.35mm))
  (constraint hole_size (min 0.2mm)))
 (rule "Via to track"
  (condition "A.Type == 'Via' && (B.Type == 'Track' || B.Type == 'Arc')")
  (constraint clearance (min 0.2mm)))
 (rule "Continuous ground plane"
  (layer "In1.Cu")
+ (constraint disallow track))
+(rule "Continuous ground plane L5"
+ (layer "In4.Cu")
  (constraint disallow track))
 
 (rule "VBAT copper separation"
